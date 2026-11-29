@@ -93,7 +93,7 @@ export async function review(req, env, url, human) {
 }
 
 // перші кроки новачка в програмі (по порядку) — ключі з /a?s=
-const STEP = ['onb', 'habit', 'done'], STEP_NAME = { onb: 'Прошли знакомство', habit: 'Создали свою привычку', done: 'Отметили выполнение' };
+const STEP = ['onb', 'habit', 'done'], STEP_NAME = { onb: 'Прошли знакомство', habit: 'Выбрали или создали привычку', done: 'Отметили выполнение' };
 const STAGES = [['lvl1', 'LVL 1 Игра'], ['lvl2', 'LVL 2 Привычки'], ['lvl3', 'LVL 3 Деньги'], ['lvl4', 'LVL 4 ИИ'], ['lvl5', 'LVL 5 Под себя'], ['more', 'А ещё'], ['inst', 'Как установить'], ['price', 'Цены'], ['faq', 'Вопросы'], ['fin', 'Финальный призыв']];
 const srcName = k => k === 'direct' ? 'прямые заходы' : k.startsWith('src_') ? 'метка ' + k.slice(4) : k.slice(4);
 // Два окремі звіти, розділи з заголовками:
