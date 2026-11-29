@@ -3,9 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import w, {report} from './worker.js';
 
-// rows — цей тиждень, prev — попередній, today — сьогодні, rv — підсумок відгуків, act — установки програми (звіт питає саме в такому порядку)
-const fakeDB = (rows, prev = [], today = [], rv = [], act = []) => {
-  const added = [], weeks = [rows, prev, today, rv, act];
+// rows — цей тиждень, prev — попередній, today — сьогодні, rv — підсумок відгуків, act — установки програми, all — за весь час
+// (звіт питає в порядку: тиждень, попередній, сьогодні, весь час, відгуки, установки; c.n через first() → 5)
+const fakeDB = (rows, prev = [], today = [], rv = [], act = [], all = []) => {
+  const added = [], weeks = [rows, prev, today, all, rv, act];
   const st = sql => ({bind: (...a) => ({sql, a, all: async () => ({results: weeks.shift() || []}), run: async () => {}}), run: async () => {}, first: async () => ({n: 5})});
   return {added, prepare: st, batch: async list => list.forEach(x => added.push(x.a[1]))};
 };
@@ -34,44 +35,47 @@ test('/dl?from=hero&v=src_tg рахує кнопку й джерело, веде
 });
 
 const R = (o) => Object.entries(o).map(([k, n]) => ({k, n}));
-test('звіт: частки, порівняння з минулим тижнем, висновки, без порожніх рядків', async () => {
-  const DB = fakeDB(R({view_ru: 60, view_uk: 40, mob: 30, win: 70, lvl1: 90, lvl2: 80, lvl3: 50, lvl4: 45, dl_hero: 8, dl_fin: 2, cc_UA: 70, src_tg: 20, dlv_src_tg: 6, direct: 50, dlv_direct: 2}), R({view_ru: 80, dl_hero: 5}));
+test('звіт: розділи, тиждень і «всего», порівняння, висновки, без порожніх рядків', async () => {
+  const DB = fakeDB(R({view_ru: 60, view_uk: 40, mob: 30, win: 70, lvl1: 90, lvl2: 80, lvl3: 50, lvl4: 45, dl_hero: 8, dl_fin: 2, cc_UA: 70, src_tg: 20, dlv_src_tg: 6, direct: 50, dlv_direct: 2}), R({view_ru: 80, dl_hero: 5}),
+    [], [], [], R({view_ru: 900, view_uk: 300, cc_UA: 800, cc_PL: 50}));
   const t = await report({DB});
-  assert.match(t, /Посещения: 100 \(\+25%\) — ru 60, uk 40/);
-  assert.match(t, /Скачали: 10 \(\+100%\) — 10% посетителей \(первый экран 8, внизу 2\)/);
-  assert.match(t, /С телефона: 30%/);
-  assert.match(t, /Больше всего уходят между «LVL 2 Привычки» и «LVL 3 Деньги» — 30%/);
-  assert.match(t, /Лучше всего качают: метка tg — 30% \(6 из 20\)/);
-  assert.match(t, /Откуда: прямые заходы 50 \(скачали 2\), метка tg 20 \(скачали 6\)/);
-  assert.doesNotMatch(t, /LVL 5|Цены|en 0|шапка|темы/);   // нулі не показуються
+  assert.match(t, /^📊 LEVEL UP · отчёт\nНеделя: \d\d\.\d\d — \d\d\.\d\d/);
+  assert.match(t, /🌐 САЙТ\n  Посещения: 100 за неделю, \+25% к прошлой · всего 1 200\n    языки: ru 60 · uk 40/);
+  assert.match(t, /Скачали: 10 за неделю, \+100% к прошлой · всего 5\n    это 10% посетителей\n    какая кнопка: первый экран 8 · внизу 2/);
+  assert.match(t, /устройства: телефон 30% · Windows 70%/);
+  assert.match(t, /📖 ДО КАКОГО РАЗДЕЛА ДОЧИТАЛИ[^\n]*\n  LVL 1 Игра: 90%/);
+  assert.match(t, /💡 Больше всего уходят между «LVL 2 Привычки» и «LVL 3 Деньги» — 30%/);
+  assert.match(t, /💡 Лучше всего качают: метка tg — 30% \(6 из 20\)/);
+  assert.match(t, /Источники за неделю: прямые заходы 50 \(скачали 2\) · метка tg 20 \(скачали 6\)/);
+  assert.match(t, /Страны за неделю: UA 70\n  Страны за всё время: UA 800 · PL 50/);
+  assert.doesNotMatch(t, /LVL 5|Цены|en 0|шапка|тему|ДЕЙСТВИЯ|ПРОГРАММА|ОТЗЫВЫ|Сегодня/);   // нулі й порожні розділи не показуються
 });
 
-test('звіт без відвідувань — один рядок', async () => {
-  assert.match(await report({DB: fakeDB([])}), /Посещений пока не было\.$/);
+test('звіт без відвідувань і скачувань — «не было»', async () => {
+  const DB = fakeDB([]), p = DB.prepare;
+  DB.prepare = sql => ({...p(sql), first: async () => null});
+  assert.match(await report({DB}), /Посещений пока не было\./);
 });
 test('звіт: за тиждень порожньо, але сьогодні були відвідування й відгук — показує їх, а не «не было»', async () => {
-  const t = await report({DB: fakeDB([], [], R({view_ru: 3, dl_hero: 1, review: 1}), [{n: 1, w: 1}])});
-  assert.match(t, /Сегодня: посещения 3 · скачали 1 · отзывы 1/);
-  assert.match(t, /Отзывы: новых 1 \(с \d{4}-\d\d-\d\d\), ждут проверки 1/);
+  const t = await report({DB: fakeDB([], [], R({view_ru: 3, dl_hero: 1, review: 1}), [{n: 1, w: 1, o: 4}])});
+  assert.match(t, /\nСегодня: посещения 3 · скачали 1 · отзывы 1\n/);
+  assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Пришло: 1 за неделю · опубликовано всего 4\n  ⏳ Ждут проверки: 1/);
   assert.doesNotMatch(t, /не было/);
 });
 test('звіт: без відвідувань за тиждень, але зі скачуваннями', async () => {
   const t = await report({DB: fakeDB(R({dl_head: 2}))});
-  assert.match(t, /Скачали: 2/);
-  assert.doesNotMatch(t, /не было/);
-});
-test('звіт із відвідуваннями: рядок «Сегодня» внизу', async () => {
-  assert.match(await report({DB: fakeDB(R({view_en: 10}), [], R({view_en: 2}), [{n: null, w: 0}])}), /\n\nСегодня: посещения 2$/);
+  assert.match(t, /Скачали: 2 за неделю · всего 5\n    какая кнопка: шапка 2/);
+  assert.doesNotMatch(t, /не было|ДОЧИТАЛИ/);
 });
 
 const D = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);   // день n днів тому
-test('звіт: блок «Программа» — активні, нові, повернулися, кинули', async () => {
+test('звіт: розділ «Программа» — активні, нові, повернулися, кинули', async () => {
   const act = [{f: D(10), c: 5, w: 2, t: 1}, {f: D(9), c: 1, w: 0, t: 0}, {f: D(3), c: 2, w: 2, t: 0}, {f: D(5), c: 1, w: 1, t: 0}];
   const t = await report({DB: fakeDB([], [], [], [], act)});
-  assert.match(t, /пользовались за 7 дней до сегодня: 3 · сегодня: 1/);
-  assert.match(t, /новых установок за 7 дней до сегодня: 2 · всего: 4/);
-  assert.match(t, /вернулись через неделю: 1 из 2 установивших неделей раньше/);
-  assert.match(t, /открыли один день и больше не заходили: 2 из 4/);
+  assert.match(t, /💻 ПРОГРАММА\n  Пользовались: 3 за неделю · сегодня 1/);
+  assert.match(t, /Новые установки: 2 за неделю · всего 4/);
+  assert.match(t, /Вернулись через неделю: 1 из 2/);
+  assert.match(t, /Открыли один день и бросили: 2 из 4/);
 });
 test('/a: пише день лише з правильним номером і версією', async () => {
   const runs = [], DB = {prepare: sql => ({bind: (...a) => ({run: async () => runs.push(a)})})};
