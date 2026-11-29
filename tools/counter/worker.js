@@ -6,7 +6,8 @@
 //   /rv?id=N&ok=1|0&key=REPORT_KEY — опублікувати чи видалити (посилання з того ж повідомлення)
 //   /report?key=REPORT_KEY — надіслати звіт зараз, &send=0 — лише повернути текст (для /stats у боті), &all=1 — звіт за весь час (/total)
 //   /pending?key=REPORT_KEY — відгуки на перевірці JSON-ом (для /pending у боті)
-//   /a?id=<номер установки>&v=1.9.0 — програма раз на день: «я запущена» (хто користується, а не лише скачав)
+//   /a?id=<номер установки>&v=1.9.0 — програма раз на день: «я запущена» (хто користується, а не лише скачав);
+//     &s=onb,habit,done — перші кроки новачка (таблиця st), щоб бачити, де люди кидають програму
 // Розгортання й секрети: node tools/counter/setup.mjs
 const FILE = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/download/levelup/Level-Up-setup.exe';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|lighthouse/i;
@@ -46,7 +47,12 @@ export default {
     // анонімний випадковий номер установки (S.fbAid — той самий, що й для відповідей на відгуки) і версія; IP не зберігається. Без фільтра ботів: це не браузер
     if (url.pathname === '/a') {
       const id = (url.searchParams.get('id') || '').toLowerCase(), v = url.searchParams.get('v') || '';
-      if (/^[0-9a-z]{16,36}$/.test(id) && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v)) await env.DB.prepare('INSERT OR IGNORE INTO act (day, id, v) VALUES (?1, ?2, ?3)').bind(day(), id, v).run();
+      if (/^[0-9a-z]{16,36}$/.test(id) && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v)) {
+        await env.DB.prepare('INSERT OR IGNORE INTO act (day, id, v) VALUES (?1, ?2, ?3)').bind(day(), id, v).run();
+        // &s=onb,habit,done — перші кроки новачка, яких установка вже досягла (програма шле одразу, щойно крок пройдено); лише перший раз на крок
+        const steps = [...new Set((url.searchParams.get('s') || '').split(','))].filter(e => STEP.includes(e));
+        if (steps.length) await env.DB.batch(steps.map(e => env.DB.prepare('INSERT OR IGNORE INTO st (id, e, day) VALUES (?1, ?2, ?3)').bind(id, e, day())));
+      }
       return new Response(null, { status: 204 });
     }
     // відгуки, що чекають перевірки — для /pending у боті (кнопки там же викликають /rv)
@@ -85,6 +91,8 @@ export async function review(req, env, url, human) {
   return Response.json({ ok: true }, H);
 }
 
+// перші кроки новачка в програмі (по порядку) — ключі з /a?s=
+const STEP = ['onb', 'habit', 'done'], STEP_NAME = { onb: 'Прошли знакомство', habit: 'Создали свою привычку', done: 'Отметили выполнение' };
 const STAGES = [['lvl1', 'LVL 1 Игра'], ['lvl2', 'LVL 2 Привычки'], ['lvl3', 'LVL 3 Деньги'], ['lvl4', 'LVL 4 ИИ'], ['lvl5', 'LVL 5 Под себя'], ['more', 'А ещё'], ['inst', 'Как установить'], ['price', 'Цены'], ['faq', 'Вопросы'], ['fin', 'Финальный призыв']];
 const srcName = k => k === 'direct' ? 'прямые заходы' : k.startsWith('src_') ? 'метка ' + k.slice(4) : k.slice(4);
 // Два окремі звіти, розділи з заголовками:
@@ -98,7 +106,9 @@ export async function report(env, days = 7, send = true) {
   const rv = (await env.DB.prepare('SELECT SUM(at >= ?1 AND at < ?2) n, SUM(ok = 0) w, SUM(ok = 1) o FROM rv').bind(day(from), day(ALL ? tomorrow : to)).all()).results[0] || {};
   // програма: по кожній установці — перший день, скільки днів відкривали, чи була за останні 7 днів до сьогодні і сьогодні
   // shortcut: усі установки одним запитом і підрахунок у JS — ок до кількох тисяч; далі рахувати в SQL
-  const a = (await env.DB.prepare('SELECT MIN(day) f, COUNT(*) c, SUM(day >= ?1 AND day < ?2) w, SUM(day = ?2) t FROM act GROUP BY id').bind(day(week), day(to)).all()).results;
+  const a = (await env.DB.prepare('SELECT id, MIN(day) f, COUNT(*) c, SUM(day >= ?1 AND day < ?2) w, SUM(day = ?2) t FROM act GROUP BY id').bind(day(week), day(to)).all()).results;
+  // перші кроки: хто з установок дійшов до якого кроку (shortcut: усі рядки в JS, як і act)
+  const sr = (await env.DB.prepare('SELECT id, e, day FROM st WHERE day >= ?1').bind('2000-01-01').all()).results;
   const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_fin'];
   // скачування за весь час — з лічильника c: він рахує всі переходи на установник, а dl_* — лише кнопки сайту
   const dlAll = ALL ? ((await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()) || {}).n || 0 : 0;
@@ -164,6 +174,24 @@ export async function report(env, days = 7, send = true) {
       `Новые установки: ${n(r => r.f >= day(from) && r.f < day(to))}`,
       was.length && `Вернулись через неделю: ${was.filter(r => r.w).length} из ${was.length} (кто установил неделей раньше)`,
     ]);
+  }
+
+  // перші кроки: з тих, хто встановив (за тиждень або за весь час), скільки дійшли до кожного кроку й повернулися іншого дня.
+  // Рахуємо лише установки з дня, коли програма почала слати кроки (раніші нічого не шлють — псували б частки)
+  if (sr.length && a.length) {
+    const start = sr.reduce((s, r) => r.day < s ? r.day : s, sr[0].day), has = {};
+    sr.forEach(r => (has[r.id] = has[r.id] || new Set()).add(r.e));
+    const base = a.filter(r => r.f >= start && (ALL || (r.f >= day(from) && r.f < day(to))));
+    if (base.length) {
+      const pp = n => Math.round(n / base.length * 100) + '%', back = base.filter(r => r.c > 1).length;
+      const rows = [...STEP.map(e => [STEP_NAME[e], base.filter(r => has[r.id] && has[r.id].has(e)).length]), ['Вернулись на другой день', back]];
+      let drop = null;
+      [['Установили', base.length], ...rows].forEach((r, i, l) => { if (i && (!drop || l[i - 1][1] - r[1] > drop.d)) drop = { d: l[i - 1][1] - r[1], a: l[i - 1][0], b: r[0] }; });
+      sec(ALL ? `🚀 ПЕРВЫЕ ШАГИ В ПРОГРАММЕ (установки с ${fmt(new Date(start))})` : '🚀 ПЕРВЫЕ ШАГИ В ПРОГРАММЕ (кто установил за эти 7 дней)', [
+        `Установили: ${base.length}`, ...rows.map(([t, n]) => `${t}: ${n} (${pp(n)})`),
+        drop && drop.d > 0 && base.length >= 5 && `💡 Больше всего теряем между «${drop.a}» и «${drop.b}» — ${drop.d} из ${base.length}`,
+      ]);
+    }
   }
 
   // відгуки на сайті

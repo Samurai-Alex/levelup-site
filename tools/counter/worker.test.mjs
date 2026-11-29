@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import w, {report} from './worker.js';
 
-// rows — цей тиждень, prev — попередній, today — сьогодні, rv — підсумок відгуків, act — установки програми (тижневий звіт питає саме в такому порядку;
-// звіт за весь час — rows, rv, act: передавати fakeDB(rows, rv, act); c.n через first() → 5)
-const fakeDB = (rows, prev = [], today = [], rv = [], act = []) => {
-  const added = [], weeks = [rows, prev, today, rv, act];
+// rows — цей тиждень, prev — попередній, today — сьогодні, rv — підсумок відгуків, act — установки програми, steps — перші кроки (тижневий звіт питає саме в такому порядку;
+// звіт за весь час — rows, rv, act, steps, версії: передавати fakeDB(rows, rv, act, steps, ver); c.n через first() → 5)
+const fakeDB = (rows, prev = [], today = [], rv = [], act = [], steps = []) => {
+  const added = [], weeks = [rows, prev, today, rv, act, steps];
   const st = sql => ({bind: (...a) => ({sql, a, all: async () => ({results: weeks.shift() || []}), run: async () => {}}), run: async () => {}, first: async () => ({n: 5})});
   return {added, prepare: st, batch: async list => list.forEach(x => added.push(x.a[1]))};
 };
@@ -53,7 +53,7 @@ test('звіт за 7 днів: розділи, порівняння, висно
 test('звіт за весь час: окремий заголовок, скачування з лічильника, програма й відгуки за весь час', async () => {
   const act = [{f: '2026-01-01', c: 5, w: 2, t: 1}, {f: '2026-02-01', c: 1, w: 0, t: 0}];
   const ver = [{v: '1.9.0', n: 1}, {v: '1.11.0', n: 4}, {v: '1.10.2', n: 2}, {v: '1.2.0', n: 1}, {v: '1.10.0', n: 3}, {v: '1.0.0', n: 2}];
-  const t = await report({DB: fakeDB(R({view_ru: 900, view_uk: 300, dl_hero: 3, cc_UA: 800, cc_PL: 50}), [{n: 1, w: 2, o: 7}], act, ver)}, 0, false);
+  const t = await report({DB: fakeDB(R({view_ru: 900, view_uk: 300, dl_hero: 3, cc_UA: 800, cc_PL: 50}), [{n: 1, w: 2, o: 7}], act, [], ver)}, 0, false);
   assert.match(t, /Версии: 1\.11\.0 — 4 · 1\.10\.2 — 2 · 1\.10\.0 — 3 · 1\.9\.0 — 1 · старее — 3\n/);
   assert.match(t, /^📊 LEVEL UP · отчёт за всё время\n/);
   assert.match(t, /Посещения: 1 200\n/);
@@ -127,4 +127,22 @@ test('/rv: без ключа не публикуется', async () => {
   assert.equal((await w.fetch(new Request('https://dl.x/rv?id=7&ok=1&key=bad', {headers: UA}), {DB, REPORT_KEY: 'k'})).status, 404);
   assert.match(await (await w.fetch(new Request('https://dl.x/rv?id=7&ok=1&key=k', {headers: UA}), {DB, REPORT_KEY: 'k'})).text(), /опубликован/);
   assert.match(DB.runs[0][0], /UPDATE rv SET ok = 1/);
+});
+
+test('/a?s=: перші кроки пишуться лише відомі й лише з правильним номером і версією', async () => {
+  const DB = fakeDB([]);
+  await w.fetch(new Request('https://dl.x/a?id=abcdefghijklmnop12&v=1.12.0&s=onb,habit,evil,habit'), {DB});
+  assert.deepEqual(DB.added, ['onb', 'habit']);
+  await w.fetch(new Request('https://dl.x/a?id=bad&v=1.12.0&s=onb'), {DB});
+  assert.deepEqual(DB.added, ['onb', 'habit']);
+});
+test('звіт: «Первые шаги» — лише установки з дня, коли почали слати кроки; де найбільше втрачаємо', async () => {
+  const st = [{id: 'a', e: 'onb', day: D(20)}, {id: 'a', e: 'habit', day: D(20)}, {id: 'a', e: 'done', day: D(20)},
+    {id: 'b', e: 'onb', day: D(15)}, {id: 'c', e: 'onb', day: D(12)}, {id: 'c', e: 'habit', day: D(12)}, {id: 'd', e: 'onb', day: D(11)}];
+  const act = [{id: 'old', f: D(40), c: 9, w: 0, t: 0}, {id: 'a', f: D(20), c: 6, w: 1, t: 0}, {id: 'b', f: D(15), c: 1, w: 0, t: 0},
+    {id: 'c', f: D(12), c: 2, w: 0, t: 0}, {id: 'd', f: D(11), c: 1, w: 0, t: 0}, {id: 'e', f: D(10), c: 1, w: 0, t: 0}];
+  const t = await report({DB: fakeDB([], [], act, st, [])}, 0, false);
+  assert.match(t, /🚀 ПЕРВЫЕ ШАГИ В ПРОГРАММЕ \(установки с \d\d\.\d\d\)\n  Установили: 5\n  Прошли знакомство: 4 \(80%\)\n  Создали свою привычку: 2 \(40%\)\n  Отметили выполнение: 1 \(20%\)\n  Вернулись на другой день: 2 \(40%\)\n  💡 Больше всего теряем между «Прошли знакомство» и «Создали свою привычку» — 2 из 5/);
+  const wk = await report({DB: fakeDB([], [], [], [], act, st)});
+  assert.doesNotMatch(wk, /ПЕРВЫЕ ШАГИ/);   // за останні 7 днів ніхто не встановлював
 });
