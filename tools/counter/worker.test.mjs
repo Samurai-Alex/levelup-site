@@ -52,7 +52,9 @@ test('звіт за 7 днів: розділи, порівняння, висно
 
 test('звіт за весь час: окремий заголовок, скачування з лічильника, програма й відгуки за весь час', async () => {
   const act = [{f: '2026-01-01', c: 5, w: 2, t: 1}, {f: '2026-02-01', c: 1, w: 0, t: 0}];
-  const t = await report({DB: fakeDB(R({view_ru: 900, view_uk: 300, dl_hero: 3, cc_UA: 800, cc_PL: 50}), [{n: 1, w: 2, o: 7}], act)}, 0, false);
+  const ver = [{v: '1.9.0', n: 1}, {v: '1.11.0', n: 4}, {v: '1.10.2', n: 2}, {v: '1.2.0', n: 1}, {v: '1.10.0', n: 3}, {v: '1.0.0', n: 2}];
+  const t = await report({DB: fakeDB(R({view_ru: 900, view_uk: 300, dl_hero: 3, cc_UA: 800, cc_PL: 50}), [{n: 1, w: 2, o: 7}], act, ver)}, 0, false);
+  assert.match(t, /Версии: 1\.11\.0 — 4 · 1\.10\.2 — 2 · 1\.10\.0 — 3 · 1\.9\.0 — 1 · старее — 3\n/);
   assert.match(t, /^📊 LEVEL UP · отчёт за всё время\n/);
   assert.match(t, /Посещения: 1 200\n/);
   assert.match(t, /Скачали: 5\n    с кнопок сайта 3 — это 0% посетителей, остальное — по прямой ссылке/);   // лічильник c (5) більший за кнопки (3)
@@ -60,6 +62,13 @@ test('звіт за весь час: окремий заголовок, скач
   assert.match(t, /💻 ПРОГРАММА\n  Установок всего: 2\n  Пользовались за последние 7 дней: 1 · сегодня: 1\n  Открыли один день и бросили: 1 из 2/);
   assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Опубликовано: 7\n  ⏳ Ждут проверки: 2/);
   assert.doesNotMatch(t, /неделе|Сегодня:/);
+});
+
+test('/pending: лише з ключем, віддає відгуки на перевірці', async () => {
+  const rows = [{id: 3, at: '2026-11-28', lang: 'ru', name: 'Ира', stars: 5, text: 'Отличная программа'}];
+  const DB = {prepare: sql => ({all: async () => ({results: /ok = 0/.test(sql) ? rows : []})})};
+  assert.equal((await w.fetch(new Request('https://dl.x/pending?key=bad'), {DB, REPORT_KEY: 'k'})).status, 404);
+  assert.deepEqual(await (await w.fetch(new Request('https://dl.x/pending?key=k'), {DB, REPORT_KEY: 'k'})).json(), rows);
 });
 
 test('звіт без відвідувань і скачувань — «не было»', async () => {

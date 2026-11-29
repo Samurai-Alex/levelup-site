@@ -5,6 +5,7 @@
 //   /reviews — опубліковані відгуки; POST /review — новий відгук (ім'я, зірки, текст) іде адміну в Telegram на перевірку,
 //   /rv?id=N&ok=1|0&key=REPORT_KEY — опублікувати чи видалити (посилання з того ж повідомлення)
 //   /report?key=REPORT_KEY — надіслати звіт зараз, &send=0 — лише повернути текст (для /stats у боті), &all=1 — звіт за весь час (/total)
+//   /pending?key=REPORT_KEY — відгуки на перевірці JSON-ом (для /pending у боті)
 //   /a?id=<номер установки>&v=1.9.0 — програма раз на день: «я запущена» (хто користується, а не лише скачав)
 // Розгортання й секрети: node tools/counter/setup.mjs
 const FILE = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/download/levelup/Level-Up-setup.exe';
@@ -47,6 +48,11 @@ export default {
       const id = (url.searchParams.get('id') || '').toLowerCase(), v = url.searchParams.get('v') || '';
       if (/^[0-9a-z]{16,36}$/.test(id) && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v)) await env.DB.prepare('INSERT OR IGNORE INTO act (day, id, v) VALUES (?1, ?2, ?3)').bind(day(), id, v).run();
       return new Response(null, { status: 204 });
+    }
+    // відгуки, що чекають перевірки — для /pending у боті (кнопки там же викликають /rv)
+    if (url.pathname === '/pending' && env.REPORT_KEY && url.searchParams.get('key') === env.REPORT_KEY) {
+      const { results } = await env.DB.prepare('SELECT id, at, lang, name, stars, text FROM rv WHERE ok = 0 ORDER BY id LIMIT 20').all();
+      return Response.json(results);
     }
     if (url.pathname === '/reviews') {
       const { results } = await env.DB.prepare('SELECT name, stars, text, lang, at FROM rv WHERE ok = 1 ORDER BY id DESC LIMIT 30').all();
@@ -144,10 +150,15 @@ export async function report(env, days = 7, send = true) {
   // програма
   if (a.length) {
     const old = a.filter(r => r.f < day(new Date(to - 864e5))), was = a.filter(r => r.f >= day(prev) && r.f < day(from)), n = f => a.filter(f).length;
+    // версії: остання, з якою відкривали кожну установку (SQLite бере v з рядка з MAX(day)); нові згори, решта — «старее»
+    const ver = ALL ? (await env.DB.prepare('SELECT v, COUNT(*) n FROM (SELECT id, v, MAX(day) d FROM act WHERE day >= ?1 GROUP BY id) GROUP BY v').bind('2000-01-01').all()).results
+      .sort((x, y) => y.v.localeCompare(x.v, 'en', { numeric: true })) : [];
+    const verLine = ver.length && 'Версии: ' + [...ver.slice(0, 4).map(r => `${r.v} — ${r.n}`), ...(ver.length > 4 ? [`старее — ${ver.slice(4).reduce((s, r) => s + r.n, 0)}`] : [])].join(' · ');
     sec('💻 ПРОГРАММА', ALL ? [
       `Установок всего: ${num(a.length)}`,
       `Пользовались за последние 7 дней: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
       old.length && `Открыли один день и бросили: ${old.filter(r => r.c === 1).length} из ${old.length}`,
+      verLine,
     ] : [
       `Пользовались за 7 дней: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
       `Новые установки: ${n(r => r.f >= day(from) && r.f < day(to))}`,
