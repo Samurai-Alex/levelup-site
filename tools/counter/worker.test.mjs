@@ -146,3 +146,20 @@ test('звіт: «Первые шаги» — лише установки з д�
   const wk = await report({DB: fakeDB([], [], [], [], act, st)});
   assert.doesNotMatch(wk, /ПЕРВЫЕ ШАГИ/);   // за останні 7 днів ніхто не встановлював
 });
+test('без таблиці st: звіт і /a працюють, розділу «Первые шаги» немає', async () => {
+  const DB = fakeDB(R({view_ru: 10}), [], [], [], [{id: 'a', f: D(3), c: 1, w: 1, t: 0}]), p = DB.prepare;
+  DB.prepare = sql => /FROM st|INTO st/.test(sql) ? {bind: () => ({all: async () => { throw new Error('no such table: st'); }})} : p(sql);
+  DB.batch = async () => { throw new Error('no such table: st'); };
+  const t = await report({DB});
+  assert.match(t, /Посещения: 10/);
+  assert.doesNotMatch(t, /ПЕРВЫЕ ШАГИ/);
+  assert.equal((await w.fetch(new Request('https://dl.x/a?id=abcdefghijklmnop12&v=1.12.0&s=onb'), {DB})).status, 204);
+});
+test('звіт: «Вернулись» не потрапляє в підказку «де втрачаємо»', async () => {
+  const st = ['a', 'b', 'c', 'd', 'e'].flatMap(id => STEPS.map(e => ({id, e, day: D(20)})));
+  const act = ['a', 'b', 'c', 'd', 'e'].map(id => ({id, f: D(20), c: 1, w: 0, t: 0}));
+  const t = await report({DB: fakeDB([], [], act, st, [])}, 0, false);
+  assert.match(t, /Вернулись на другой день: 0 \(0%\)/);
+  assert.doesNotMatch(t, /Больше всего теряем/);
+});
+const STEPS = ['onb', 'habit', 'done'];

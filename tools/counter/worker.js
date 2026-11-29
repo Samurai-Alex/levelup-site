@@ -51,7 +51,8 @@ export default {
         await env.DB.prepare('INSERT OR IGNORE INTO act (day, id, v) VALUES (?1, ?2, ?3)').bind(day(), id, v).run();
         // &s=onb,habit,done — перші кроки новачка, яких установка вже досягла (програма шле одразу, щойно крок пройдено); лише перший раз на крок
         const steps = [...new Set((url.searchParams.get('s') || '').split(','))].filter(e => STEP.includes(e));
-        if (steps.length) await env.DB.batch(steps.map(e => env.DB.prepare('INSERT OR IGNORE INTO st (id, e, day) VALUES (?1, ?2, ?3)').bind(id, e, day())));
+        // без таблиці st (розгорнули не через setup.mjs) — кроки губимо, але відмітка «запущена» вже записана й відповідь та сама
+        if (steps.length) await env.DB.batch(steps.map(e => env.DB.prepare('INSERT OR IGNORE INTO st (id, e, day) VALUES (?1, ?2, ?3)').bind(id, e, day()))).catch(() => {});
       }
       return new Response(null, { status: 204 });
     }
@@ -108,7 +109,8 @@ export async function report(env, days = 7, send = true) {
   // shortcut: усі установки одним запитом і підрахунок у JS — ок до кількох тисяч; далі рахувати в SQL
   const a = (await env.DB.prepare('SELECT id, MIN(day) f, COUNT(*) c, SUM(day >= ?1 AND day < ?2) w, SUM(day = ?2) t FROM act GROUP BY id').bind(day(week), day(to)).all()).results;
   // перші кроки: хто з установок дійшов до якого кроку (shortcut: усі рядки в JS, як і act)
-  const sr = (await env.DB.prepare('SELECT id, e, day FROM st WHERE day >= ?1').bind('2000-01-01').all()).results;
+  // без таблиці st ховаємо лише цей розділ, а не весь звіт
+  const sr = await env.DB.prepare('SELECT id, e, day FROM st WHERE day >= ?1').bind('2000-01-01').all().then(r => r.results, () => []);
   const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_fin'];
   // скачування за весь час — з лічильника c: він рахує всі переходи на установник, а dl_* — лише кнопки сайту
   const dlAll = ALL ? ((await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()) || {}).n || 0 : 0;
@@ -184,9 +186,10 @@ export async function report(env, days = 7, send = true) {
     const base = a.filter(r => r.f >= start && (ALL || (r.f >= day(from) && r.f < day(to))));
     if (base.length) {
       const pp = n => Math.round(n / base.length * 100) + '%', back = base.filter(r => r.c > 1).length;
-      const rows = [...STEP.map(e => [STEP_NAME[e], base.filter(r => has[r.id] && has[r.id].has(e)).length]), ['Вернулись на другой день', back]];
+      // «Вернулись» — не наступний крок воронки (повернутися можна й без привычки), тому в підказку «де втрачаємо» не входить
+      const funnel = STEP.map(e => [STEP_NAME[e], base.filter(r => has[r.id] && has[r.id].has(e)).length]), rows = [...funnel, ['Вернулись на другой день', back]];
       let drop = null;
-      [['Установили', base.length], ...rows].forEach((r, i, l) => { if (i && (!drop || l[i - 1][1] - r[1] > drop.d)) drop = { d: l[i - 1][1] - r[1], a: l[i - 1][0], b: r[0] }; });
+      [['Установили', base.length], ...funnel].forEach((r, i, l) => { if (i && (!drop || l[i - 1][1] - r[1] > drop.d)) drop = { d: l[i - 1][1] - r[1], a: l[i - 1][0], b: r[0] }; });
       sec(ALL ? `🚀 ПЕРВЫЕ ШАГИ В ПРОГРАММЕ (установки с ${fmt(new Date(start))})` : '🚀 ПЕРВЫЕ ШАГИ В ПРОГРАММЕ (кто установил за эти 7 дней)', [
         `Установили: ${base.length}`, ...rows.map(([t, n]) => `${t}: ${n} (${pp(n)})`),
         drop && drop.d > 0 && base.length >= 5 && `💡 Больше всего теряем между «${drop.a}» и «${drop.b}» — ${drop.d} из ${base.length}`,
