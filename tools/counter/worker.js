@@ -4,7 +4,7 @@
 //   щопонеділка о 9:00 за Києвом — звіт за тиждень у Telegram (бот підтримки, секрети BOT_TOKEN і ADMIN_CHAT);
 //   /reviews — опубліковані відгуки; POST /review — новий відгук (ім'я, зірки, текст) іде адміну в Telegram на перевірку,
 //   /rv?id=N&ok=1|0&key=REPORT_KEY — опублікувати чи видалити (посилання з того ж повідомлення)
-//   /report?key=REPORT_KEY — надіслати звіт зараз, &send=0 — лише повернути текст (для /stats у боті)
+//   /report?key=REPORT_KEY — надіслати звіт зараз, &send=0 — лише повернути текст (для /stats у боті), &all=1 — звіт за весь час (/total)
 //   /a?id=<номер установки>&v=1.9.0 — програма раз на день: «я запущена» (хто користується, а не лише скачав)
 // Розгортання й секрети: node tools/counter/setup.mjs
 const FILE = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/download/levelup/Level-Up-setup.exe';
@@ -33,7 +33,7 @@ export default {
       return Response.json({ n: row ? row.n : 0 }, { headers: CORS });
     }
     // звіт одразу — для перевірки після розгортання (ключ REPORT_KEY лише в секретах і feedback.json)
-    if (url.pathname === '/report' && env.REPORT_KEY && url.searchParams.get('key') === env.REPORT_KEY) return new Response(await report(env, 7, url.searchParams.get('send') !== '0'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    if (url.pathname === '/report' && env.REPORT_KEY && url.searchParams.get('key') === env.REPORT_KEY) return new Response(await report(env, url.searchParams.get('all') === '1' ? 0 : 7, url.searchParams.get('send') !== '0'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (url.pathname === '/e') {
       if (human) {
         const keys = [...new Set((url.searchParams.get('k') || '').split(',').slice(0, 12))].filter(k => EV.test(k));
@@ -79,65 +79,63 @@ export async function review(req, env, url, human) {
   return Response.json({ ok: true }, H);
 }
 
-// звіт за останні 7 днів (без сьогоднішнього) і порівняння з тижнем перед ними, плюс рядок «Сегодня» і відгуки з rv; порожні рядки не показуються
 const STAGES = [['lvl1', 'LVL 1 Игра'], ['lvl2', 'LVL 2 Привычки'], ['lvl3', 'LVL 3 Деньги'], ['lvl4', 'LVL 4 ИИ'], ['lvl5', 'LVL 5 Под себя'], ['more', 'А ещё'], ['inst', 'Как установить'], ['price', 'Цены'], ['faq', 'Вопросы'], ['fin', 'Финальный призыв']];
 const srcName = k => k === 'direct' ? 'прямые заходы' : k.startsWith('src_') ? 'метка ' + k.slice(4) : k.slice(4);
-// Вигляд: розділи з заголовками, у кожному рядку — «назва: тиждень · всього». Тиждень = 7 повних днів до сьогодні,
-// сьогоднішнє — окремим рядком «Сегодня» (щоб /stats увечері не казав «нікого не було»).
+// Два окремі звіти, розділи з заголовками:
+//   days = 7 — за 7 повних днів до сьогодні, порівняння з тижнем перед ними, сьогоднішнє — окремим рядком «Сегодня»;
+//   days = 0 — за весь час (включно з сьогодні), без порівнянь.
 export async function report(env, days = 7, send = true) {
-  const to = new Date(), from = new Date(to - days * 864e5), prev = new Date(from - days * 864e5);
+  const ALL = !days, to = new Date(), tomorrow = new Date(+to + 864e5), week = new Date(to - 7 * 864e5);
+  const from = ALL ? new Date(0) : new Date(to - days * 864e5), prev = new Date(from - days * 864e5);
   const sum = async (a, b) => { const { results } = await env.DB.prepare('SELECT k, SUM(n) n FROM ev WHERE day >= ?1 AND day < ?2 GROUP BY k').bind(day(a), day(b)).all(); return Object.fromEntries(results.map(r => [r.k, r.n])); };
-  const tomorrow = new Date(+to + 864e5);
-  const m = await sum(from, to), p = await sum(prev, from), t = await sum(to, tomorrow), all = await sum(new Date(0), tomorrow), g = k => m[k] || 0;
+  const m = await sum(from, ALL ? tomorrow : to), p = ALL ? {} : await sum(prev, from), t = ALL ? {} : await sum(to, tomorrow), g = k => m[k] || 0;
   const rv = (await env.DB.prepare('SELECT SUM(at >= ?1) n, SUM(ok = 0) w, SUM(ok = 1) o FROM rv').bind(day(from)).all()).results[0] || {};
-  // програма: по кожній установці — перший день, скільки днів відкривали, чи була за тиждень і сьогодні
+  // програма: по кожній установці — перший день, скільки днів відкривали, чи була за останні 7 днів до сьогодні і сьогодні
   // shortcut: усі установки одним запитом і підрахунок у JS — ок до кількох тисяч; далі рахувати в SQL
-  const a = (await env.DB.prepare('SELECT MIN(day) f, COUNT(*) c, SUM(day >= ?1 AND day < ?2) w, SUM(day = ?2) t FROM act GROUP BY id').bind(day(from), day(to)).all()).results;
-  // скачування за весь час — з лічильника c (він старший за таблицю подій), а не з суми dl_*
-  const dlAll = ((await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()) || {}).n || 0;
+  const a = (await env.DB.prepare('SELECT MIN(day) f, COUNT(*) c, SUM(day >= ?1 AND day < ?2) w, SUM(day = ?2) t FROM act GROUP BY id').bind(day(week), day(to)).all()).results;
   const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_fin'];
-  const views = tot(m, VK), dl = tot(m, DK), pViews = tot(p, VK), num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  // скачування за весь час — з лічильника c: він рахує всі переходи на установник, а dl_* — лише кнопки сайту
+  const dlAll = ALL ? ((await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()) || {}).n || 0 : 0;
+  const views = tot(m, VK), dl = Math.max(tot(m, DK), dlAll), pViews = tot(p, VK), num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const pc = n => views ? Math.round(n / views * 100) + '%' : '—';
-  const dt = (n, was) => !pViews ? '' : !was ? (n ? ', впервые' : '') : `, ${n >= was ? '+' : ''}${Math.round((n - was) / was * 100)}% к прошлой`;
-  const row = (name, week, total, note = '') => `${name}: ${num(week)} за неделю${note} · всего ${num(total)}`;
-  const list = (o, pre, f = ([k, n]) => k.slice(pre.length) + ' ' + n) => Object.entries(o).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(f).join(' · ');
+  const dt = (n, was) => ALL || !pViews ? '' : !was ? (n ? ' (впервые)' : '') : ` (${n >= was ? '+' : ''}${Math.round((n - was) / was * 100)}% к прошлой неделе)`;
+  const list = (pre, f = ([k, n]) => k.slice(pre.length) + ' ' + n) => Object.entries(m).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(f).join(' · ');
   const fmt = d => d.toISOString().slice(8, 10) + '.' + d.toISOString().slice(5, 7);
-  const out = [`📊 LEVEL UP · отчёт`, `Неделя: ${fmt(from)} — ${fmt(new Date(to - 864e5))} (${days} дней до сегодня) · «всего» — за всё время`];
+  const out = ALL ? ['📊 LEVEL UP · отчёт за всё время', 'Все данные с начала подсчёта по сегодня включительно']
+    : [`📊 LEVEL UP · отчёт за ${days} дней`, `${fmt(from)} — ${fmt(new Date(to - 864e5))}, сегодняшний день не входит`];
   const tv = tot(t, VK), td = tot(t, DK), today = [tv && `посещения ${tv}`, td && `скачали ${td}`, t.review && `отзывы ${t.review}`].filter(Boolean).join(' · ');
   if (today) out.push(`Сегодня: ${today}`);
   const sec = (title, lines) => { lines = lines.filter(Boolean); if (lines.length) out.push('', title, ...lines.map(l => '  ' + l)); };
 
   // сайт: головні цифри
   const btn = [['dl_head', 'шапка'], ['dl_hero', 'первый экран'], ['dl_price', 'цены'], ['dl_fin', 'внизу']].filter(([k]) => g(k)).map(([k, t]) => t + ' ' + g(k)).join(' · ');
-  const allViews = tot(all, VK);
   sec('🌐 САЙТ', [
-    (views || allViews) && row('Посещения', views, allViews, dt(views, pViews)),
+    views && `Посещения: ${num(views)}${dt(views, pViews)}`,
     views && `  языки: ${VK.filter(k => g(k)).map(k => k.slice(5) + ' ' + g(k)).join(' · ')}`,
     views && `  устройства: телефон ${pc(g('mob'))} · Windows ${pc(g('win'))}`,
-    (dl || dlAll) && row('Скачали', dl, dlAll, dt(dl, tot(p, DK))),
+    dl && `Скачали: ${num(dl)}${dt(dl, tot(p, DK))}`,
     dl && views && `  это ${pc(dl)} посетителей`,
     btn && `  какая кнопка: ${btn}`,
-    !views && !allViews && !dl && !dlAll && 'Посещений пока не было.',
+    !views && !dl && (today ? 'За неделю посещений не было, только сегодня.' : 'Посещений пока не было.'),
   ]);
 
   // воронка: до якого розділу дочитали і де найбільше йдуть (від 10 візитів)
   const st = STAGES.filter(([k]) => g(k)), hint = [];
   if (views >= 10 && st.length > 1) { let w = null; for (let i = 1; i < st.length; i++) { const d = g(st[i - 1][0]) - g(st[i][0]); if (!w || d > w.d) w = { d, a: st[i - 1][1], b: st[i][1] }; } if (w && w.d > 0) hint.push(`💡 Больше всего уходят между «${w.a}» и «${w.b}» — ${pc(w.d)} посетителей`); }
-  if (views) sec('📖 ДО КАКОГО РАЗДЕЛА ДОЧИТАЛИ (неделя, % посетителей)', [...st.map(([k, t]) => `${t}: ${pc(g(k))}`), ...hint]);
+  if (views) sec('📖 ДО КАКОГО РАЗДЕЛА ДОЧИТАЛИ (% посетителей)', [...st.map(([k, t]) => `${t}: ${pc(g(k))}`), ...hint]);
 
   // звідки: країни, джерела, яке джерело краще качає (від 5 візитів)
   const SRC = /^(direct|ref_|src_)/, via = Object.keys(m).filter(k => SRC.test(k)).sort((a, b) => g(b) - g(a)).slice(0, 6).map(k => `${srcName(k)} ${g(k)}${g('dlv_' + k) ? ` (скачали ${g('dlv_' + k)})` : ''}`).join(' · ');
   const best = Object.keys(m).filter(k => SRC.test(k) && g(k) >= 5).map(k => ({ k, r: g('dlv_' + k) / g(k) })).sort((a, b) => b.r - a.r)[0];
-  const ccW = list(m, 'cc_'), ccA = list(all, 'cc_');
+  const cc = list('cc_');
   sec('🌍 ОТКУДА ПРИШЛИ', [
-    ccW && `Страны за неделю: ${ccW}`,
-    ccA && ccA !== ccW && `Страны за всё время: ${ccA}`,
-    via && `Источники за неделю: ${via}`,
+    cc && `Страны: ${cc}`,
+    via && `Источники: ${via}`,
     best && best.r > 0 && `💡 Лучше всего качают: ${srcName(best.k)} — ${Math.round(best.r * 100)}% (${g('dlv_' + best.k)} из ${g(best.k)})`,
   ]);
 
   // що робили на сторінці
-  sec('👆 ДЕЙСТВИЯ НА САЙТЕ (неделя)', [
+  sec('👆 ДЕЙСТВИЯ НА САЙТЕ', [
     g('theme') && `переключали тему: ${g('theme')}`, g('howto') && `нажали «Как установить»: ${g('howto')}`,
     g('share') && `отправили ссылку с телефона на ПК: ${g('share')}`,
   ]);
@@ -145,16 +143,19 @@ export async function report(env, days = 7, send = true) {
   // програма
   if (a.length) {
     const old = a.filter(r => r.f < day(new Date(to - 864e5))), was = a.filter(r => r.f >= day(prev) && r.f < day(from)), n = f => a.filter(f).length;
-    sec('💻 ПРОГРАММА', [
-      `Пользовались: ${n(r => r.w)} за неделю · сегодня ${n(r => r.t)}`,
-      row('Новые установки', n(r => r.f >= day(from) && r.f < day(to)), a.length),
+    sec('💻 ПРОГРАММА', ALL ? [
+      `Установок всего: ${num(a.length)}`,
+      `Пользовались за последние 7 дней: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
+      old.length && `Открыли один день и бросили: ${old.filter(r => r.c === 1).length} из ${old.length}`,
+    ] : [
+      `Пользовались: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
+      `Новые установки: ${n(r => r.f >= day(from) && r.f < day(to))}`,
       was.length && `Вернулись через неделю: ${was.filter(r => r.w).length} из ${was.length} (кто установил неделей раньше)`,
-      old.length && `Открыли один день и бросили: ${old.filter(r => r.c === 1).length} из ${old.length} (за всё время)`,
     ]);
   }
 
   // відгуки на сайті
-  if (rv.n || rv.w || rv.o) sec('⭐ ОТЗЫВЫ НА САЙТЕ', [`Пришло: ${rv.n || 0} за неделю · опубликовано всего ${rv.o || 0}`, rv.w && `⏳ Ждут проверки: ${rv.w}`]);
+  if (rv.n || rv.w || (ALL && rv.o)) sec('⭐ ОТЗЫВЫ НА САЙТЕ', [ALL ? `Опубликовано: ${rv.o || 0}` : `Пришло: ${rv.n || 0}`, rv.w && `⏳ Ждут проверки: ${rv.w}`]);
   return deliver(env, out.join('\n'), send);
 }
 async function deliver(env, text, send) {
