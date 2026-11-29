@@ -89,14 +89,15 @@ export async function report(env, days = 7, send = true) {
   const from = ALL ? new Date(0) : new Date(to - days * 864e5), prev = new Date(from - days * 864e5);
   const sum = async (a, b) => { const { results } = await env.DB.prepare('SELECT k, SUM(n) n FROM ev WHERE day >= ?1 AND day < ?2 GROUP BY k').bind(day(a), day(b)).all(); return Object.fromEntries(results.map(r => [r.k, r.n])); };
   const m = await sum(from, ALL ? tomorrow : to), p = ALL ? {} : await sum(prev, from), t = ALL ? {} : await sum(to, tomorrow), g = k => m[k] || 0;
-  const rv = (await env.DB.prepare('SELECT SUM(at >= ?1) n, SUM(ok = 0) w, SUM(ok = 1) o FROM rv').bind(day(from)).all()).results[0] || {};
+  const rv = (await env.DB.prepare('SELECT SUM(at >= ?1 AND at < ?2) n, SUM(ok = 0) w, SUM(ok = 1) o FROM rv').bind(day(from), day(ALL ? tomorrow : to)).all()).results[0] || {};
   // програма: по кожній установці — перший день, скільки днів відкривали, чи була за останні 7 днів до сьогодні і сьогодні
   // shortcut: усі установки одним запитом і підрахунок у JS — ок до кількох тисяч; далі рахувати в SQL
   const a = (await env.DB.prepare('SELECT MIN(day) f, COUNT(*) c, SUM(day >= ?1 AND day < ?2) w, SUM(day = ?2) t FROM act GROUP BY id').bind(day(week), day(to)).all()).results;
   const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_fin'];
   // скачування за весь час — з лічильника c: він рахує всі переходи на установник, а dl_* — лише кнопки сайту
   const dlAll = ALL ? ((await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()) || {}).n || 0 : 0;
-  const views = tot(m, VK), dl = Math.max(tot(m, DK), dlAll), pViews = tot(p, VK), num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  // % посетителей — лише від натискань кнопок сайту (dlBtn), бо c рахує й переходи з інших місць
+  const views = tot(m, VK), dlBtn = tot(m, DK), dl = Math.max(dlBtn, dlAll), pViews = tot(p, VK), num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const pc = n => views ? Math.round(n / views * 100) + '%' : '—';
   const dt = (n, was) => ALL || !pViews ? '' : !was ? (n ? ' (впервые)' : '') : ` (${n >= was ? '+' : ''}${Math.round((n - was) / was * 100)}% к прошлой неделе)`;
   const list = (pre, f = ([k, n]) => k.slice(pre.length) + ' ' + n) => Object.entries(m).filter(([k]) => k.startsWith(pre)).sort((a, b) => b[1] - a[1]).slice(0, 5).map(f).join(' · ');
@@ -114,7 +115,7 @@ export async function report(env, days = 7, send = true) {
     views && `  языки: ${VK.filter(k => g(k)).map(k => k.slice(5) + ' ' + g(k)).join(' · ')}`,
     views && `  устройства: телефон ${pc(g('mob'))} · Windows ${pc(g('win'))}`,
     dl && `Скачали: ${num(dl)}${dt(dl, tot(p, DK))}`,
-    dl && views && `  это ${pc(dl)} посетителей`,
+    dlBtn && views && (dl > dlBtn ? `  с кнопок сайта ${num(dlBtn)} — это ${pc(dlBtn)} посетителей, остальное — по прямой ссылке` : `  это ${pc(dl)} посетителей`),
     btn && `  какая кнопка: ${btn}`,
     !views && !dl && (today ? 'За неделю посещений не было, только сегодня.' : 'Посещений пока не было.'),
   ]);
@@ -148,7 +149,7 @@ export async function report(env, days = 7, send = true) {
       `Пользовались за последние 7 дней: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
       old.length && `Открыли один день и бросили: ${old.filter(r => r.c === 1).length} из ${old.length}`,
     ] : [
-      `Пользовались: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
+      `Пользовались за 7 дней: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`,
       `Новые установки: ${n(r => r.f >= day(from) && r.f < day(to))}`,
       was.length && `Вернулись через неделю: ${was.filter(r => r.w).length} из ${was.length} (кто установил неделей раньше)`,
     ]);
