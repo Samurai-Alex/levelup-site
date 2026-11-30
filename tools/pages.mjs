@@ -68,7 +68,7 @@ for (const d of DOCS) {
   if (!t || !ds || !c) throw new Error(d + ': немає title, description або canonical');
   const og = [`<meta property="og:type" content="website">`, `<meta property="og:locale" content="ru_RU">`, `<meta property="og:site_name" content="LEVEL UP">`,
     `<meta property="og:title" content="${t}">`, `<meta property="og:description" content="${ds}">`, `<meta property="og:url" content="${c}">`,
-    `<meta property="og:image" content="${URL0}/img/og.png?v=2">`, `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+    `<meta property="og:image" content="${URL0}/img/og.png?v=3">`, `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
     `<meta name="twitter:card" content="summary_large_image">`].join('\n');
   const s = h.replace(/\n<meta (?:property="og:|name="twitter:)[^\n]*/g, '').replace(/(<link rel="canonical"[^\n]*)/, (m, a) => `${a}\n${og}`);
   if (s !== h) fs.writeFileSync(f, s);
