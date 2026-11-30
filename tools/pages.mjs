@@ -36,17 +36,17 @@ for (const [l, p] of Object.entries(PAGES)) {
     .replace(/(<(\w+)\b[^>]*\bdata-i="([^"]+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, tag, k, close) => open + (/\bdata-html\b/.test(open) ? T[k] : esc(T[k])) + close)
     .replace(/(<img\b[^>]*?\balt=")[^"]*("[^>]*\bdata-alt="([^"]+)")/g, (m, a, b, k) => a + esc(T[k]) + b)   // підписи знімків мовою сторінки
     .replace(/<html lang="[^"]*">/, `<html lang="${l}">`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(T.mT)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(T.mD)}`)
-    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(T.oT)}`)
-    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(T.oD)}`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(T.mT)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, (m, a) => a + esc(T.mD))
+    .replace(/(<meta property="og:title" content=")[^"]*/, (m, a) => a + esc(T.oT))
+    .replace(/(<meta property="og:description" content=")[^"]*/, (m, a) => a + esc(T.oD))
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL0}${p}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL0}${p}`)
     .replace(/\n<meta property="og:locale"[^\n]*/g, '').replace(/\n<link rel="alternate" hreflang[^\n]*/g, '')
     .replace(/(<link rel="canonical"[^\n]*)/, `$1\n${alt}\n<meta property="og:locale" content="${LOCALE[l]}">`)
     .replace(/(["`(])\/img\/(ru|uk|en)\//g, `$1/img/${l}/`)   // знімки програми мовою сторінки
     .replace(/\n<script type="application\/ld\+json">[^\n]*/g, '')
-    .replace(/(<meta property="og:locale"[^\n]*)/, `$1\n<script type="application/ld+json">${ldJson(l, p, T)}</script>`)
+    .replace(/(<meta property="og:locale"[^\n]*)/, (m, a) => `${a}\n<script type="application/ld+json">${ldJson(l, p, T)}</script>`)   // функцією: «$14.99» у текстах рядок заміни прочитав би як групу $1
     .replace(/href="\/(?:uk\/|en\/)?([a-z-]+)\.html"/g, (m, f) => { const id = LAND_SRC[f] || Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : m; })
     .replace(/(<a [^>]*data-l="(\w+)"[^>]*?)( class="on")?>/g, (m, a, dl) => a + (dl === l ? ' class="on"' : '') + '>');
   if (/data-i="[^"]+"[^>]*><\/(h1|h2|p|span|li|summary)>/.test(s)) throw new Error(l + ': лишився порожній текст');
