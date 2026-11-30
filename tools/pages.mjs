@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {LANDING, buildLanding} from './landing.mjs';
+import {renderNews} from './news.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..'), URL0 = 'https://levelup-tracker.com';
 const PAGES = {ru: '/', uk: '/uk/', en: '/en/'}, LOCALE = {ru: 'ru_RU', uk: 'uk_UA', en: 'en_US'};
@@ -57,6 +58,7 @@ for (const [l, p] of Object.entries(PAGES)) {
 }
 
 buildLanding(SITE);
+renderNews(SITE);   // «Що нового» — текстом у HTML
 
 // документи: картка для соцмереж (og/twitter) з їхніх же title, description і canonical — щоб не розходилися після правок
 for (const d of DOCS) {
