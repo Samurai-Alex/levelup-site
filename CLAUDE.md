@@ -28,6 +28,7 @@
 - **После любой правки `index.html`:** `node tools/pages.mjs` (иначе /uk/ и /en/ отстанут).
 - Счётчик скачиваний и воронка (dl.levelup-tracker.com, `tools/counter`): после правки `worker.js` — `node tools/counter/setup.mjs` (запускает владелец: читает токен бота из `%USERPROFILE%\.tauri\feedback.json`), тесты — `node --test tools/counter`. Отчёт в Telegram по понедельникам. Ссылки, которые публикуешь, — с меткой `?s=tg`, `?s=yt` и т.п.
 - «Что нового» после релиза программы: `node tools/changes.mjs`.
+- После публикации заметных правок: `node tools/indexnow.mjs` (сообщает Bing/Яндексу адреса из sitemap; ключ — файл `b31a….txt` в корне, не удалять).
 - Картинка для соцсетей: команда в шапке `tools/og.html`.
 - Локальный просмотр: сервер этой папки на `http://localhost:8776/`.
 - Публикация: коммит, затем
