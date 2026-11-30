@@ -6,9 +6,9 @@ export const VS_URLS = {
   notion: {ru: '/levelup-ili-notion.html', uk: '/uk/levelup-chy-notion.html', en: '/en/levelup-vs-notion.html'},
 };
 const FREE = {
-  ru: ['Это бесплатно?', 'Да, пока идёт бета. Все, кто скачал программу в бете, получат полную версию со скидкой 50%.'],
-  uk: ['Це безкоштовно?', 'Так, поки триває бета. Усі, хто завантажив програму в беті, отримають повну версію зі знижкою 50%.'],
-  en: ['Is it free?', 'Yes, during the beta. Everyone who downloads the app during the beta gets the full version at 50% off.'],
+  ru: ['Это бесплатно?', 'Да. Если скачаешь программу до релиза, она останется для тебя бесплатной навсегда.'],
+  uk: ['Це безкоштовно?', 'Так. Якщо завантажиш програму до релізу, вона залишиться для тебе безкоштовною назавжди.'],
+  en: ['Is it free?', 'Yes. Download it before release and it stays free for you forever.'],
 };
 export const VS_TEXT = {
   habitica: {
@@ -28,7 +28,7 @@ export const VS_TEXT = {
         ['Когда лучше Habitica', 'Если хочешь отмечать привычки с телефона, играть с друзьями в команде и проходить квесты вместе — Habitica для этого и сделана. Она давно работает, у неё большое сообщество и открытый код.'],
         ['Когда лучше LEVEL UP', 'Если день проходит за компьютером и хочется держать привычки, деньги и спорт в одном окне. Без аккаунта и рекламы, данные не уходят в интернет, а игра не наказывает: за пропуск не теряешь здоровье, а серию можно заморозить на 2 дня в месяц. Подробнее — <a href="{habits}">трекер привычек для Windows</a>.'],
         ['Начать за минуту', 'Выбери привычки из готового списка или целый набор под цель — например, <a href="{morning}">утренний ритуал</a> или <a href="{student}">привычки для студента</a>. Лишнее можно снять.']],
-      q: [['Можно перенести данные из Habitica?', 'Пока нет, импорта нет. Но привычки быстро добавить из готового списка или набора.'], ['Есть LEVEL UP на телефоне?', 'Пока нет — только Windows 10 и 11.'], FREE.ru]},
+      q: [['Можно перенести данные из Habitica?', 'Пока нет, импорта нет. Но привычки быстро добавить из готового списка или набора.'], ['Есть LEVEL UP на телефоне?', 'Версия для Android готова и проходит проверку в Google Play. Пока скачать можно для Windows 10 и 11.'], FREE.ru]},
     uk: {t: 'LEVEL UP чи Habitica — трекер звичок-гра для Windows | LEVEL UP', d: 'Порівняння LEVEL UP і Habitica: обидві перетворюють звички на гру. Чим відрізняються — пристрої, обліковий запис, дані, бюджет і спорт. Чесно про сильні сторони кожної.',
       h1: 'LEVEL UP чи Habitica', lead: 'Обидві програми перетворюють звички на гру: за галочки — досвід і рівні. Habitica — онлайн-RPG з аватаром, квестами й командою. LEVEL UP — програма для Windows, де поруч зі звичками бюджет, спорт і здоров’я, а дані лишаються на твоєму комп’ютері.',
       s: [['Коротко', {table: [['', 'LEVEL UP', 'Habitica'],
@@ -44,7 +44,7 @@ export const VS_TEXT = {
         ['Коли краще Habitica', 'Якщо хочеш відмічати звички з телефона, грати з друзями в команді й проходити квести разом — Habitica для цього й зроблена. Вона давно працює, у неї велика спільнота й відкритий код.'],
         ['Коли краще LEVEL UP', 'Якщо день минає за комп’ютером і хочеться тримати звички, гроші й спорт в одному вікні. Без облікового запису й реклами, дані не йдуть в інтернет, а гра не карає: за пропуск не втрачаєш здоров’я, а серію можна заморозити на 2 дні на місяць. Докладніше — <a href="{habits}">трекер звичок для Windows</a>.'],
         ['Почати за хвилину', 'Обери звички з готового списку або цілий набір під ціль — наприклад, <a href="{morning}">ранковий ритуал</a> чи <a href="{student}">звички для студента</a>. Зайве можна зняти.']],
-      q: [['Можна перенести дані з Habitica?', 'Поки ні, імпорту немає. Але звички швидко додати з готового списку або набору.'], ['Чи є LEVEL UP на телефоні?', 'Поки ні — лише Windows 10 і 11.'], FREE.uk]},
+      q: [['Можна перенести дані з Habitica?', 'Поки ні, імпорту немає. Але звички швидко додати з готового списку або набору.'], ['Чи є LEVEL UP на телефоні?', 'Версія для Android готова й проходить перевірку в Google Play. Поки завантажити можна для Windows 10 і 11.'], FREE.uk]},
     en: {t: 'LEVEL UP vs Habitica — a gamified habit tracker for Windows | LEVEL UP', d: 'LEVEL UP vs Habitica: both turn habits into a game. How they differ — devices, account, data, budgeting and fitness. An honest look at what each does best.',
       h1: 'LEVEL UP vs Habitica', lead: 'Both apps turn habits into a game: ticks earn XP and levels. Habitica is an online RPG with an avatar, quests and a party. LEVEL UP is a Windows app that puts your budget, fitness and health next to your habits, and keeps your data on your computer.',
       s: [['At a glance', {table: [['', 'LEVEL UP', 'Habitica'],
@@ -60,7 +60,7 @@ export const VS_TEXT = {
         ['When Habitica is better', 'If you want to tick habits on your phone, play with friends in a party and go on quests together, that’s exactly what Habitica is built for. It has been around for years, with a big community and open source code.'],
         ['When LEVEL UP is better', 'If you spend the day at your computer and want habits, money and fitness in one window. No account, no ads, your data never leaves your PC, and the game doesn’t punish you: a missed day costs no health, and you can freeze a streak for 2 days a month. More on the <a href="{habits}">habit tracker for Windows</a>.'],
         ['Start in a minute', 'Pick habits from a ready-made list or a whole set for your goal — say, a <a href="{morning}">morning routine</a> or <a href="{student}">habits for students</a>. Untick anything you don’t need.']],
-      q: [['Can I import my Habitica data?', 'Not yet, there’s no import. But habits are quick to add from the ready-made list or a set.'], ['Is LEVEL UP on phones?', 'Not yet — Windows 10 and 11 only.'], FREE.en]},
+      q: [['Can I import my Habitica data?', 'Not yet, there’s no import. But habits are quick to add from the ready-made list or a set.'], ['Is LEVEL UP on phones?', 'The Android version is ready and in Google Play review. For now you can download it for Windows 10 and 11.'], FREE.en]},
   },
   notion: {
     img: 'home.webp',
