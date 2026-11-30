@@ -58,6 +58,20 @@ for (const [l, p] of Object.entries(PAGES)) {
 
 buildLanding(SITE);
 
+// документи: картка для соцмереж (og/twitter) з їхніх же title, description і canonical — щоб не розходилися після правок
+for (const d of DOCS) {
+  const f = path.join(SITE, d), h = fs.readFileSync(f, 'utf8');
+  const g = re => (h.match(re) || [])[1];
+  const t = g(/<title>([^<]*)<\/title>/), ds = g(/<meta name="description" content="([^"]*)"/), c = g(/<link rel="canonical" href="([^"]*)"/);
+  if (!t || !ds || !c) throw new Error(d + ': немає title, description або canonical');
+  const og = [`<meta property="og:type" content="website">`, `<meta property="og:locale" content="ru_RU">`, `<meta property="og:site_name" content="LEVEL UP">`,
+    `<meta property="og:title" content="${t}">`, `<meta property="og:description" content="${ds}">`, `<meta property="og:url" content="${c}">`,
+    `<meta property="og:image" content="${URL0}/img/og.png?v=2">`, `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`].join('\n');
+  const s = h.replace(/\n<meta (?:property="og:|name="twitter:)[^\n]*/g, '').replace(/(<link rel="canonical"[^\n]*)/, (m, a) => `${a}\n${og}`);
+  if (s !== h) fs.writeFileSync(f, s);
+}
+
 // sitemap: три мови головної з посиланнями одна на одну + документи + сторінки під запити (після buildLanding — щоб дати бачили свіжі файли)
 // lastmod — дата останнього коміту файлу; файл змінено й не закомічено — сьогодні
 const today = new Date().toISOString().slice(0, 10);
