@@ -189,6 +189,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::after{content:"+";color:var(--acc);font-family:var(--pixel);font-size:12px;display:inline-block;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
+.qm{background:none;border:0;padding:0;margin:4px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.qm>summary{justify-content:center;gap:12px;width:max-content;margin:0 auto 12px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.qm>summary:hover{border-color:rgba(31,184,70,.5)}
 details p{color:var(--muted);margin:10px 0 0;font-size:14px}
 details.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,30%{border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,184,70,.25)}}
@@ -415,16 +416,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="kicker" data-i="nFaq">Питання</div>
   <h2 data-i="qH">Часті питання</h2>
   <details><summary data-i="a1">Це справді безкоштовно?</summary><p data-i="a1d">Так. Після релізу програма коштуватиме $14.99 один раз, без підписки. Тим, хто завантажив її під час бети, платити не потрібно.</p></details>
-  <details><summary data-i="a2">Потрібен інтернет?</summary><p data-i="a2d">Ні. Інтернет потрібен лише для курсів валют, оновлень і ШІ-функцій (за бажанням).</p></details>
+  <details><summary data-i="a8">Чому Windows попереджає і чи це безпечно?</summary><p data-i="a8d">Windows так зустрічає будь-яку нову програму без платного цифрового підпису — це не означає, що в ній вірус. LEVEL UP не показує реклами й не збирає твоїх записів.</p></details>
   <details id="privacy"><summary data-i="a3">Де зберігаються мої дані?</summary><p data-i="a3d">Тільки на твоєму комп’ютері. Облікового запису немає, розробник твоїх записів не бачить. Звіт про помилку надсилається лише з твоєї згоди і без твоїх записів.</p></details>
   <details><summary data-i="a4">Є версія для телефона чи Mac?</summary><p data-i="a4d">Версія для Android готова й проходить перевірку в Google Play, посилання зʼявиться тут. Версії для Mac поки немає.</p></details>
-  <details><summary data-i="a5">Як повідомити про помилку чи ідею?</summary><p data-i="a5d">Прямо в програмі: Налаштування → Загальні → «Написати розробнику». Повідомлення приходить одразу.</p></details>
-  <details><summary data-i="a6">Як оновлювати програму?</summary><p data-i="a6d">Нічого робити не треба: програма сама перевіряє оновлення й пропонує встановити.</p></details>
-  <details><summary data-i="a7">Як увімкнути ШІ і скільки це коштує?</summary><p data-i="a7d">Безкоштовно. ШІ вмикається за бажанням: у «Налаштуваннях» є посилання, де за пару хвилин можна взяти безкоштовний ключ Google Gemini або Groq — це як пароль для доступу до ШІ. Без нього програма працює повністю, просто без фото чеків і висновків ШІ.</p></details>
-  <details><summary data-i="a8">Чому Windows попереджає і чи це безпечно?</summary><p data-i="a8d">Windows так зустрічає будь-яку нову програму без платного цифрового підпису — це не означає, що в ній вірус. LEVEL UP не показує реклами й не збирає твоїх записів.</p></details>
-  <details><summary data-i="a9">Що буде з моїми записами після бети?</summary><p data-i="a9d">Вони залишаються в тебе: записи зберігаються на твоєму компʼютері та в автокопіях, їх ніхто не видалить. Програма для тебе залишиться безкоштовною, а записи перейдуть у повну версію як є.</p></details>
-  <details><summary data-i="a10">Чи можна перенести дані з Excel або іншого трекера?</summary><p data-i="a10d">Поки ні. Але почати швидко: готові звички додаються за хвилину, а витрати записуються однією фразою («кава 80») або, з ШІ, за фото чека.</p></details>
-  <details><summary data-i="a11">Як видалити програму?</summary><p data-i="a11d">Як будь-яку іншу: Параметри Windows → Програми → LEVEL UP → Видалити. Автокопії у твоїй папці (наприклад, в OneDrive) залишаються.</p></details>
+  <details class="qm"><summary data-i="qMore">Ще питання</summary>
+    <details><summary data-i="a2">Потрібен інтернет?</summary><p data-i="a2d">Ні. Інтернет потрібен лише для курсів валют, оновлень і ШІ-функцій (за бажанням).</p></details>
+    <details><summary data-i="a5">Як повідомити про помилку чи ідею?</summary><p data-i="a5d">Прямо в програмі: Налаштування → Загальні → «Написати розробнику». Повідомлення приходить одразу.</p></details>
+    <details><summary data-i="a6">Як оновлювати програму?</summary><p data-i="a6d">Нічого робити не треба: програма сама перевіряє оновлення й пропонує встановити.</p></details>
+    <details><summary data-i="a7">Як увімкнути ШІ і скільки це коштує?</summary><p data-i="a7d">Безкоштовно. ШІ вмикається за бажанням: у «Налаштуваннях» є посилання, де за пару хвилин можна взяти безкоштовний ключ Google Gemini або Groq — це як пароль для доступу до ШІ. Без нього програма працює повністю, просто без фото чеків і висновків ШІ.</p></details>
+    <details><summary data-i="a9">Що буде з моїми записами після бети?</summary><p data-i="a9d">Вони залишаються в тебе: записи зберігаються на твоєму компʼютері та в автокопіях, їх ніхто не видалить. Програма для тебе залишиться безкоштовною, а записи перейдуть у повну версію як є.</p></details>
+    <details><summary data-i="a10">Чи можна перенести дані з Excel або іншого трекера?</summary><p data-i="a10d">Поки ні. Але почати швидко: готові звички додаються за хвилину, а витрати записуються однією фразою («кава 80») або, з ШІ, за фото чека.</p></details>
+    <details><summary data-i="a11">Як видалити програму?</summary><p data-i="a11d">Як будь-яку іншу: Параметри Windows → Програми → LEVEL UP → Видалити. Автокопії у твоїй папці (наприклад, в OneDrive) залишаються.</p></details>
+  </details>
 </div></section>
 
 <section class="fin"><div class="wrap">
@@ -480,7 +483,7 @@ uk: {fVsH:'LEVEL UP чи Habitica', fVsN:'LEVEL UP чи Notion', rvAsk:'Пост
  wT:'Windows захистила ваш ПК', wP:'Фільтр SmartScreen у Microsoft Defender заблокував запуск невідомої програми.', wMore:'Докладніше', wRun:'Усе одно запустити', wNo:'Не запускати',
  pLater:'Покупка відкриється після релізу', s1m:'Відкрий на компʼютері', s1dm:'Поки програма встановлюється лише на компʼютер. Надішли собі посилання кнопкою нижче.', iMeta:'Windows 10 і 11', pH:'Встигни до релізу',  pNow:'Зараз, бета', pFree:'Безкоштовно назавжди', p1:'Усі функції без обмежень, ШІ теж', p3:'Автооновлення й автокопії', p4:'Записи перейдуть у повну версію',
  pSoon:'Після релізу', pPaidD:'Разова покупка.', q1:'Ті самі функції, що в беті', q2:'Оплата прямо на цьому сайті',
- qH:'Часті питання',
+ qH:'Часті питання', qMore:'Ще питання',
  a1:'Це справді безкоштовно?', a1d:'Так. Після релізу програма коштуватиме $14.99 один раз, без підписки. Тим, хто завантажив її під час бети, платити не потрібно.',
  a2:'Потрібен інтернет?', a2d:'Ні. Інтернет потрібен лише для курсів валют, оновлень і ШІ-функцій (за бажанням).',
  a3:'Де зберігаються мої дані?', a3d:'Тільки на твоєму комп’ютері. Облікового запису немає, розробник твоїх записів не бачить. Звіт про помилку надсилається лише з твоєї згоди і без твоїх записів.',
@@ -520,7 +523,7 @@ ru: {fVsH:'LEVEL UP или Habitica', fVsN:'LEVEL UP или Notion', rvAsk:'По
  wT:'Система Windows защитила ваш компьютер', wP:'Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения.', wMore:'Подробнее', wRun:'Выполнить в любом случае', wNo:'Не выполнять',
  pLater:'Покупка откроется после релиза', s1m:'Открой на компьютере', s1dm:'Пока программа ставится только на компьютер. Отправь себе ссылку кнопкой ниже.', iMeta:'Windows 10 и 11', pH:'Успей до релиза',  pNow:'Сейчас, бета', pFree:'Бесплатно навсегда', p1:'Все функции без ограничений, ИИ тоже', p3:'Автообновления и автокопии', p4:'Записи перейдут в полную версию',
  pSoon:'После релиза', pPaidD:'Разовая покупка.', q1:'Те же функции, что в бете', q2:'Оплата прямо на этом сайте',
- qH:'Частые вопросы',
+ qH:'Частые вопросы', qMore:'Ещё вопросы',
  a1:'Это правда бесплатно?', a1d:'Да. После релиза программа будет стоить $14.99 один раз, без подписки. Тем, кто скачал её во время беты, платить не нужно.',
  a2:'Нужен интернет?', a2d:'Нет. Интернет нужен только для курсов валют, обновлений и ИИ-функций (по желанию).',
  a3:'Где хранятся мои данные?', a3d:'Только на твоём компьютере. Аккаунта нет, разработчик твоих записей не видит. Отчёт об ошибке отправляется только с твоего согласия и без твоих записей.',
@@ -560,7 +563,7 @@ en: {fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP vs Notion', rvAsk:'Give it a ra
  wT:'Windows protected your PC', wP:'Microsoft Defender SmartScreen prevented an unrecognized app from starting.', wMore:'More info', wRun:'Run anyway', wNo:'Don’t run',
  pLater:'Purchase opens after release', s1m:'Open it on your PC', s1dm:'For now the app installs on a computer only. Send yourself the link with the button below.', iMeta:'Windows 10 and 11', pH:'Get in before release',  pNow:'Now, beta', pFree:'Free forever', p1:'Every feature, no limits, AI included', p3:'Auto-updates and auto-backups', p4:'Your records carry over to the full version',
  pSoon:'After release', pPaidD:'One-time purchase.', q1:'The same features as the beta', q2:'Pay right here on this site',
- qH:'Questions',
+ qH:'Questions', qMore:'More questions',
  a1:'Is it really free?', a1d:'Yes. After release the app will cost $14.99 once, with no subscription. If you downloaded it during the beta, you don’t pay.',
  a2:'Do I need the internet?', a2d:'No. It’s only used for exchange rates, updates and optional AI features.',
  a3:'Where is my data stored?', a3d:'Only on your computer. There’s no account, and the developer never sees your records. Error reports are sent only if you agree, and never include your records.',
