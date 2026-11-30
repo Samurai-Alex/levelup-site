@@ -157,15 +157,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 /* установка: кнопка під кроками */
 .ibtn{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}.ibtn .m{color:var(--muted);font-size:12px}
 /* хто робить — «картка персонажа» */
-.dev{display:grid;grid-template-columns:200px minmax(0,1fr);gap:34px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(960px,calc(100% - 32px));margin:40px auto 0;text-align:left}
-.devc{text-align:center}
-.ava{width:144px;height:144px;margin:0 auto;display:block;border-radius:16px;border:1px solid rgba(31,184,70,.45);box-shadow:0 0 0 4px rgba(31,184,70,.06),0 22px 50px -20px rgba(31,184,70,.45)}
-.devc .nm{font:400 14px var(--pixel);margin:20px 0 8px}
-.devc .lv{font-size:12px;color:var(--acc)}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(820px,calc(100% - 32px));margin:40px auto 0;text-align:left}
 .dev p{color:var(--muted);margin:0 0 12px}
 .dev .more{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:700;display:inline-block;margin-bottom:18px}
 .dev .more[hidden]{display:none}
-@media (max-width:720px){.dev{grid-template-columns:1fr;gap:22px;padding:22px}}
+@media (max-width:720px){.dev{padding:22px}}
 /* питання */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
 /* відгуки: картки як у FAQ, форма — скляна картка; зірки зелені */
@@ -368,7 +364,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="maker">
   <div class="dev" id="author">
-    <div class="devc"><img class="ava" src="/img/alex.png" width="144" height="144" alt="Alex" loading="lazy"><div class="nm" data-i="abName">Алекс</div><div class="lv" data-i="abLvl">Lvl 99 · Разработчик</div></div>
     <div>
       <div class="kicker" data-i="abK">Кто делает</div>
       <h2 data-i="abH">Привет, я Алекс</h2>
@@ -493,7 +488,7 @@ uk: {fVsH:'LEVEL UP чи Habitica', fVsN:'LEVEL UP чи Notion', rvAsk:'Пост
  priv:'Конфіденційність', fAbout:'Про проєкт', fTerms:'Умови використання', fContact:'Контакти', fHab:'Трекер звичок для Windows', fExp:'Облік витрат на ПК',
  tr1:'Без облікового запису', tr2:'Працює офлайн', tr3:'Дані тільки в тебе', tr4:'Автооновлення',
  nNews:'Що нового',
- abK:'Хто робить', abH:'Привіт, я Алекс', abName:'Алекс', abLvl:'Lvl 99 · Розробник', abMore:'Читати далі', abTg:'Написати в Telegram',
+ abK:'Хто робить', abH:'Привіт, я Алекс', abMore:'Читати далі', abTg:'Написати в Telegram',
  ab1:'Довго я думав, що зі мною щось не так. Друзі бігали зранку, вели бюджет, читали по книжці на тиждень, а я кидав усе за кілька днів. Я завантажив, мабуть, з десяток трекерів звичок — і всі однакові: список, галочки, нагадування. Ставити галочки нудно, і за тиждень я просто переставав їх відкривати.',
  ab2:'Зате в іграх сили волі вистачало на сотні годин. Якось я засидівся до ранку, щоб отримати рідкісне досягнення, і подумав: якби я так само старався в житті, у мене давно було б усе, чого я хочу. Виявилося, мозку просто потрібна нагорода одразу, а не через пів року.',
  ab3:'Я зробив програму, де нагорода приходить одразу: пробіжка дає досвід, відкладені гроші піднімають рівень, серія днів без пропусків відкриває звання. За місяць на графіках видно, скільки всього змінилося. Спершу я зробив це для себе, а тепер LEVEL UP користуються й інші.'},
@@ -533,7 +528,7 @@ ru: {fVsH:'LEVEL UP или Habitica', fVsN:'LEVEL UP или Notion', rvAsk:'По
  priv:'Конфиденциальность', fAbout:'О проекте', fTerms:'Условия использования', fContact:'Контакты', fHab:'Трекер привычек для Windows', fExp:'Учёт расходов на ПК',
  tr1:'Без аккаунта', tr2:'Работает офлайн', tr3:'Данные только у тебя', tr4:'Автообновление',
  nNews:'Что нового',
- abK:'Кто делает', abH:'Привет, я Алекс', abName:'Алекс', abLvl:'Lvl 99 · Разработчик', abMore:'Читать дальше', abTg:'Написать в Telegram',
+ abK:'Кто делает', abH:'Привет, я Алекс', abMore:'Читать дальше', abTg:'Написать в Telegram',
  ab1:'Долгое время я думал, что со мной что-то не так. Друзья бегали по утрам, вели бюджет, читали по книге в неделю, а я бросал всё через несколько дней. Я скачал, наверное, десяток трекеров привычек — и все одинаковые: список, галочки, напоминания. Ставить галочки скучно, и через неделю я просто переставал их открывать.',
  ab2:'Зато в играх силы воли хватало на сотни часов. Однажды я засиделся до утра, чтобы получить редкое достижение, и подумал: если бы я так же старался в жизни, у меня давно было бы всё, чего я хочу. Оказалось, мозгу просто нужна награда сразу, а не через полгода.',
  ab3:'Я сделал программу, где награда приходит сразу: пробежка даёт опыт, отложенные деньги поднимают уровень, серия дней без пропусков открывает звание. Через месяц на графиках видно, сколько всего изменилось. Сначала я сделал это для себя, а теперь LEVEL UP пользуются и другие.'},
@@ -573,7 +568,7 @@ en: {fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP vs Notion', rvAsk:'Give it a ra
  priv:'Privacy', fAbout:'About', fTerms:'Terms of use', fContact:'Contacts', fHab:'Habit tracker for Windows', fExp:'Expense tracker for PC',
  tr1:'No account', tr2:'Works offline', tr3:'Your data stays yours', tr4:'Auto-updates',
  nNews:'What’s new',
- abK:'Who makes it', abH:'Hi, I’m Alex', abName:'Alex', abLvl:'Lvl 99 · Developer', abMore:'Read more', abTg:'Message on Telegram',
+ abK:'Who makes it', abH:'Hi, I’m Alex', abMore:'Read more', abTg:'Message on Telegram',
  ab1:'For a long time I thought something was wrong with me. My friends ran in the mornings, kept budgets, read a book a week — and I dropped everything after a few days. I must have downloaded a dozen habit trackers, and they were all the same: a list, checkboxes, reminders. Ticking boxes is boring, and within a week I’d just stop opening them.',
  ab2:'Yet in games I had willpower for hundreds of hours. Once I stayed up till morning to get a rare achievement and thought: if I tried this hard in real life, I’d have everything I want by now. Turns out your brain just needs the reward now, not in six months.',
  ab3:'So I built an app where the reward comes right away: a run earns XP, money saved raises your level, a streak of days unlocks a title. After a month the charts show how much has changed. I made it for myself first, and now other people use LEVEL UP too.'}};
