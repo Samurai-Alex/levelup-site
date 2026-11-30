@@ -3,6 +3,7 @@
 // Тексти правити в об'єкті L в index.html, потім запустити цей скрипт. index.html — і джерело, і російська сторінка.
 import fs from 'node:fs';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {LANDING, buildLanding} from './landing.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..'), URL0 = 'https://levelup-tracker.com';
@@ -55,14 +56,21 @@ for (const [l, p] of Object.entries(PAGES)) {
   console.log(path.relative(SITE, out), '—', T.mT);
 }
 
-// sitemap: три мови головної з посиланнями одна на одну + документи
+buildLanding(SITE);
+
+// sitemap: три мови головної з посиланнями одна на одну + документи + сторінки під запити (після buildLanding — щоб дати бачили свіжі файли)
+// lastmod — дата останнього коміту файлу; файл змінено й не закомічено — сьогодні
+const today = new Date().toISOString().slice(0, 10);
+const git = a => execFileSync('git', ['-C', SITE, ...a], {encoding: 'utf8'}).trim();
+const lm = u => { const f = u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1);
+  let d = today; try { if (!git(['status', '--porcelain', '--', f])) d = git(['log', '-1', '--format=%cs', '--', f]) || today; } catch { /* без git — сьогодні */ }
+  return `<lastmod>${d}</lastmod>`; };
 const links = Object.entries(PAGES).map(([l, p]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${URL0}${p}"/>`).join('\n');
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.values(PAGES).map(p => `  <url><loc>${URL0}${p}</loc>\n${links}\n  </url>`).join('\n')}
-${DOCS.map(d => `  <url><loc>${URL0}/${d}</loc></url>`).join('\n')}
-${Object.values(LANDING).map(P => Object.values(P).map(u => `  <url><loc>${URL0}${u}</loc>\n${Object.entries(P).map(([k, x]) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${URL0}${x}"/>`).join('\n')}\n  </url>`).join('\n')).join('\n')}
+${Object.values(PAGES).map(p => `  <url><loc>${URL0}${p}</loc>${lm(p)}\n${links}\n  </url>`).join('\n')}
+${DOCS.map(d => `  <url><loc>${URL0}/${d}</loc>${lm('/' + d)}</url>`).join('\n')}
+${Object.values(LANDING).map(P => Object.values(P).map(u => `  <url><loc>${URL0}${u}</loc>${lm(u)}\n${Object.entries(P).map(([k, x]) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${URL0}${x}"/>`).join('\n')}\n  </url>`).join('\n')).join('\n')}
 </urlset>
 `);
 console.log('sitemap.xml');
-buildLanding(SITE);

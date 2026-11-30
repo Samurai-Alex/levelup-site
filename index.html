@@ -578,11 +578,14 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // бе�
 function langImgs() {
   document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${i.dataset.f}.webp`);
   // «Закритий день» (LVL 1) — відео мовою сайту; заставка — кадр, де «+XP» летить до шкали
-  const v = document.getElementById('game'), src = `/img/${lang}/game.mp4`;
-  if (!v.src.endsWith(src)) { if (still) v.removeAttribute('autoplay'); v.poster = `/img/${lang}/game.jpg`; v.src = src; }
+  gv.poster = `/img/${lang}/game.jpg`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
   // «Під себе» (LVL 5): теми по черзі з живими фонами — вантажиться, лише коли розділ близько
   thv.poster = `/img/${lang}/themes.jpg`; if (thv.dataset.on) thLoad();
 }
+// відео LVL 1 вантажиться, лише коли розділ близько (на телефоні він нижче першого екрана — не тягнемо 1 МБ одразу)
+const gv = document.getElementById('game');
+function gvLoad() { const src = `/img/${lang}/game.mp4`; if (!gv.src.endsWith(src)) gv.src = src; }
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gv.dataset.on = 1; gvLoad(); o.disconnect(); } }, {rootMargin: '200px'}).observe(gv);
 const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // секунд на тему й на наплив між темами — як THEME_SEC і THEME_FADE у tools/capture.mjs
 const thBtns = [...document.querySelectorAll('#dots button')];
 function thLoad() { const src = `/img/${lang}/themes.mp4`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
