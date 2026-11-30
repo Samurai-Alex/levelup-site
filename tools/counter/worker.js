@@ -1,5 +1,5 @@
 // Лічильник LEVEL UP (dl.levelup-tracker.com), без cookies:
-//   /dl?from=head|hero|price|fin&v=src_tg — рахує натискання (з якої кнопки й звідки прийшла людина) й віддає установник; /count — скільки всього
+//   /dl?from=head|hero|price|inst|fin&v=src_tg — рахує натискання (з якої кнопки й звідки прийшла людина) й віддає установник; /count — скільки всього
 //   /e?k=a,b,c — події сторінки за день: перегляди, мова, дійшов до розділу, звідки прийшов (воронка)
 //   щопонеділка о 9:00 за Києвом — звіт за тиждень у Telegram (бот підтримки, секрети BOT_TOKEN і ADMIN_CHAT);
 //   /reviews — опубліковані відгуки; POST /review — новий відгук (ім'я, зірки, текст) іде адміну в Telegram на перевірку,
@@ -11,7 +11,7 @@ const FILE = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/dow
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|lighthouse/i;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' };
 // лише відомі події — щоб ніхто не засмічував базу довільними ключами
-const EV = /^(view_(ru|uk|en)|mob|win|lvl[1-5]|more|inst|price|faq|fin|theme|howto|share|review|dl_(head|hero|price|fin)|cc_[A-Z]{2}|direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}|dlv_(direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}))$/;
+const EV = /^(view_(ru|uk|en)|mob|win|lvl[1-5]|more|inst|price|faq|fin|theme|howto|share|review|dl_(head|hero|price|inst|fin)|cc_[A-Z]{2}|direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}|dlv_(direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}))$/;
 const day = (d = new Date()) => d.toISOString().slice(0, 10);
 const add = (env, keys) => env.DB.batch(keys.map(k => env.DB.prepare('INSERT INTO ev (day, k, n) VALUES (?1, ?2, 1) ON CONFLICT (day, k) DO UPDATE SET n = n + 1').bind(day(), k)));
 
@@ -94,7 +94,7 @@ export async function report(env, days = 7, send = true) {
   const app = !a.length ? [] : ['Программа:', `  пользовались за 7 дней до сегодня: ${n(r => r.w)} · сегодня: ${n(r => r.t)}`, `  новых установок за 7 дней до сегодня: ${n(r => r.f >= day(from) && r.f < day(to))} · всего: ${a.length}`,
     ...(was.length ? [`  вернулись через неделю: ${was.filter(r => r.w).length} из ${was.length} установивших неделей раньше`] : []),
     ...(old.length ? [`  открыли один день и больше не заходили: ${old.filter(r => r.c === 1).length} из ${old.length}`] : [])];
-  const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_fin'];
+  const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_inst', 'dl_fin'];
   const views = tot(m, VK), dl = tot(m, DK), pViews = tot(p, VK);
   const pc = n => views ? Math.round(n / views * 100) + '%' : '—';
   const dt = (n, was) => !pViews ? '' : !was ? (n ? ' (впервые)' : '') : ` (${n >= was ? '+' : ''}${Math.round((n - was) / was * 100)}%)`;   // к прошлой неделе
@@ -109,7 +109,7 @@ export async function report(env, days = 7, send = true) {
   if (views >= 10 && st.length > 1) { let w = null; for (let i = 1; i < st.length; i++) { const d = g(st[i - 1][0]) - g(st[i][0]); if (!w || d > w.d) w = { d, a: st[i - 1][1], b: st[i][1] }; } if (w && w.d > 0) out.push(`Больше всего уходят между «${w.a}» и «${w.b}» — ${pc(w.d)} посетителей`); }
   const best = Object.keys(m).filter(k => /^(direct|ref_|src_)/.test(k) && g(k) >= 5).map(k => ({ k, r: g('dlv_' + k) / g(k) })).sort((a, b) => b.r - a.r)[0];
   if (best && best.r > 0) out.push(`Лучше всего качают: ${srcName(best.k)} — ${Math.round(best.r * 100)}% (${g('dlv_' + best.k)} из ${g(best.k)})`);
-  const btn = [['dl_head', 'шапка'], ['dl_hero', 'первый экран'], ['dl_price', 'цены'], ['dl_fin', 'внизу']].filter(([k]) => g(k)).map(([k, t]) => t + ' ' + g(k)).join(', ');
+  const btn = [['dl_head', 'шапка'], ['dl_hero', 'первый экран'], ['dl_price', 'цены'], ['dl_inst', 'установка'], ['dl_fin', 'внизу']].filter(([k]) => g(k)).map(([k, t]) => t + ' ' + g(k)).join(', ');
   const lines = [head, ...(out.length ? ['', ...out] : []), '',
     `Посещения: ${views}${dt(views, pViews)} — ${VK.filter(k => g(k)).map(k => k.slice(5) + ' ' + g(k)).join(', ')}`,
     `Скачали: ${dl}${dt(dl, tot(p, DK))} — ${pc(dl)} посетителей${btn ? ` (${btn})` : ''}`,
