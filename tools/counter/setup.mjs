@@ -8,6 +8,11 @@ import os from 'node:os';
 import path from 'node:path';
 
 const DIR = import.meta.dirname, CFG = path.join(os.homedir(), '.tauri', 'feedback.json');
+// Розгортання замінює весь код лічильника: з бічної гілки воно затирає чужі правки з main (так зламалися /total і /pending 30.11.2026).
+// Тому — лише з main і без незбережених змін у tools/counter.
+const git = a => spawnSync('git', a, {cwd: DIR, encoding: 'utf8'}).stdout.trim();
+if (git(['branch', '--show-current']) !== 'main') throw new Error('лічильник розгортається лише з гілки main — спершу злийте правки в main');
+if (git(['status', '--porcelain', '--', '.'])) throw new Error('у tools/counter є незбережені зміни — спершу закомітьте їх у main');
 const cfg = JSON.parse(fs.readFileSync(CFG, 'utf8'));
 if (!cfg.token || !cfg.chat) throw new Error('feedback.json: немає token або chat');
 if (!cfg.reportKey) { cfg.reportKey = crypto.randomBytes(16).toString('hex'); fs.writeFileSync(CFG, JSON.stringify(cfg, null, 2)); }
