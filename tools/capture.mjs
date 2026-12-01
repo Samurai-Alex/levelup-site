@@ -13,7 +13,7 @@ const SITE = path.resolve(import.meta.dirname, '..'), APP = path.resolve(SITE, '
 const FFMPEG = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PAGES = ['home'];   // перший екран сайту
-export const THEMES = ['levelup', 'night', 'nebula', 'champagne', 'gold'];   // темні теми, відкриті з початку (classic, amethyst, ice у програмі більше немає)
+export const THEMES = ['levelup', 'steel', 'nebula', 'champagne', 'gold'];   // темні теми, відкриті з початку (з 1.11 «Сталь» замість «Зоряної ночі»)
 // живий фон у відео «Під себе» — завжди «Level Up» (кристали), у темах кольору теми: [фон, колір] ('' — природний, 'acc' — колір теми)
 const THEME_BG = Object.fromEntries(THEMES.map(th => [th, ['levelup', th === 'levelup' ? '' : 'acc']]));
 // у відео тема триває THEME_SEC, сусідні перетікають одна в одну за THEME_FADE; кінець плавно переходить у початок (безшовний повтор).
@@ -52,20 +52,29 @@ const crop = async (name, from, to, fixH = 0) => {
     const x = Math.min(...c.map(r => r.left)) - 12, y = Math.max(0, Math.min(...c.map(r => r.top)) - 12), b = Math.max(...c.map(r => r.bottom));
     const next = Math.min(Infinity, ...[...document.querySelectorAll('#page .card')].map(e => e.getBoundingClientRect().top).filter(t => t > b - 1));   // низ — не заходить на наступну картку
     return [x, y, Math.max(...c.map(r => r.right)) + 12 - x, ${fixH} ? ${fixH} / 1.5 : Math.min(b + 12, next - 4) - y]; })()`);
-  const m = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86, captureBeyondViewport: true, clip: {x: r[0], y: r[1], width: r[2], height: r[3], scale: 1.5}}), result = m.result; if (!result) throw new Error(name + ' ' + JSON.stringify(r) + ' ' + JSON.stringify(m.error));
+  await freeze(); const m = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86, captureBeyondViewport: true, clip: {x: r[0], y: r[1], width: r[2], height: r[3], scale: 1.5}}), result = m.result; if (!result) throw new Error(name + ' ' + JSON.stringify(r) + ' ' + JSON.stringify(m.error));
   fs.writeFileSync(path.join(IMG, name + '.webp'), Buffer.from(result.data, 'base64')); console.log('img/' + name + '.webp');
 };
 // карта й крипта в демо випадкові (ціни крипти ще й оновлюються після старту) — «За місяць» у капіталі піднімаємо до ~+4 % карткою (вона в базовій валюті)
 const CAP_UP = `{ const P = S.fin.cap.places[0], k = Object.keys(P.hist).sort().at(-1), td = keyOf(new Date()), d = capitalOn(shiftDays(td.slice(0, 7) + '-01', -1)) * 1.04 - capitalOn(td); if (d > 0) P.hist[k] += Math.ceil(d / 100) * 100; }`;
-const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`__seed(13); setLang('${l}'); S = demoState(); ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';   // скляні картки на живому фоні «Level Up» — як у відео (живий фон відкривається на вищому рівні — у демо вмикаємо)
+// курси (гривень за одиницю) на рік назад — щоб «Капітал» не чекав інтернету: без курсу картка показує «курс ще не завантажено»
+const RATES = `{ const r = {USD: 41.6, EUR: 48.3, RUB: 0.52, PLN: 11.4, GBP: 55.2}; for (let i = 0; i < 400; i++) S.fin.rates[shiftDays(keyOf(new Date()), -i)] = {...r}; }`;
+// фраза дня в усіх знімках і відео: без англійських вставок у uk/ru («Well done!» — тема англійської в програмі, а на сайті читається як чужа мова)
+// і до ситуації дня, не загальна 'any' («Пропустив день… Повертайся» поруч із серією 36 днів звучить дивно)
+const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`__seed(13); setLang('${l}'); S = demoState(); S.fin.rates = S.fin.rates || {}; ${RATES} ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';   // скляні картки на живому фоні «Level Up» — як у відео (живий фон відкривається на вищому рівні — у демо вмикаємо)
+  { const p0 = pickSofia; pickSofia = () => { let h; for (let i = 0; i < 80; i++) { h = p0(); const tx = h.replace(/<[^>]+>/g, '').replace(/LEVEL UP/g, ''); if ((PHRASES()[sofiaLast] || [])[2] !== 'any' && (LANG === 'en' || !/[A-Za-z]{3,}/.test(tx))) break; } return h; }; }
   save(); hideModal(); UI.welcome = false; YD = buildYear(S.year); render({nav: true}); 1`); await sleep(1500); };
-const page = async (p, theme = 'levelup') => { await ev(`hideModal(); S.theme = '${theme}'; applyTheme(); UI.page = '${p}'; render({nav: true}); window.scrollTo(0, 0); 1`); await sleep(1600); };
+const page = async (p, theme = 'levelup') => { await ev(`hideModal(); S.theme = '${theme}'; applyTheme(); UI.page = '${p}'; window.__noR = 0; render({nav: true}); window.scrollTo(0, 0); 1`); await sleep(1600); };
+// знімок за межами екрана (captureBeyondViewport) на мить розтягує вікно — у 1.11 спрацьовує медіазапит мобільного вигляду (mobile.js, MB_Q)
+// і render() повертає все, що скрипт прибрав зі сторінки. Тож від першого знімка до наступного page() render() на паузі
+const freeze = () => ev(`if (!window.__r0) { window.__r0 = render; render = (...a) => window.__noR ? undefined : window.__r0(...a); } window.__noR = 1; 1`);
 
 try {
   await cmd('Emulation.setDeviceMetricsOverride', {width: W, height: H, deviceScaleFactor: 1, mobile: false});
   // на знімках завжди ранок 10:30 (привітання й фраза дня збігаються) і без спливних повідомлень
   await cmd('Page.enable');
-  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `(() => { const R = Date, d = new R(), off = new R(d.getFullYear(), d.getMonth(), d.getDate(), 10, 30) - R.now();
+  // день зйомки — неділя в середині поточного місяця (12–18 число): тиждень спорту повний, ліміти бюджету ще не вичерпані
+  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `(() => { const R = Date, n = new R(), d = new R(n.getFullYear(), n.getMonth(), 12); d.setDate(12 + (7 - d.getDay()) % 7); const off = new R(d.getFullYear(), d.getMonth(), d.getDate(), 10, 30) - R.now();
     let sd = 13; window.__seed = n => sd = n; Math.random = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // одні й ті самі демо-дані щоразу
     window.Date = class extends R { constructor(...a) { super(...(a.length ? a : [R.now() + off])); } static now() { return R.now() + off; } };
     addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>#toast,#fx-notes,.hwx-flup,.fx-banner,.fx-conf{display:none!important}html.noxp .fx-xp{display:none!important}</style>')); })()`});
@@ -74,7 +83,8 @@ try {
     // демо-дані мовою l, кнопки-таблетки; без вікон згоди, опитування й «Що нового»
     fs.mkdirSync(path.join(IMG, l), {recursive: true});
     await setup(l);
-    for (const p of PAGES) { await page(p); await shot(`${l}/${p}`); }
+    for (const p of PAGES) { await page(p);
+      await shot(`${l}/${p}`); }
   }
 
   if (!only || only === 'lvl') for (const l of LANGS) {
@@ -89,18 +99,24 @@ try {
     await ev(`{ const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
       S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
       const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } 1`);
-    await ev(`UI.fx = {...(UI.fx || {}), srec: 1}; 1`); await page('sport'); await ev(`{ const c = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card'))[1]; c.remove(); const top = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')), h = top[2]; h.parentElement.style.gridTemplateColumns = '1fr'; h.remove(); document.querySelectorAll('.sp-gb').forEach(e => e.style.maxWidth = 'none'); document.querySelectorAll('.sp-rec')[3].remove(); document.querySelector('.sp-recs').style.gridTemplateColumns = 'repeat(2,1fr)'; document.querySelector('.sp-wk').style.gridTemplateColumns = 'repeat(7,minmax(0,1fr))'; document.querySelectorAll('.fm-hero .fm-io > *')[4]?.remove(); } 1`); await sleep(400); await crop(`${l}/lvl2b`, 0, 4, 1184); await ev(`document.getElementById('page').style.maxWidth = ''; 1`);   // історію прибрано: у вузькій колонці «6:10 хв/км» рвалося на два рядки
+    // з 1.11 «Спорт» без вкладок: лишаємо підсумок (розгорнутий клік по числу), «По днях» і рекорди; без швидкого запису, програми тренувань та історії
+    await ev(`UI.fx = {...(UI.fx || {}), srec: 1}; UI.spMore = true; 1`); await page('sport');   // не клік: його render() у фоновому Chrome спрацьовує лише під час знімка і повертає прибране
+    await ev(`{ const hero = document.querySelector('#page .fm-hero'), two = document.querySelector('#page .fm-two'); document.querySelector('#page .fm-q').remove(); document.querySelector('#page .prg-new').remove(); [...two.children].slice(1).forEach(e => e.remove()); two.style.gridTemplateColumns = '1fr';   // за класами, а не за номером картки
+      const io = [...hero.querySelectorAll('.sp-more > span')]; io[0].remove(); io.at(-1).remove();   // без «у порівнянні з минулим тижнем» (мінус червоним) і «км за місяць» — як було
+      document.querySelectorAll('.sp-gb').forEach(e => e.style.maxWidth = 'none'); document.querySelectorAll('.sp-rec')[3]?.remove(); document.querySelector('.sp-recs').style.gridTemplateColumns = 'repeat(2,1fr)'; document.querySelector('.sp-wk').style.gridTemplateColumns = 'repeat(7,minmax(0,1fr))'; } 1`);
+    await sleep(400); await crop(`${l}/lvl2b`, 0, 3, 1184); await ev(`document.getElementById('page').style.maxWidth = ''; 1`);
     // назва категорії в один рядок («Жильё и коммуналка» в програмі переноситься)
-    await page('finance'); await ev(`document.querySelectorAll('.fm-cat').forEach(e => e.style.gridTemplateColumns = '22px minmax(80px,190px) 1fr 80px'); const cs = document.querySelectorAll('.fm-cat'); [...cs].slice(-2).forEach(e => e.remove()); 1`); await crop(`${l}/lvl3`, 0, 4, FIN_H);
+    await page('finance'); await ev(`document.querySelectorAll('.fm-cat').forEach(e => e.style.gridTemplateColumns = '22px minmax(80px,190px) 1fr 80px'); 1`); await crop(`${l}/lvl3`, 0, 4, FIN_H);
     // «Капітал» з графіком росту по місяцях (трейдинг на головній не показуємо — ним користуються не всі)
     // у кадрі — загальний капітал і графік по місяцях; «Де лежать гроші» й «Цілі» прибрано, щоб не розтягувати кадр
-    await ev(`${CAP_UP} UI.fin = 'capital'; UI.fx = {...(UI.fx || {}), cdyn: 1}; 1`); await page('finance'); await ev(`{ document.querySelector('#page .fm-two').remove(); const cc = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')).pop(), cs = getComputedStyle(cc); cc.style.paddingTop = (parseFloat(cs.paddingTop) + 14) + 'px'; cc.style.paddingBottom = (parseFloat(cs.paddingBottom) + 14) + 'px'; } 1`); await crop(`${l}/lvl3b`, 0, 2, FIN_H);
+    await ev(`${CAP_UP} UI.fin = 'capital'; UI.fx = {...(UI.fx || {}), cdyn: 1}; 1`); await page('finance'); await ev(`{ document.querySelectorAll('#page .fm-two').forEach(e => e.remove());   // з 1.11 і «Де лежать гроші» / «Цілі» — теж .fm-two
+      const cc = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')).pop(), cs = getComputedStyle(cc); cc.style.paddingTop = (parseFloat(cs.paddingTop) + 14) + 'px'; cc.style.paddingBottom = (parseFloat(cs.paddingBottom) + 14) + 'px'; } 1`); await crop(`${l}/lvl3b`, 0, 2, FIN_H);
     // «Активи» (криптопортфель) на сайті не показуємо — LVL 3 про бюджет (рішення власника)
     await ev(`document.getElementById('page').style.maxWidth = ''; 1`);
     await ev(`UI.fin = 'budget'; 1`);
     // фраза з підказки поля → розібрані записи (звичайний розборщик, без ключа ШІ); «Зарядка» — готова звичка з вибору, у демо її додано
     await ev(`{ const nm = t('hp.morning'); if (!hpHave(nm)) S.habits.push({id: uid(), name: nm, color: PALETTE[S.habits.length % PALETTE.length], icon: 'ti:sunrise'});
-      const tx = t('qkPh', {c: qkEx()}).replace(/^\\S+ /, '').replace(/ · /g, ', '); UI.qk = {text: tx, res: parseQuickAll(tx)}; } 1`);
+      const tx = t('qkPh', {c: qkEx()}).replace(/ · /g, ', '); UI.qk = {text: tx, res: parseQuickAll(tx)}; } 1`);   // з 1.11 підказка без «напр.:» на початку — нічого не відрізаємо
     await page('home'); await crop(`${l}/lvl4`, 1, 2);   // лише поле: нова звичка без історії знижує відсотки й серію в шапці
   }
 

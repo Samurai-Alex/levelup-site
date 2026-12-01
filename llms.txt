@@ -1,0 +1,32 @@
+# LEVEL UP
+
+> LEVEL UP (also "LEVEL UP Tracker") is a desktop app for Windows 10 and 11 that turns habits, health, money and workouts into a game: every tracked action earns XP, your level grows, and titles and 30+ achievements unlock. Data stays on the user's computer: no account, no ads, works offline. Free during the open beta; everyone who downloads before release keeps it free forever. After release it will cost $14.99 once, with no subscription. An Android version is waiting for Google Play approval. Interface in Ukrainian, Russian and English.
+
+## What it does
+
+- Habits: ready-made habit sets or your own, reminders, streaks, heat maps, weekly/monthly/yearly stats.
+- Health: sleep, water, coffee, mood and vitamins in a couple of clicks; the app notices links, e.g. how much sleep an extra coffee costs.
+- Money: income and expenses by category, monthly limits with a daily "safe to spend" hint, recurring payments, accounts and savings ("Capital").
+- Sport: workouts, steps and kilometres.
+- Quick input: one line such as "coffee 250, run 30 min" is split into an expense and a workout. Works without AI.
+- Optional AI with a free Google Gemini or Groq key: receipt photos, monthly summaries, settings changed by a plain request.
+- Themes, live backgrounds, glass cards, widgets on the home screen; new themes unlock with levels.
+- Automatic updates and automatic backups to a folder the user picks (for example OneDrive).
+
+## Main pages
+
+- [Home (English)](https://levelup-tracker.com/en/): features, install steps, pricing, FAQ
+- [Home (Ukrainian)](https://levelup-tracker.com/uk/)
+- [Home (Russian)](https://levelup-tracker.com/)
+- [Habit tracker for Windows](https://levelup-tracker.com/en/habit-tracker.html)
+- [Expense tracker for PC](https://levelup-tracker.com/en/expense-tracker.html)
+- [LEVEL UP vs Habitica](https://levelup-tracker.com/en/levelup-vs-habitica.html)
+- [LEVEL UP vs Notion](https://levelup-tracker.com/en/levelup-vs-notion.html)
+- [What's new](https://levelup-tracker.com/news.html): release notes
+
+## Policies
+
+- [Privacy policy](https://levelup-tracker.com/privacy.html)
+- [Terms of use](https://levelup-tracker.com/terms.html)
+- [About the project](https://levelup-tracker.com/about.html)
+- [Contact](https://levelup-tracker.com/contact.html): support@levelup-tracker.com

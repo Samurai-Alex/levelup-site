@@ -1,5 +1,5 @@
 // Лічильник LEVEL UP (dl.levelup-tracker.com), без cookies:
-//   /dl?from=head|hero|price|fin&v=src_tg — рахує натискання (з якої кнопки й звідки прийшла людина) й віддає установник; /count — скільки всього
+//   /dl?from=head|hero|price|inst|fin&v=src_tg — рахує натискання (з якої кнопки й звідки прийшла людина) й віддає установник; /count — скільки всього
 //   /e?k=a,b,c — події сторінки за день: перегляди, мова, дійшов до розділу, звідки прийшов (воронка)
 //   щопонеділка о 9:00 за Києвом — звіт за тиждень у Telegram (бот підтримки, секрети BOT_TOKEN і ADMIN_CHAT);
 //   /reviews — опубліковані відгуки; POST /review — новий відгук (ім'я, зірки, текст) іде адміну в Telegram на перевірку,
@@ -13,7 +13,7 @@ const FILE = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/dow
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|lighthouse/i;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' };
 // лише відомі події — щоб ніхто не засмічував базу довільними ключами
-const EV = /^(view_(ru|uk|en)|mob|win|lvl[1-5]|more|inst|price|faq|fin|theme|howto|share|review|dl_(head|hero|price|fin)|cc_[A-Z]{2}|direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}|dlv_(direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}))$/;
+const EV = /^(view_(ru|uk|en)|mob|win|lvl[1-5]|more|inst|price|faq|fin|theme|howto|share|review|dl_(head|hero|price|inst|fin)|cc_[A-Z]{2}|direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}|dlv_(direct|ref_[a-z0-9]{1,20}|src_[a-z0-9]{1,12}))$/;
 const day = (d = new Date()) => d.toISOString().slice(0, 10);
 const add = (env, keys) => env.DB.batch(keys.map(k => env.DB.prepare('INSERT INTO ev (day, k, n) VALUES (?1, ?2, 1) ON CONFLICT (day, k) DO UPDATE SET n = n + 1').bind(day(), k)));
 
@@ -111,7 +111,7 @@ export async function report(env, days = 7, send = true) {
   // перші кроки: хто з установок дійшов до якого кроку (shortcut: усі рядки в JS, як і act)
   // без таблиці st ховаємо лише цей розділ, а не весь звіт
   const sr = await env.DB.prepare('SELECT id, e, day FROM st WHERE day >= ?1').bind('2000-01-01').all().then(r => r.results, () => []);
-  const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_fin'];
+  const tot = (o, ks) => ks.reduce((a, k) => a + (o[k] || 0), 0), VK = ['view_ru', 'view_uk', 'view_en'], DK = ['dl_head', 'dl_hero', 'dl_price', 'dl_inst', 'dl_fin'];
   // скачування за весь час — з лічильника c: він рахує всі переходи на установник, а dl_* — лише кнопки сайту
   const dlAll = ALL ? ((await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()) || {}).n || 0 : 0;
   // % посетителей — лише від натискань кнопок сайту (dlBtn), бо c рахує й переходи з інших місць
@@ -127,7 +127,7 @@ export async function report(env, days = 7, send = true) {
   const sec = (title, lines) => { lines = lines.filter(Boolean); if (lines.length) out.push('', title, ...lines.map(l => '  ' + l)); };
 
   // сайт: головні цифри
-  const btn = [['dl_head', 'шапка'], ['dl_hero', 'первый экран'], ['dl_price', 'цены'], ['dl_fin', 'внизу']].filter(([k]) => g(k)).map(([k, t]) => t + ' ' + g(k)).join(' · ');
+  const btn = [['dl_head', 'шапка'], ['dl_hero', 'первый экран'], ['dl_price', 'цены'], ['dl_inst', 'установка'], ['dl_fin', 'внизу']].filter(([k]) => g(k)).map(([k, t]) => t + ' ' + g(k)).join(' · ');
   sec('🌐 САЙТ', [
     views && `Посещения: ${num(views)}${dt(views, pViews)}`,
     views && `  языки: ${VK.filter(k => g(k)).map(k => k.slice(5) + ' ' + g(k)).join(' · ')}`,
