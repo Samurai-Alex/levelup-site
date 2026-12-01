@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — LEVEL UP</title>
+<meta name="description" content="Какие данные обрабатывают программа и сайт LEVEL UP и как ими управлять.">
+<link rel="canonical" href="https://levelup-tracker.com/privacy.html">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="docs.css?v=2">
+</head>
+<body>
+<main class="wrap">
+
+<article data-l="ru" data-desc="Какие данные обрабатывают программа и сайт LEVEL UP и как ими управлять.">
+<h1>Политика конфиденциальности</h1>
+<p class="upd">Действует с 30 ноября 2026 года</p>
+<div class="box">Коротко: всё, что вы записываете в LEVEL UP, хранится только на вашем устройстве — компьютере или телефоне. Учётной записи и рекламы нет. Синхронизация между устройствами зашифрована: разработчик не может прочитать ваши записи. Раз в день программа сообщает разработчику только то, что она запускалась (анонимный номер установки и версия), — без ваших записей. Остальное разработчик получает, только когда вы сами отправляете отзыв или согласились на отчёты об ошибках.</div>
+
+<h2>1. Кто обрабатывает данные</h2>
+<p>LEVEL UP — программа для учёта привычек, финансов и спорта для Windows и Android (далее — «программа»), и сайт levelup-tracker.com (далее — «сайт»). Всё сказанное относится к обеим версиям программы, если не указано иное. Вопросы о данных: <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>.</p>
+
+<h2>2. Данные в программе</h2>
+<p>Привычки, отметки, операции, категории, тренировки, заметки и настройки хранятся на вашем устройстве: в файле на компьютере или в памяти приложения на телефоне. Мы не имеем к ним доступа. На компьютере автокопии сохраняются только в папку, которую вы выбрали (например, OneDrive или Google Drive — тогда к ним применяются правила этого сервиса).</p>
+
+<h2>3. Что программа отправляет в интернет</h2>
+<ul>
+<li><b>Курсы валют</b> — запрос к НБУ (bank.gov.ua), а если он недоступен — к open.er-api.com и currency-api (jsDelivr). Передаётся только дата и валюта.</li>
+<li><b>Обновления</b> — на компьютере проверка новой версии на GitHub. На телефоне программа обновления не проверяет.</li>
+<li><b>Модель распознавания голоса</b> — однократное скачивание с Hugging Face, если вы выбрали распознавание на компьютере.</li>
+<li><b>Голосовой ввод на телефоне</b> — речь распознаёт системный сервис телефона (обычно Google); звук может уходить на его серверы и обрабатывается по его правилам. Если вы добавили ключ ИИ, звук уходит в Groq или Google.</li>
+<li><b>ИИ-функции</b> — только если вы сами добавили ключ Groq или Google Gemini. Тогда в этот сервис уходит то, что нужно функции: фраза или запись голоса, фото чека, сводные цифры для выводов и итогов, а в чате «Спросите свои данные» — сводки записей с комментариями: операции и примечания к ним, названия привычек, тренировки, сводки здоровья за 60 дней (сон, вода, кофе, настроение, энергия, вес), заметки дня и сохранённые фразы для изучения языка. Ключ хранится только на этом устройстве. Обработку в этих сервисах регулируют их собственные политики.</li>
+<li><b>Синхронизация телефона и компьютера</b> — только если вы её включили. Данные шифруются на устройстве ключом из вашего кода синхронизации (AES-GCM, 256 бит), и через сервер (Cloudflare Workers) проходит только шифр: ни разработчик, ни Cloudflare не могут прочитать ваши записи. Сервер видит идентификатор синхронизации (он получается из кода), IP-адрес, время и размер записей. Когда вы меняете код синхронизации, старая зашифрованная копия удаляется с сервера.</li>
+</ul>
+<p>Во всех этих запросах ваш IP-адрес виден соответствующему сервису, как при открытии любого сайта.</p>
+
+<h2>4. Что получает разработчик</h2>
+<ul>
+<li><b>Отметка запуска</b> — раз в день: анонимный случайный номер установки (тот же, что у отзывов, без имени и почты) и версия программы — с компьютера и с телефона. Так разработчик видит, сколько людей пользуются программой и возвращаются к ней. Ваши записи не передаются, IP-адрес не сохраняется. Отключить: «Настройки → Общие → Анонимная статистика».</li>
+<li><b>Отзыв</b> («Сообщить об ошибке», «Предложить идею») — только когда вы нажали «Отправить»: ваш текст, контакт (если вы его указали), версия программы и, если оставлена галочка, версия Windows (на телефоне — Android) и язык. К отзыву добавляется анонимный случайный номер установки (без имени и почты) — по нему разработчик может ответить, а программа забирает ответ. Ответы хранятся до 6 месяцев.</li>
+<li><b>Отчёты об ошибках</b> — только если вы согласились: текст ошибки, место в коде, открытая страница, версия программы, версия Windows (на телефоне — Android) и язык. Без ваших записей.</li>
+<li><b>Сообщение в Telegram-бот</b> @levelup_otzyvy_bot — ваш текст или вложение, имя и ник в Telegram и номер чата, чтобы ответить вам. Пересылка идёт через Cloudflare Workers.</li>
+<li><b>Оценка</b> (через несколько дней использования, по желанию): звёзды, ваш комментарий, число дней с установки, число привычек и язык.</li>
+</ul>
+<p>Эти сообщения доставляются через Cloudflare Workers и Telegram и используются только для исправления ошибок и улучшения программы. Основание — ваше согласие (GDPR, ст. 6(1)(a)); его можно отозвать в «Настройках». Сообщения хранятся, пока нужны для этой цели, и удаляются по вашему запросу.</p>
+
+<h2>5. Разрешения на Android</h2>
+<ul>
+<li><b>Микрофон</b> — голосовой ввод.</li>
+<li><b>Камера</b> — сканировать QR-код синхронизации. Снимок не сохраняется и не покидает телефон.</li>
+<li><b>Уведомления и точные будильники</b> — напоминания о привычках и сигнал конца таймера в выбранное вами время.</li>
+<li><b>Фоновая служба</b> — таймер фокуса: отсчёт в уведомлении, пока идёт запущенный вами таймер.</li>
+</ul>
+<p>Любое разрешение можно отозвать в настройках телефона — тогда перестанет работать только связанная с ним функция.</p>
+
+<h2>6. Сайт</h2>
+<p>Сайт размещён на GitHub Pages; GitHub может записывать технические данные о посещении (IP-адрес, браузер) по своей политике. Сайт не использует cookies и рекламу. Чтобы понимать, сколько людей заходит на сайт и откуда, работает Cloudflare Web Analytics: он считает посещения без cookies и не следит за вами на других сайтах. В браузере сохраняется только выбранный язык. Номер последней версии сайт узнаёт у GitHub.</p>
+<p>Отзыв, который вы оставляете на сайте, — оценка, имя (можно вымышленное) и текст — сохраняется у разработчика и после проверки публикуется на сайте. Чтобы удалить свой отзыв, напишите на support@levelup-tracker.com.</p>
+
+<h2>7. Ваши права</h2>
+<p>Вы можете в любой момент удалить все данные программы («Настройки → Данные → Демо и сброс → Стереть всё», удалив программу с её папкой на компьютере или удалив приложение на телефоне). Зашифрованная копия синхронизации удаляется с сервера, когда вы меняете код синхронизации. По данным, которые вы отправляли разработчику, вы можете запросить доступ, исправление или удаление, а также отозвать согласие — напишите на <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>. Если вы в ЕС, вы также вправе подать жалобу в надзорный орган по защите данных.</p>
+
+<h2>8. Дети</h2>
+<p>Программа не предназначена для детей младше 16 лет, и мы сознательно не получаем их данные.</p>
+
+<h2>9. Изменения</h2>
+<p>Если политика изменится, новая версия появится на этой странице с новой датой.</p>
+</article>
+
+<article data-l="uk" data-desc="Які дані обробляють програма й сайт LEVEL UP і як ними керувати.">
+<h1>Політика конфіденційності</h1>
+<p class="upd">Діє з 30 листопада 2026 року</p>
+<div class="box">Коротко: усе, що ви записуєте в LEVEL UP, зберігається лише на вашому пристрої — компʼютері чи телефоні. Облікового запису й реклами немає. Синхронізація між пристроями зашифрована: розробник не може прочитати ваші записи. Раз на день програма повідомляє розробнику лише те, що її запускали (анонімний номер установки й версія), — без ваших записів. Решту розробник отримує, лише коли ви самі надсилаєте відгук або погодилися на звіти про помилки.</div>
+
+<h2>1. Хто обробляє дані</h2>
+<p>LEVEL UP — програма для обліку звичок, фінансів і спорту для Windows і Android («програма»), і сайт levelup-tracker.com («сайт»). Усе сказане стосується обох версій програми, якщо не зазначено інше. Питання щодо даних: <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>.</p>
+
+<h2>2. Дані в програмі</h2>
+<p>Звички, відмітки, операції, категорії, тренування, нотатки й налаштування зберігаються на вашому пристрої: у файлі на компʼютері або в памʼяті застосунку на телефоні. Ми не маємо до них доступу. На компʼютері автокопії зберігаються лише в папку, яку ви вибрали (наприклад, OneDrive чи Google Drive — тоді діють правила цього сервісу).</p>
+
+<h2>3. Що програма надсилає в інтернет</h2>
+<ul>
+<li><b>Курси валют</b> — запит до НБУ (bank.gov.ua), а якщо він недоступний — до open.er-api.com і currency-api (jsDelivr). Передається лише дата й валюта.</li>
+<li><b>Оновлення</b> — на компʼютері перевірка нової версії на GitHub. На телефоні програма оновлень не перевіряє.</li>
+<li><b>Модель розпізнавання голосу</b> — одноразове завантаження з Hugging Face, якщо ви вибрали розпізнавання на компʼютері.</li>
+<li><b>Голосове введення на телефоні</b> — мовлення розпізнає системний сервіс телефона (зазвичай Google); звук може йти на його сервери й обробляється за його правилами. Якщо ви додали ключ ШІ, звук іде в Groq чи Google.</li>
+<li><b>ШІ-функції</b> — лише якщо ви самі додали ключ Groq чи Google Gemini. Тоді в цей сервіс іде те, що потрібно функції: фраза чи запис голосу, фото чека, зведені цифри для висновків і підсумків, а в чаті «Спитайте свої дані» — зведення записів із коментарями: операції й примітки до них, назви звичок, тренування, зведення здоровʼя за 60 днів (сон, вода, кава, настрій, енергія, вага), нотатки дня і збережені фрази для вивчення мови. Ключ зберігається лише на цьому пристрої. Обробку в цих сервісах регулюють їхні власні політики.</li>
+<li><b>Синхронізація телефона й компʼютера</b> — лише якщо ви її ввімкнули. Дані шифруються на пристрої ключем із вашого коду синхронізації (AES-GCM, 256 біт), і через сервер (Cloudflare Workers) проходить лише шифр: ні розробник, ні Cloudflare не можуть прочитати ваші записи. Сервер бачить ідентифікатор синхронізації (він отримується з коду), IP-адресу, час і розмір записів. Коли ви змінюєте код синхронізації, стара зашифрована копія видаляється із сервера.</li>
+</ul>
+<p>У всіх цих запитах ваша IP-адреса видна відповідному сервісу, як під час відкриття будь-якого сайту.</p>
+
+<h2>4. Що отримує розробник</h2>
+<ul>
+<li><b>Позначка запуску</b> — раз на день: анонімний випадковий номер установки (той самий, що й у відгуків, без імені й пошти) і версія програми — з компʼютера й з телефона. Так розробник бачить, скільки людей користуються програмою й повертаються до неї. Ваші записи не передаються, IP-адреса не зберігається. Вимкнути: «Налаштування → Загальні → Анонімна статистика».</li>
+<li><b>Відгук</b> («Повідомити про помилку», «Запропонувати ідею») — лише коли ви натиснули «Надіслати»: ваш текст, контакт (якщо вказали), версія програми та, якщо лишили галочку, версія Windows (на телефоні — Android) і мова. До відгуку додається анонімний випадковий номер установки (без імені й пошти) — за ним розробник може відповісти, а програма забирає відповідь. Відповіді зберігаються до 6 місяців.</li>
+<li><b>Звіти про помилки</b> — лише якщо ви погодилися: текст помилки, місце в коді, відкрита сторінка, версія програми, версія Windows (на телефоні — Android) і мова. Без ваших записів.</li>
+<li><b>Повідомлення в Telegram-бот</b> @levelup_otzyvy_bot — ваш текст чи вкладення, імʼя й нік у Telegram і номер чату, щоб відповісти вам. Пересилання йде через Cloudflare Workers.</li>
+<li><b>Оцінка</b> (через кілька днів користування, за бажанням): зірки, ваш коментар, кількість днів від встановлення, кількість звичок і мова.</li>
+</ul>
+<p>Ці повідомлення доставляються через Cloudflare Workers і Telegram і використовуються лише для виправлення помилок і покращення програми. Підстава — ваша згода (GDPR, ст. 6(1)(a)); її можна відкликати в «Налаштуваннях». Повідомлення зберігаються, доки потрібні для цієї мети, і видаляються на ваш запит.</p>
+
+<h2>5. Дозволи на Android</h2>
+<ul>
+<li><b>Мікрофон</b> — голосове введення.</li>
+<li><b>Камера</b> — сканувати QR-код синхронізації. Знімок не зберігається й не залишає телефон.</li>
+<li><b>Сповіщення й точні будильники</b> — нагадування про звички та сигнал кінця таймера у вибраний вами час.</li>
+<li><b>Фонова служба</b> — таймер фокусу: відлік у сповіщенні, поки триває запущений вами таймер.</li>
+</ul>
+<p>Будь-який дозвіл можна відкликати в налаштуваннях телефона — тоді перестане працювати лише повʼязана з ним функція.</p>
+
+<h2>6. Сайт</h2>
+<p>Сайт розміщено на GitHub Pages; GitHub може записувати технічні дані про відвідування (IP-адреса, браузер) за своєю політикою. Сайт не використовує cookies і рекламу. Щоб розуміти, скільки людей заходить на сайт і звідки, працює Cloudflare Web Analytics: він рахує відвідування без cookies і не стежить за вами на інших сайтах. У браузері зберігається лише вибрана мова. Номер останньої версії сайт дізнається в GitHub.</p>
+<p>Відгук, який ви залишаєте на сайті, — оцінка, імʼя (можна вигадане) і текст — зберігається в розробника й після перевірки публікується на сайті. Щоб видалити свій відгук, напишіть на support@levelup-tracker.com.</p>
+
+<h2>7. Ваші права</h2>
+<p>Ви можете будь-коли видалити всі дані програми («Налаштування → Дані → Демо й скидання → Стерти все», видаливши програму з її папкою на компʼютері або видаливши застосунок на телефоні). Зашифрована копія синхронізації видаляється із сервера, коли ви змінюєте код синхронізації. Щодо даних, які ви надсилали розробнику, можна запросити доступ, виправлення чи видалення, а також відкликати згоду — напишіть на <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>. Якщо ви в ЄС, ви також маєте право подати скаргу до наглядового органу із захисту даних.</p>
+
+<h2>8. Діти</h2>
+<p>Програма не призначена для дітей до 16 років, і ми свідомо не отримуємо їхніх даних.</p>
+
+<h2>9. Зміни</h2>
+<p>Якщо політика зміниться, нова версія зʼявиться на цій сторінці з новою датою.</p>
+</article>
+
+<article data-l="en" data-desc="What data the LEVEL UP app and website process and how to manage it.">
+<h1>Privacy policy</h1>
+<p class="upd">Effective 30 November 2026</p>
+<div class="box">In short: everything you record in LEVEL UP stays on your device — your computer or phone. There is no account and no ads. Sync between devices is encrypted: the developer cannot read your records. Once a day the app tells the developer only that it was opened (an anonymous install number and the version) — never your records. Anything else reaches the developer only when you send feedback yourself or have agreed to error reports.</div>
+
+<h2>1. Who processes data</h2>
+<p>LEVEL UP is an app for tracking habits, money and sport for Windows and Android (the “app”), together with the website levelup-tracker.com (the “site”). Everything here applies to both versions of the app unless stated otherwise. Data questions: <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>.</p>
+
+<h2>2. Data in the app</h2>
+<p>Habits, check-offs, transactions, categories, workouts, notes and settings are stored on your device: in a file on your computer or in the app’s storage on your phone. We have no access to them. On a computer, auto-backups go only to a folder you choose (for example OneDrive or Google Drive, in which case that service’s terms apply).</p>
+
+<h2>3. What the app sends over the internet</h2>
+<ul>
+<li><b>Exchange rates</b> — a request to the NBU (bank.gov.ua), or, if it is unreachable, to open.er-api.com and currency-api (jsDelivr). Only the date and currency are sent.</li>
+<li><b>Updates</b> — on a computer, a check for a new version on GitHub. On a phone the app does not check for updates.</li>
+<li><b>Voice model</b> — a one-time download from Hugging Face if you choose on-device recognition.</li>
+<li><b>Voice input on a phone</b> — speech is recognised by the phone’s system speech service (usually Google); audio may be sent to its servers and is handled under its own policy. If you added an AI key, audio goes to Groq or Google.</li>
+<li><b>AI features</b> — only if you added your own Groq or Google Gemini key. That service then receives what the feature needs: a phrase or voice clip, a receipt photo, summary figures for insights and reviews, and in the “Ask your data” chat, summaries of your records with comments: transactions and their notes, habit names, workouts, 60-day health summaries (sleep, water, coffee, mood, energy, weight), daily notes and saved phrases for language learning. The key stays on this device. Processing by those services is governed by their own policies.</li>
+<li><b>Phone–computer sync</b> — only if you turned it on. Data is encrypted on the device with a key derived from your sync code (AES-GCM, 256-bit), and only ciphertext passes through the server (Cloudflare Workers): neither the developer nor Cloudflare can read your records. The server sees a sync identifier (derived from the code), your IP address, and the time and size of uploads. When you change the sync code, the old encrypted copy is deleted from the server.</li>
+</ul>
+<p>In all these requests your IP address is visible to the service, as when opening any website.</p>
+
+<h2>4. What the developer receives</h2>
+<ul>
+<li><b>Launch ping</b> — once a day: an anonymous random install number (the same one used for feedback, no name or email) and the app version — from both computer and phone. This shows the developer how many people use the app and come back to it. Your records are never sent and your IP address is not stored. To turn it off: Settings → General → Anonymous statistics.</li>
+<li><b>Feedback</b> (“Report a bug”, “Suggest an idea”) — only when you press “Send”: your text, a contact if you gave one, the app version and, if the box is ticked, the Windows version (Android on a phone) and language. An anonymous random install number (no name or email) is attached so the developer can reply and the app can fetch the reply. Replies are kept for up to 6 months.</li>
+<li><b>Error reports</b> — only if you agreed: the error text, the place in the code, the open page, the app version, the Windows version (Android on a phone) and language. Never your records.</li>
+<li><b>A message to the Telegram bot</b> @levelup_otzyvy_bot — your text or attachment, your Telegram name and username, and the chat number so we can reply. It is relayed via Cloudflare Workers.</li>
+<li><b>Rating</b> (optional, after a few days of use): stars, your comment, days since install, number of habits and language.</li>
+</ul>
+<p>These messages are delivered via Cloudflare Workers and Telegram and used only to fix bugs and improve the app. The legal basis is your consent (GDPR Art. 6(1)(a)); you can withdraw it in Settings. Messages are kept only as long as needed for that purpose and deleted on request.</p>
+
+<h2>5. Android permissions</h2>
+<ul>
+<li><b>Microphone</b> — voice input.</li>
+<li><b>Camera</b> — to scan the sync QR code. The image is not saved and never leaves the phone.</li>
+<li><b>Notifications and exact alarms</b> — habit reminders and the timer-end signal at the time you choose.</li>
+<li><b>Foreground service</b> — the focus timer: a countdown in a notification while a timer you started is running.</li>
+</ul>
+<p>You can revoke any permission in your phone settings; only the related feature will stop working.</p>
+
+<h2>6. The site</h2>
+<p>The site is hosted on GitHub Pages; GitHub may log technical visit data (IP address, browser) under its own policy. The site uses no cookies and no ads. To see how many people visit and where they come from, it uses Cloudflare Web Analytics, which counts visits without cookies and does not track you on other sites. Only your chosen language is stored in the browser. The site asks GitHub for the latest version number.</p>
+<p>A review you leave on the site — the rating, a name (it can be made up) and the text — is stored by the developer and published on the site after a check. To remove your review, write to support@levelup-tracker.com.</p>
+
+<h2>7. Your rights</h2>
+<p>You can delete all app data at any time (Settings → Data → Demo and reset → Erase everything, by uninstalling the app with its folder on a computer, or by uninstalling the app on a phone). The encrypted sync copy is deleted from the server when you change the sync code. For data you sent to the developer you can request access, correction or deletion, and withdraw consent — write to <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>. If you are in the EU you may also complain to a data protection authority.</p>
+
+<h2>8. Children</h2>
+<p>The app is not intended for children under 16, and we do not knowingly receive their data.</p>
+
+<h2>9. Changes</h2>
+<p>If this policy changes, the new version will appear on this page with a new date.</p>
+</article>
+
+</main>
+<script src="docs.js?v=2"></script>
+<!-- Cloudflare Web Analytics: відвідування без cookies; токен публічний (вкладка Web Analytics у Cloudflare) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bdae1f94f8e42ca974cc4a9470ef2e1"}'></script>
+</body>
+</html>

@@ -1,24 +1,16 @@
-// Шапка, підвал і мова для сторінок-документів. Мова спільна з головною (localStorage 'lang').
+// Шапка й підвал сторінок-документів. Кожна мова — окрема сторінка (/about.html, /uk/about.html, /en/about.html; збирає tools/docs.mjs),
+// мова береться з <html lang>, перемикач веде на ту саму сторінку іншою мовою й запамʼятовує вибір (спільний з головною localStorage 'lang').
 const DOC_T = {
-  uk: {home: 'На головну', about: 'Про проєкт', terms: 'Умови використання', privacy: 'Конфіденційність', contact: 'Контакти'},
-  ru: {home: 'На главную', about: 'О проекте', terms: 'Условия использования', privacy: 'Конфиденциальность', contact: 'Контакты'},
-  en: {home: 'Home', about: 'About', terms: 'Terms of use', privacy: 'Privacy', contact: 'Contacts'},
+  uk: {about: 'Про проєкт', terms: 'Умови використання', privacy: 'Конфіденційність', contact: 'Контакти'},
+  ru: {about: 'О проекте', terms: 'Условия использования', privacy: 'Конфиденциальность', contact: 'Контакты'},
+  en: {about: 'About', terms: 'Terms of use', privacy: 'Privacy', contact: 'Contacts'},
 };
-const DOC_PAGES = ['about', 'terms', 'privacy', 'contact'];
+const DOC_PAGES = ['about', 'terms', 'privacy', 'contact'], HOME = {ru: '/', uk: '/uk/', en: '/en/'};
+const lang = DOC_T[document.documentElement.lang] ? document.documentElement.lang : 'ru';
 const here = (location.pathname.split('/').pop() || '').replace('.html', '');
-document.body.insertAdjacentHTML('afterbegin', `<header><div class="wrap bar"><a class="logo" href="./"><img src="img/icon.png" alt=""><span>LEVEL UP</span></a>
-  <div class="lang" role="group" aria-label="Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></header>`);
-document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap foot"><span class="cp">© 2026 LEVEL UP</span>${DOC_PAGES.map(p => `<a href="${p}.html" data-d="${p}"${p === here ? ' aria-current="page"' : ''}></a>`).join('')}</div></footer>`);
-let lang;
-try { lang = localStorage.getItem('lang'); } catch (e) { /* приватне вікно */ }
-if (!DOC_T[lang]) { const n = (navigator.language || 'en').slice(0, 2); lang = n === 'uk' ? 'uk' : n === 'ru' || n === 'be' ? 'ru' : 'en'; }
-function setLang(l) {
-  lang = l; document.documentElement.lang = l;
-  document.querySelectorAll('article[data-l]').forEach(a => a.classList.toggle('on', a.dataset.l === l));
-  document.querySelectorAll('[data-d]').forEach(e => { e.textContent = DOC_T[l][e.dataset.d]; });
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
-  const h = document.querySelector(`article[data-l="${l}"] h1`); if (h) document.title = `${h.textContent} — LEVEL UP`;
-  try { localStorage.setItem('lang', l); } catch (e) { /* */ }
-}
-document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-setLang(lang);
+const docUrl = (l, d) => HOME[l] + d + '.html';
+document.body.insertAdjacentHTML('afterbegin', `<header><div class="wrap bar"><a class="logo" href="${HOME[lang]}"><img src="/img/icon.png" alt=""><span>LEVEL UP</span></a>
+  <div class="lang" role="group" aria-label="Language">${['uk', 'ru', 'en'].map(l => `<a href="${docUrl(l, here)}" hreflang="${l}" data-l="${l}"${l === lang ? ' class="on"' : ''}>${l === 'uk' ? 'UA' : l.toUpperCase()}</a>`).join('')}</div></div></header>`);
+document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap foot"><span class="cp">© 2026 LEVEL UP</span>${DOC_PAGES.map(p => `<a href="${docUrl(lang, p)}"${p === here ? ' aria-current="page"' : ''}>${DOC_T[lang][p]}</a>`).join('')}</div></footer>`);
+document.querySelectorAll('.lang a').forEach(a => a.onclick = () => { try { localStorage.setItem('lang', a.dataset.l); } catch (e) { /* приватне вікно */ } });
+try { localStorage.setItem('lang', lang); } catch (e) { /* */ }

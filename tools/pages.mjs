@@ -6,12 +6,12 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {LANDING, buildLanding} from './landing.mjs';
 import {renderNews} from './news.mjs';
+import {buildDocs, DOC_NAMES, docUrl} from './docs.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..'), URL0 = 'https://levelup-tracker.com';
 const PAGES = {ru: '/', uk: '/uk/', en: '/en/'}, LOCALE = {ru: 'ru_RU', uk: 'uk_UA', en: 'en_US'};
-const DOCS = ['about.html', 'terms.html', 'privacy.html', 'contact.html', 'news.html'];
 
-const src = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+const src = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').replace(/\r\n/g, '\n');   // git на Windows (autocrlf) кладе в робочу копію CRLF
 const lit = src.match(/\nconst L = (\{[\s\S]*?\}\});\n/);
 if (!lit) throw new Error('не знайшов const L = {...}; в index.html');
 const L = new Function(`return ${lit[1]}`)();
@@ -48,7 +48,7 @@ for (const [l, p] of Object.entries(PAGES)) {
     .replace(/(["`(])\/img\/(ru|uk|en)\//g, `$1/img/${l}/`)   // знімки програми мовою сторінки
     .replace(/\n<script type="application\/ld\+json">[^\n]*/g, '')
     .replace(/(<meta property="og:locale"[^\n]*)/, (m, a) => `${a}\n<script type="application/ld+json">${ldJson(l, p, T)}</script>`)   // функцією: «$14.99» у текстах рядок заміни прочитав би як групу $1
-    .replace(/href="\/(?:uk\/|en\/)?([a-z-]+)\.html"/g, (m, f) => { const id = LAND_SRC[f] || Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : m; })
+    .replace(/href="\/(?:uk\/|en\/)?([a-z-]+)\.html"/g, (m, f) => { const id = LAND_SRC[f] || Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : DOC_NAMES.includes(f) ? `href="${docUrl(l, f)}"` : m; })   // документи — теж мовою сторінки
     .replace(/(<a [^>]*data-l="(\w+)"[^>]*?)( class="on")?>/g, (m, a, dl) => a + (dl === l ? ' class="on"' : '') + '>');
   if (/data-i="[^"]+"[^>]*><\/(h1|h2|p|span|li|summary)>/.test(s)) throw new Error(l + ': лишився порожній текст');
   const out = path.join(SITE, p, 'index.html');
@@ -60,19 +60,7 @@ for (const [l, p] of Object.entries(PAGES)) {
 buildLanding(SITE);
 renderNews(SITE);   // «Що нового» — текстом у HTML
 
-// документи: картка для соцмереж (og/twitter) з їхніх же title, description і canonical — щоб не розходилися після правок
-for (const d of DOCS) {
-  const f = path.join(SITE, d), h = fs.readFileSync(f, 'utf8');
-  const g = re => (h.match(re) || [])[1];
-  const t = g(/<title>([^<]*)<\/title>/), ds = g(/<meta name="description" content="([^"]*)"/), c = g(/<link rel="canonical" href="([^"]*)"/);
-  if (!t || !ds || !c) throw new Error(d + ': немає title, description або canonical');
-  const og = [`<meta property="og:type" content="website">`, `<meta property="og:locale" content="ru_RU">`, `<meta property="og:site_name" content="LEVEL UP">`,
-    `<meta property="og:title" content="${t}">`, `<meta property="og:description" content="${ds}">`, `<meta property="og:url" content="${c}">`,
-    `<meta property="og:image" content="${URL0}/img/og.png?v=3">`, `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
-    `<meta name="twitter:card" content="summary_large_image">`].join('\n');
-  const s = h.replace(/\n<meta (?:property="og:|name="twitter:)[^\n]*/g, '').replace(/(<link rel="canonical"[^\n]*)/, (m, a) => `${a}\n${og}`);
-  if (s !== h) fs.writeFileSync(f, s);
-}
+buildDocs(SITE);   // документи: окрема сторінка на мову (tools/docs.mjs)
 
 // sitemap: три мови головної з посиланнями одна на одну + документи + сторінки під запити (після buildLanding — щоб дати бачили свіжі файли)
 // lastmod — дата останнього коміту файлу; файл змінено й не закомічено — сьогодні
@@ -85,7 +73,7 @@ const links = Object.entries(PAGES).map(([l, p]) => `    <xhtml:link rel="altern
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${Object.values(PAGES).map(p => `  <url><loc>${URL0}${p}</loc>${lm(p)}\n${links}\n  </url>`).join('\n')}
-${DOCS.map(d => `  <url><loc>${URL0}/${d}</loc>${lm('/' + d)}</url>`).join('\n')}
+${DOC_NAMES.map(d => ['ru', 'uk', 'en'].map(l => `  <url><loc>${URL0}${docUrl(l, d)}</loc>${lm(docUrl(l, d))}\n${['ru', 'uk', 'en'].map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${URL0}${docUrl(k, d)}"/>`).join('\n')}\n  </url>`).join('\n')).join('\n')}
 ${Object.values(LANDING).map(P => Object.values(P).map(u => `  <url><loc>${URL0}${u}</loc>${lm(u)}\n${Object.entries(P).map(([k, x]) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${URL0}${x}"/>`).join('\n')}\n  </url>`).join('\n')).join('\n')}
 </urlset>
 `);

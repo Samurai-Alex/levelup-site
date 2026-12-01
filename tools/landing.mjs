@@ -107,7 +107,7 @@ ${T.q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <div class="cta"><a class="b" href="${home}">${esc(U.dl)}</a><p>${esc(U.meta)}</p></div>
 <p><a href="${HOME[l]}">${esc(U.more)}</a></p>
 </main>
-<footer><div class="wrap foot"><span class="cp">© 2026 LEVEL UP</span>${["about", "privacy", "terms", "contact"].map((p, i) => `<a href="/${p}.html">${U.foot[i]}</a>`).join("")}</div></footer>
+<footer><div class="wrap foot"><span class="cp">© 2026 LEVEL UP</span>${["about", "privacy", "terms", "contact"].map((p, i) => `<a href="${HOME[l]}${p}.html">${U.foot[i]}</a>`).join("")}</div></footer>
 </body>
 </html>
 `;
