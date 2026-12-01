@@ -22,11 +22,12 @@
 - [Expense tracker for PC](https://levelup-tracker.com/en/expense-tracker.html)
 - [LEVEL UP vs Habitica](https://levelup-tracker.com/en/levelup-vs-habitica.html)
 - [LEVEL UP vs Notion](https://levelup-tracker.com/en/levelup-vs-notion.html)
-- [What's new](https://levelup-tracker.com/news.html): release notes
+- [What's new](https://levelup-tracker.com/en/news.html): release notes
 
 ## Policies
 
-- [Privacy policy](https://levelup-tracker.com/privacy.html)
-- [Terms of use](https://levelup-tracker.com/terms.html)
-- [About the project](https://levelup-tracker.com/about.html)
-- [Contact](https://levelup-tracker.com/contact.html): support@levelup-tracker.com
+- [Privacy policy](https://levelup-tracker.com/en/privacy.html)
+- [Terms of use](https://levelup-tracker.com/en/terms.html)
+- [About the project](https://levelup-tracker.com/en/about.html)
+- [Contact](https://levelup-tracker.com/en/contact.html): support@levelup-tracker.com
+- Every page above also exists in Ukrainian (/uk/…) and Russian (site root, e.g. /about.html).
