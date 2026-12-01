@@ -73,8 +73,11 @@ try {
   await cmd('Emulation.setDeviceMetricsOverride', {width: W, height: H, deviceScaleFactor: 1, mobile: false});
   // на знімках завжди ранок 10:30 (привітання й фраза дня збігаються) і без спливних повідомлень
   await cmd('Page.enable');
-  // день зйомки — неділя в середині поточного місяця (12–18 число): тиждень спорту повний, ліміти бюджету ще не вичерпані
-  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `(() => { const R = Date, n = new R(), d = new R(n.getFullYear(), n.getMonth(), 12); d.setDate(12 + (7 - d.getDay()) % 7); const off = new R(d.getFullYear(), d.getMonth(), d.getDate(), 10, 30) - R.now();
+  // день зйомки — неділя в середині місяця (12–18 число): тиждень спорту повний, ліміти бюджету ще не вичерпані.
+  // Місяць закріплено (листопад 2026, неділя 15-го): переснятий окремо знімок не розходиться з рештою датою, серією й тижнем спорту.
+  // Переснімати все на інший місяць — CAPTURE_MONTH=2027-01 node tools/capture.mjs
+  const [CY, CM] = (process.env.CAPTURE_MONTH || '2026-11').split('-').map(Number);
+  await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `(() => { const R = Date, n = new R(${CY}, ${CM - 1}, 1), d = new R(n.getFullYear(), n.getMonth(), 12); d.setDate(12 + (7 - d.getDay()) % 7); const off = new R(d.getFullYear(), d.getMonth(), d.getDate(), 10, 30) - R.now();
     let sd = 13; window.__seed = n => sd = n; Math.random = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // одні й ті самі демо-дані щоразу
     window.Date = class extends R { constructor(...a) { super(...(a.length ? a : [R.now() + off])); } static now() { return R.now() + off; } };
     addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>#toast,#fx-notes,.hwx-flup,.fx-banner,.fx-conf{display:none!important}html.noxp .fx-xp{display:none!important}</style>')); })()`});
@@ -151,7 +154,9 @@ try {
   if (!only || only === 'game') for (const l of LANGS) {
     // «Закритий день» (розділ «Гра» на сайті): остання звичка → «+XP» летить до шкали рівня, банер, хвиля на живому фоні «Level Up»
     await setup(l);
-    await ev(`{ const tk = keyOf(new Date()); S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; else delete S.checks[tk][h.id]; }); } UI.tdKeep = {}; [0, 1, 5, 6, 7].forEach(i => UI.tdKeep[S.habits[i].id] = 1); window.tdKeepOff = () => {};   // відмічені не їдуть у «Зроблено» посеред ролика — картка «Сьогодні» не стискається   // три звички відмічаються по черзі й лишаються в списку — кінець відео спокійний
+    // у вузькому кадрі «Зроблено 5» (ru/uk) переносило п'ятий значок на другий рядок — третя відмічена звичка (№ 2) лишається в списку, у «Зроблено» чотири.
+    // Звичку не прибираємо: серія (дні з ≥ половиною звичок) тоді падала з 36 до 16–30 і розходилася з рештою знімків
+    await ev(`{ const tk = keyOf(new Date()); S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; else delete S.checks[tk][h.id]; }); } UI.tdKeep = {}; [0, 1, 2, 5, 6, 7].forEach(i => UI.tdKeep[S.habits[i].id] = 1); window.tdKeepOff = () => {};   // відмічені не їдуть у «Зроблено» посеред ролика — картка «Сьогодні» не стискається   // три звички відмічаються по черзі й лишаються в списку — кінець відео спокійний
       S.rw = {...(S.rw || {}), live: 'levelup'}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive']); }   // живий фон відкривається на вищому рівні — у демо вмикаємо
       TEXT_Z.l = 1.2; S.textSize = 'l'; S.cardStyle = 'glass';   // крупніше, щоб «+XP» і шкалу було видно; скляні картки — крізь них видно живий фон
       { const xi = xpInfo(); S.xpKeep = (+S.xpKeep || 0) + 50 + 59 - xi.xp; }   // рівень 2, 59/65 XP: на початковому рівні шкалу видно, як вона росте (+1 за галочку, +5 за день); закритий день — рівень 3
@@ -181,8 +186,8 @@ try {
     fs.writeFileSync(path.join(dir, 'list.txt'), list);
     const out = path.join(IMG, l, 'game.mp4'), start = frames[0].t;
     execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-fps_mode', 'cfr', '-r', '30', '-an', '-vf', `crop=${w}:${h}:${x}:${y}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '22', '-preset', 'slow', '-movflags', '+faststart', out]);
-    // заставка — «+XP» у польоті до шкали (≈1 с після натискання)
-    execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-ss', (t0 - start + 1.0).toFixed(2), '-i', out, '-frames:v', '1', '-q:v', '3', path.join(IMG, l, 'game.jpg')]);
+    // заставка — спокійний кадр перед першою галочкою (з «+XP» у польоті вона виглядала як кадр посеред анімації)
+    execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-ss', Math.max(0, t0 - start - 0.1).toFixed(2), '-i', out, '-frames:v', '1', '-q:v', '3', path.join(IMG, l, 'game.jpg')]);
     console.log(`img/${l}/game.mp4 (${frames.length} кадрів, ${w}×${h})`);
     fs.rmSync(dir, {recursive: true, force: true});
   }
