@@ -75,7 +75,7 @@ header .xpb{position:absolute;left:0;right:0;bottom:0;background:transparent}
 /* перший екран */
 .hero{padding:28px 20px 8px;text-align:center}
 .hero h1{font-family:var(--pixel);font-weight:400;font-size:clamp(22px,3.6vw,40px);line-height:1.45;margin:22px auto 14px;max-width:900px}
-.hero h1 b{color:var(--acc);font-weight:400}
+.hero h1 b{color:var(--acc);font-weight:400}.hero h1 b::before{content:"\A";white-space:pre}
 .hero p.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto 30px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .meta{margin-top:12px;color:var(--text);opacity:.72;font-size:12px}
@@ -86,7 +86,7 @@ header .xpb{position:absolute;left:0;right:0;bottom:0;background:transparent}
 .dlc b{font:400 18px var(--pixel);color:var(--acc);text-shadow:0 0 14px rgba(31,184,70,.35);font-variant-numeric:tabular-nums}
 .shot{margin:48px auto 0;border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px -30px rgba(31,184,70,.25)}
 /* секції */
-section{padding:52px 0}.lvl{padding:36px 0}   /* разделы LVL — одна цепочка, ближе друг к другу */
+section{padding:52px 0}.lvl{padding:72px 0}   /* разделы LVL — как было (144 px между уровнями), остальные разделы плотнее */
 .kicker{font-family:var(--pixel);font-size:11px;color:var(--acc);margin-bottom:14px}
 h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
 .sub{color:var(--muted);margin:0 0 34px;max-width:640px}
@@ -96,13 +96,13 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .f h3{margin:12px 0 6px;font-size:16px}
 .f p{margin:0;color:var(--muted);font-size:14px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.st{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#sets .mrd{margin-top:14px}.st .f{display:block;text-decoration:none;padding:18px;transition:border-color .2s,transform .2s}.st .f:hover,.st .f:focus-visible{border-color:rgba(31,184,70,.55);transform:translateY(-2px)}.st .f h3{font-size:16px;margin:10px 0 4px}.st .f p{font-size:14px;line-height:1.5}
+.st{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#sets .mrd{margin-top:18px}.st .f{display:block;text-decoration:none;padding:22px;transition:border-color .2s,transform .2s}.st .f:hover,.st .f:focus-visible{border-color:rgba(31,184,70,.55);transform:translateY(-2px)}.st .f h3{font-size:16px;margin:10px 0 4px}.st .f p{font-size:14px;line-height:1.5}
 @media (max-width:700px){#sets .st{grid-template-columns:1fr;gap:10px}.st .f{display:flex;align-items:center;gap:10px;padding:13px 14px}.st .f svg{width:22px;height:22px;flex:none}.st .f h3{margin:0;font-size:14px;line-height:1.3}.st .f p{display:none}}
 /* рівні: картка-квест, текст і знімок у зеленій рамці; парні — знімок ліворуч */
 .xpb{height:3px;background:var(--card2)}.xpb i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 10px var(--acc);transition:width .2s}
 .lvw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .rev .lvt{order:2}
-@media (min-width:901px){.rev .lvw{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.wide .lvw>.lvt{max-width:calc((100% - 48px) * 5 / 12)}}   /* картки рівнів однієї ширини, знімок завжди в широкій колонці */
+@media (min-width:901px){.rev .lvw{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}   /* знімок завжди в широкій колонці: усі кадри LVL одного розміру, картки рівнів однієї ширини */
 .wide .lvw{grid-template-columns:1fr;gap:30px}.wide .lvt{max-width:720px}   /* широкий низький знімок (швидкий ввід) — на всю ширину під текстом */
 .qc{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 16px;margin-bottom:22px;font:400 11px/1.6 var(--pixel);color:var(--muted)}
 .qc b{color:var(--acc);font-weight:400}.qx{color:var(--text);white-space:nowrap}
@@ -122,6 +122,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .seg button:hover{color:var(--text)}.seg button.on{background:var(--acc);color:#04130a;font-weight:700}
 .seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* LVL 2: «Здоровье» и «Спорт» в одном кадре, сменяют друг друга плавно */
+.lvm .frame{width:100%;height:auto;aspect-ratio:1140/824;object-fit:contain}   /* усі кадри LVL (відео й знімки) одного розміру */
 .sw{display:grid}.sw>img{grid-area:1/1;align-self:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease}.sw>img.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.sw>img{transition:none}}
 .fin{text-align:center;border-top:1px solid var(--line)}
@@ -158,7 +159,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 /* установка: кнопка під кроками */
 .ibtn{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}.ibtn .m{color:var(--muted);font-size:12px}
 /* хто робить — «картка персонажа» */
-.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(820px,calc(100% - 32px));margin:40px auto 0;text-align:left}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(820px,calc(100% - 40px));margin:40px auto 0;text-align:left}
 .dev p{color:var(--muted);margin:0 0 12px}
 .dev .more{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:700;display:inline-block;margin-bottom:18px}
 .dev .more[hidden]{display:none}
@@ -171,7 +172,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .rwf{display:grid;gap:12px;margin-top:22px}.rwf h3{margin:0;font-size:16px}.rwf .btn{justify-self:start}
 .rwf input,.rwf textarea{font:14px var(--sans);color:var(--text);background:rgba(5,6,5,.6);border:1px solid var(--line);border-radius:10px;padding:11px 13px;resize:vertical}
 .rwf input:focus,.rwf textarea:focus{outline:none;border-color:rgba(31,184,70,.6)}.rwf .hp{position:absolute;left:-9999px;width:1px;height:1px}
-.stars{display:flex;gap:4px}.stars button{all:unset;cursor:pointer;font-size:26px;line-height:1;color:var(--line);transition:color .15s}.stars button.on{color:var(--acc)}.stars button:focus-visible{outline:2px solid var(--acc);border-radius:4px}
+.stars{display:flex;gap:4px}.stars button{all:unset;cursor:pointer;font-size:26px;line-height:1;color:rgba(237,237,237,.22);transition:color .15s}.stars button.on{color:var(--acc)}.stars button:focus-visible{outline:2px solid var(--acc);border-radius:4px}
 .ssd{margin-top:18px}.ssd .ss,.rwd .rwf{background:none;border:0;padding:16px 0 0;margin:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .nwl{margin:-22px 0 30px;font-size:14px;color:var(--muted)}.nwl a{color:var(--acc)}
 #maker .dev{margin-top:0}.rwd{background:var(--card);border:1px solid rgba(31,184,70,.5);border-radius:20px;padding:30px 32px;box-shadow:0 0 0 1px rgba(31,184,70,.08),0 0 40px rgba(31,184,70,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.rwd .sub{margin-bottom:6px}.rwd .stars button{font-size:30px}#rvTop+.rwd{margin-top:22px}
@@ -184,7 +185,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .sh{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}.sh>div{width:100%;background:#0c120d;border-top:1px solid rgba(31,184,70,.45);border-radius:16px 16px 0 0;padding:18px 16px 22px}.sh p{margin:0 0 14px;font-size:14px;text-align:center}.sh nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh nav a{display:block;text-align:center;padding:13px 8px;border-radius:10px;border:1px solid rgba(31,184,70,.45);color:var(--text);text-decoration:none;font-size:14px}.sh nav a:first-child{background:var(--acc);color:#050605;border-color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:var(--card2);border:1px solid rgba(31,184,70,.45);border-radius:12px;padding:12px 16px;font-size:14px;max-width:calc(100% - 32px);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--acc);font-family:var(--pixel);font-size:12px;display:inline-block;transition:transform .25s}
+summary::after{content:"+";color:var(--acc);font-family:var(--pixel);font-size:12px;line-height:1;align-self:center;flex:none;display:inline-block;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 .qm{background:none;border:0;padding:0;margin:4px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.qm>summary{justify-content:center;gap:12px;width:max-content;margin:0 auto 12px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.qm>summary:hover{border-color:rgba(31,184,70,.5)}
 details p{color:var(--muted);margin:10px 0 0;font-size:14px}
@@ -263,7 +264,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr 1fr;gap:28px 64px;align
   </div>
   <div class="lvm">
     <div class="seg"><button class="on"><span data-i="swH">Health</span></button><button><span data-i="swS">Sport</span></button></div>
-    <div class="sw"><img class="frame zoom on" src="/img/en/lvl2.webp" data-f="lvl2" width="1326" height="1184" alt="Health in LEVEL UP: sleep, water, coffee, mood and the links between them" data-alt="altL2" loading="lazy"><img class="frame zoom" src="/img/en/lvl2b.webp" data-f="lvl2b" width="1326" height="1184" alt="Sport in LEVEL UP: workouts, steps and kilometres this week" data-alt="altL2b" loading="lazy"></div>
+    <div class="sw"><img class="frame zoom on" src="/img/en/lvl2.webp?v=20261201b" data-f="lvl2" width="1140" height="824" alt="Health in LEVEL UP: sleep, water, coffee, mood and the links between them" data-alt="altL2" loading="lazy"><img class="frame zoom" src="/img/en/lvl2b.webp?v=20261201b" data-f="lvl2b" width="1140" height="824" alt="Sport in LEVEL UP: workouts, steps and kilometres this week" data-alt="altL2b" loading="lazy"></div>
   </div>
 </div></section>
 <section class="lvl" id="lvl3"><div class="wrap lvw">
@@ -274,16 +275,16 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr 1fr;gap:28px 64px;align
   </div>
   <div class="lvm">
     <div class="seg"><button class="on"><span data-i="swB">Budget</span></button><button><span data-i="swC">Capital</span></button></div>
-    <div class="sw"><img class="frame zoom on" src="/img/en/lvl3.webp" data-f="lvl3" width="1326" height="820" alt="Budget in LEVEL UP: income and spending by category with monthly limits" data-alt="altL3" loading="lazy"><img class="frame zoom" src="/img/en/lvl3b.webp" data-f="lvl3b" width="1326" height="820" alt="Capital in LEVEL UP: all your money and its growth by month" data-alt="altL3b" loading="lazy"></div>
+    <div class="sw"><img class="frame zoom on" src="/img/en/lvl3.webp?v=20261201b" data-f="lvl3" width="1140" height="824" alt="Budget in LEVEL UP: income and spending by category with monthly limits" data-alt="altL3" loading="lazy"><img class="frame zoom" src="/img/en/lvl3b.webp?v=20261201b" data-f="lvl3b" width="1140" height="824" alt="Capital in LEVEL UP: all your money and its growth by month" data-alt="altL3b" loading="lazy"></div>
   </div>
 </div></section>
-<section class="lvl wide" id="lvl4"><div class="wrap lvw">
+<section class="lvl rev" id="lvl4"><div class="wrap lvw">
   <div class="lvt">
     <div class="qc" style="--p:80%"><span class="qn"><b>LVL 4</b> · <span data-i="l4K">AI</span></span><span class="qx">XP 4/5</span><i></i></div>
     <h2 data-i="l4H">Write like you’re texting a friend and the app sorts it out</h2><p class="sub" data-i="l4P">One phrase puts the expense, workout, lesson and habit in place. Works without AI too.</p>
     <ul class="lvb"><li data-i="l4b">Understands “yesterday” and different currencies</li><li data-i="l4c">With free AI: receipt photos and monthly reviews</li></ul>
   </div>
-  <div class="lvm"><img class="frame zoom" src="/img/en/lvl4.webp" data-f="lvl4" width="1686" height="527" alt="Quick input in LEVEL UP: one sentence becomes an expense, a workout and a habit" data-alt="altL4" loading="lazy"></div>
+  <div class="lvm"><img class="frame zoom" src="/img/en/lvl4.webp?v=20261201b" data-f="lvl4" width="1140" height="824" alt="Quick input in LEVEL UP: one sentence becomes an expense, a workout and a habit" data-alt="altL4" loading="lazy"></div>
 </div></section>
 <section class="lvl" id="lvl5"><div class="wrap lvw">
   <div class="lvt">
@@ -580,19 +581,19 @@ const lang = document.documentElement.lang;
 // скриншоти програми — мовою сайту (img/<мова>/, знімає tools/capture.mjs)
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // без анімацій для тих, хто їх вимкнув у системі
 function langImgs() {
-  document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${i.dataset.f}.webp`);
+  document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${i.dataset.f}.webp?v=20261201b`);
   // «Закритий день» (LVL 1) — відео мовою сайту; заставка — кадр, де «+XP» летить до шкали
-  gv.poster = `/img/${lang}/game.jpg`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
+  gv.poster = `/img/${lang}/game.jpg?v=20261201b`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
   // «Під себе» (LVL 5): теми по черзі з живими фонами — вантажиться, лише коли розділ близько
-  thv.poster = `/img/${lang}/themes.jpg`; if (thv.dataset.on) thLoad();
+  thv.poster = `/img/${lang}/themes.jpg?v=20261201b`; if (thv.dataset.on) thLoad();
 }
 // відео LVL 1 вантажиться, лише коли розділ близько (на телефоні він нижче першого екрана — не тягнемо 1 МБ одразу)
 const gv = document.getElementById('game');
-function gvLoad() { const src = `/img/${lang}/game.mp4`; if (!gv.src.endsWith(src)) gv.src = src; }
+function gvLoad() { const src = `/img/${lang}/game.mp4?v=20261201b`; if (!gv.src.endsWith(src)) gv.src = src; }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gv.dataset.on = 1; gvLoad(); o.disconnect(); } }, {rootMargin: '200px'}).observe(gv);
 const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // секунд на тему й на наплив між темами — як THEME_SEC і THEME_FADE у tools/capture.mjs
 const thBtns = [...document.querySelectorAll('#dots button')];
-function thLoad() { const src = `/img/${lang}/themes.mp4`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
+function thLoad() { const src = `/img/${lang}/themes.mp4?v=20261201b`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { thv.dataset.on = 1; thLoad(); o.disconnect(); } }, {rootMargin: '300px'}).observe(thv);
 thv.ontimeupdate = () => { const i = Math.floor((thv.currentTime + TH_FADE / 2) / TH_SEC) % thBtns.length, b = thBtns[i]; if (b.classList.contains('on')) return;
   thBtns.forEach(x => x.classList.toggle('on', x === b));
