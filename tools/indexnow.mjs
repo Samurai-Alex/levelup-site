@@ -1,6 +1,7 @@
 // IndexNow: повідомити Bing, Яндекс та інших про всі сторінки з sitemap.xml (або лише ті, що передані аргументами).
 //   node tools/indexnow.mjs              — усі адреси з sitemap.xml
-//   node tools/indexnow.mjs /uk/ /en/    — лише ці
+//   node tools/indexnow.mjs https://levelup-tracker.com/uk/ https://levelup-tracker.com/en/   — лише ці
+//   (повні адреси: Git Bash перетворює «/uk/» на шлях Windows, і IndexNow відповідає 422)
 // Ключ — публічний файл <ключ>.txt у корені сайту (так вимагає протокол, це не секрет). Запускати після публікації, коли сайт уже оновився.
 import fs from 'node:fs';
 import path from 'node:path';
