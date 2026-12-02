@@ -17,7 +17,11 @@
 @font-face{font-family:'Manrope';font-display:swap;font-weight:800;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:'Press Start 2P';font-display:swap;src:url(/fonts/press-start-2p-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Press Start 2P';font-display:swap;src:url(/fonts/press-start-2p-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
-:root{--bg:#050605;--card:rgba(13,17,13,.66);--card2:rgba(18,24,18,.74);--line:#1f2a1f;--text:#ededed;--muted:#8f948f;--acc:#1fb846;--acc-d:#14361f;--pixel:'Press Start 2P',monospace;--sans:'Manrope','Segoe UI',system-ui,sans-serif}
+:root{--bg:#050605;--card:rgba(13,17,13,.66);--card2:rgba(18,24,18,.74);--line:#1f2a1f;--text:#ededed;--muted:#8f948f;--acc:#1fb846;--acc-d:#14361f;--pixel:'Press Start 2P',monospace;--sans:'Manrope','Segoe UI',system-ui,sans-serif;--sub:#c9ccc9}
+/* світла тема: світлі фон і картки, зелений темніший, щоб читався на білому; живий фон той самий, лише інвертований (кольори кристалів зберігаються) */
+html.light{--bg:#f3f5f2;--card:rgba(255,255,255,.82);--card2:#eef2ee;--line:#dbe3da;--text:#151915;--muted:#5b635b;--acc:#16963a;--acc-d:#dcf3e2;--sub:#3d443d;color-scheme:light}
+html.light canvas{filter:invert(1) hue-rotate(180deg)}html.light .card{box-shadow:0 1px 3px rgba(20,40,20,.06)}html.light .btn.p{color:#fff}html.light .q.done{border-color:rgba(22,150,58,.35)}html.light .bar i{box-shadow:none}
+.hd{display:flex;gap:8px;align-items:center}.thm{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;padding:0}.thm svg{width:18px;height:18px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);padding-bottom:24px}
 a{color:var(--acc)}
@@ -32,7 +36,7 @@ h1{font:400 20px/1.5 var(--pixel);text-align:center;margin:0 0 14px}h1 b{color:v
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .lbl{display:flex;justify-content:space-between;align-items:center;font:400 10px var(--pixel);text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .card h2{font:800 19px/1.3 var(--sans);margin:0 0 6px}
-.card p{margin:0 0 14px;color:#c9ccc9}.card p:last-child{margin-bottom:0}
+.card p{margin:0 0 14px;color:var(--sub)}.card p:last-child{margin-bottom:0}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 18px;border-radius:999px;font:700 16px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#04140a}
 .btn svg{width:18px;height:18px;flex:none}
@@ -40,9 +44,14 @@ h1{font:400 20px/1.5 var(--pixel);text-align:center;margin:0 0 14px}h1 b{color:v
 details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--acc);font:400 14px var(--pixel)}details[open] summary::after{content:"−"}
-details p{margin:8px 0 0;color:#c9ccc9}
+details p{margin:8px 0 0;color:var(--sub)}
 .foot{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 10px}
 .k{color:var(--text);font-weight:700}
+/* що за застосунок: знімок екрана поруч із текстом */
+.intro{display:flex;gap:14px;align-items:center;margin:0 0 22px}.intro img{flex:none;width:104px;height:auto;aspect-ratio:360/507;border-radius:14px;border:1px solid var(--line)}.intro p{margin:0;color:var(--muted);font-size:15px}.intro b{color:var(--text);font-weight:700}
+/* плашки згори: вбудований браузер месенджера, iPhone, компʼютер */
+.warn{border-color:#c99a2e}.warn h2{font-size:18px}.warn .hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.qr{display:block;width:150px;height:150px;margin:4px auto 0;border-radius:10px}
 /* квест: поточний крок відкритий, решта рядками */
 .xp{margin:0 0 18px}.xp .lbl{margin-bottom:8px}.bar{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width .4s}
 .q.done{border-color:rgba(31,184,70,.45)}.q.done h2{color:var(--muted)}
@@ -56,7 +65,7 @@ details p{margin:8px 0 0;color:#c9ccc9}
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/"><img src="/img/icon.png" alt="">LEVEL UP</a><div class="lang"><button data-l="uk">UA</button><button data-l="ru">RU</button></div></header>
+<header><a class="logo" href="/"><img src="/img/icon.png" alt="">LEVEL UP</a><div class="hd"><button class="thm" id="thm" aria-label="Тема"></button><div class="lang"><button data-l="uk">UA</button><button data-l="ru">RU</button></div></div></header>
 <main id="app"></main>
 </div>
 <script>
@@ -68,7 +77,10 @@ const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 const T = {
 uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закрите тестування', h1: 'Стань тестувальником <b>LEVEL UP</b>',
-  lead: 'Допоможи випустити застосунок у Google Play. 3 кроки, 2 хвилини.',
+  lead: '<b>LEVEL UP</b> це трекер звичок, грошей і спорту у вигляді гри. Допоможи випустити його в Google Play: 3 кроки, 2 хвилини.', shot: 'Головний екран LEVEL UP на телефоні',
+  inapp: ['Відкрий сторінку в Chrome', 'У браузері Telegram чи Viber не вийде увійти в Google, і тест не запрацює.', 'Відкрити в Chrome', 'Не відкривається? Натисни ⋮ угорі праворуч і вибери «Відкрити в браузері».'],
+  ios: ['Тест тільки для Android', 'На iPhone і iPad застосунок поки не встановити. Якщо маєш телефон на Android, відкрий це посилання на ньому.'],
+  desk: ['Відкрий на телефоні Android', 'Наведи камеру телефона на код або надішли собі це посилання.'],
   quest: 'Крок', progress: 'Прогрес', done: 'Готово', again: 'Відкрити ще раз',
   steps: [
    {h: 'Вступи в групу тестувальників', p: 'Увійди під тим самим Gmail, що й у Google Play на телефоні.', b: 'Вступити в групу', u: GROUP},
@@ -82,7 +94,10 @@ uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закр
    ['Як написати відгук', 'У застосунку внизу «Ще» → «Написати розробнику». Важливий кожен відгук, навіть «тут незрозуміло».']],
   thanks: 'Дякую, що допомагаєш!', ask: 'Питання: '},
 ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закрытое тестирование', h1: 'Стань тестировщиком <b>LEVEL UP</b>',
-  lead: 'Помоги выпустить приложение в Google Play. 3 шага, 2 минуты.',
+  lead: '<b>LEVEL UP</b> это трекер привычек, денег и спорта в виде игры. Помоги выпустить его в Google Play: 3 шага, 2 минуты.', shot: 'Главный экран LEVEL UP на телефоне',
+  inapp: ['Открой страницу в Chrome', 'В браузере Telegram или Viber не получится войти в Google, и тест не заработает.', 'Открыть в Chrome', 'Не открывается? Нажми ⋮ вверху справа и выбери «Открыть в браузере».'],
+  ios: ['Тест только для Android', 'На iPhone и iPad приложение пока не установить. Если есть телефон на Android, открой эту ссылку на нём.'],
+  desk: ['Открой на телефоне Android', 'Наведи камеру телефона на код или отправь себе эту ссылку.'],
   quest: 'Шаг', progress: 'Прогресс', done: 'Готово', again: 'Открыть ещё раз',
   steps: [
    {h: 'Вступи в группу тестировщиков', p: 'Войди под тем же Gmail, что и в Google Play на телефоне.', b: 'Вступить в группу', u: GROUP},
@@ -100,13 +115,25 @@ const S = {get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { 
 let lang = S.get('lang', ''); if (lang !== 'uk' && lang !== 'ru') lang = /^ru/i.test(navigator.language) ? 'ru' : 'uk';
 // пройдені кроки: крок вважається пройденим, коли людина натиснула його кнопку
 let done = []; try { done = JSON.parse(S.get('lvTest', '[]')).filter(i => i === 0 || i === 1 || i === 2); } catch (e) { /* */ }
+// пристрій: ?dev=inapp|ios|desktop|android — лише щоб перевірити плашки на компʼютері
+const ua = navigator.userAgent, dev = new URLSearchParams(location.search).get('dev'),
+  isIOS = dev ? dev === 'ios' : /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+  isAndroid = dev ? dev === 'inapp' || dev === 'android' : /Android/.test(ua),
+  // вбудований браузер застосунку (Telegram, Viber, Facebook, Instagram та інші на Android WebView): у ньому немає входу в Google
+  inApp = dev ? dev === 'inapp' : isAndroid && /; wv\)|FBAN|FBAV|Instagram|Telegram|Viber|Line\/|MicroMessenger/.test(ua),
+  desktop = dev ? dev === 'desktop' : !isIOS && !isAndroid && !/Mobi/.test(ua);
+const QR = '<svg class="qr" role="img" aria-label="QR" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#000" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM18 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z"/></svg>';
 const app = document.getElementById('app');
 const save = () => S.set('lvTest', JSON.stringify(done));
 function render() {
   const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
   const n = done.length, next = [0, 1, 2].find(i => !done.includes(i));
-  let h = `<p class="kick">${t.kick}</p><h1>${t.h1}</h1><p class="lead">${t.lead}</p>`;
+  let h = '';
+  if (inApp) h += `<section class="card warn"><h2>${t.inapp[0]}</h2><p>${t.inapp[1]}</p><a class="btn p" href="intent://levelup-tracker.com/test#Intent;scheme=https;package=com.android.chrome;end">${t.inapp[2]}${ARROW}</a><p class="hint">${t.inapp[3]}</p></section>`;
+  else if (isIOS) h += `<section class="card warn"><h2>${t.ios[0]}</h2><p>${t.ios[1]}</p></section>`;
+  else if (desktop) h += `<section class="card"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>`;
+  h += `<p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><img src="/img/${lang}/test-phone.webp" width="360" height="507" alt="${t.shot}"><p>${t.lead}</p></div>`;
   h += `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
   // відкритий лише поточний крок; решта згорнуті в рядок із назвою
   t.steps.forEach((s, i) => { const d = done.includes(i), lbl = `<div class="lbl"><span>${t.quest} ${i + 1}/3</span>${d ? `<span class="chk">${CHECK}${t.done}</span>` : '<span>+1 XP</span>'}</div>`;
@@ -123,6 +150,13 @@ app.addEventListener('click', e => {
 });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; S.set('lang', lang); render(); });
 render();
+// тема: вибір людини (кнопка з місяцем чи сонцем), інакше як у телефоні
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+let th = S.get('lvTheme', ''); if (th !== 'light' && th !== 'dark') th = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+const thb = document.getElementById('thm'), applyTh = () => { document.documentElement.classList.toggle('light', th === 'light'); thb.innerHTML = th === 'light' ? MOON : SUN; };
+thb.onclick = () => { th = th === 'light' ? 'dark' : 'light'; S.set('lvTheme', th); applyTh(); };
+applyTh();
 })();
 </script>
 <script src="/bg.js" defer></script>
