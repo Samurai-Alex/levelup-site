@@ -60,6 +60,9 @@ details p{margin:8px 0 0;color:var(--sub)}
 .q.later{opacity:.55}
 .chk{display:inline-flex;align-items:center;gap:6px;color:var(--acc)}.chk svg{width:14px;height:14px}
 .q.row{padding:14px 18px}.q.row .lbl{margin-bottom:6px}.q.row h2{margin:0;font-size:17px}.q.row .again{margin-top:6px;text-align:left}
+/* кінець квесту і «поклич друга» */
+.fin{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.fin .lbl{color:var(--acc)}.fin h2{font-size:22px}
+.copied{margin:10px 0 0;text-align:center;font-size:14px;color:var(--acc);min-height:1.5em}.copied:empty{display:none}
 .again{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--muted)}
 
 /* компʼютер: шапка на всю ширину (текст, знімок, QR), кроки в ряд, нижче правила й питання у дві колонки */
@@ -71,7 +74,8 @@ details p{margin:8px 0 0;color:var(--sub)}
  .intro{display:contents}.intro p{grid-column:1;align-self:start;margin:14px 0 0;font-size:17px;max-width:560px;text-align:left}
  .deskq{grid-column:2;grid-row:1/4;margin:0}
  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}.steps .card{margin:0;display:flex;flex-direction:column}.steps .btn{margin-top:auto}
- .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}.info .card{margin:0}
+ .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}.info .card{margin:0}.info .col{display:flex;flex-direction:column;gap:16px}.info.one{grid-template-columns:1fr}
+ .fin{display:grid;grid-template-columns:1fr 340px;gap:0 36px;align-items:center;margin-bottom:16px}.fin>*{grid-column:1}.fin .sh{grid-column:2;grid-row:1/4}.fin p{margin:0}.fin .copied{margin-top:10px}
 }
 </style>
 </head>
@@ -86,6 +90,7 @@ const GROUP = 'https://groups.google.com/g/levelup-tracker-testers',
   TEST = 'https://play.google.com/apps/testing/com.levelup_tracker.app',
   PLAY = 'https://play.google.com/store/apps/details?id=com.levelup_tracker.app';
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+  SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
   CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 const T = {
 uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закрите тестування', h1: 'Стань тестувальником <b>LEVEL UP</b>',
@@ -104,6 +109,9 @@ uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закр
    ['Застосунку немає в Google Play', 'Після кроку 2 зачекай від 10 до 30 хвилин і відкрий крок 3 ще раз.'],
    ['У мене iPhone', 'Тест тільки для Android, на iPhone не вийде.'],
    ['Як написати відгук', 'У застосунку внизу «Ще» → «Написати розробнику». Важливий кожен відгук, навіть «тут незрозуміло».']],
+  shareH: 'Поклич друга', shareP: 'Google випустить застосунок, коли його 14 днів потестують щонайменше 12 людей. Перешли посилання тим, у кого Android.', shareB: 'Поділитися посиланням', copied: 'Посилання скопійовано', copyFail: 'Скопіюй посилання: ',
+  shareT: 'Допоможи випустити LEVEL UP у Google Play: 3 кроки, 2 хвилини з телефона на Android.',
+  finL: 'Квест виконано', finH: 'Ти в тесті!', finP: 'Тепер 14 днів заходь у застосунок раз на день, вистачить хвилини. <b>Не видаляй його й не виходь із групи</b>, інакше тест не зарахують.',
   thanks: 'Дякую, що допомагаєш!', ask: 'Питання: '},
 ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закрытое тестирование', h1: 'Стань тестировщиком <b>LEVEL UP</b>',
   lead: '<b>LEVEL UP</b> это трекер привычек, денег и спорта в виде игры. Помоги выпустить его в Google Play: 3 шага, 2 минуты.', shot: 'Главный экран LEVEL UP на телефоне',
@@ -121,6 +129,9 @@ ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закры
    ['Приложения нет в Google Play', 'После шага 2 подожди от 10 до 30 минут и открой шаг 3 ещё раз.'],
    ['У меня iPhone', 'Тест только для Android, на iPhone не получится.'],
    ['Как написать отзыв', 'В приложении внизу «Ещё» → «Написать разработчику». Важен каждый отзыв, даже «тут непонятно».']],
+  shareH: 'Позови друга', shareP: 'Google выпустит приложение, когда его 14 дней потестируют минимум 12 человек. Перешли ссылку тем, у кого Android.', shareB: 'Поделиться ссылкой', copied: 'Ссылка скопирована', copyFail: 'Скопируй ссылку: ',
+  shareT: 'Помоги выпустить LEVEL UP в Google Play: 3 шага, 2 минуты с телефона на Android.',
+  finL: 'Квест выполнен', finH: 'Ты в тесте!', finP: 'Теперь 14 дней заходи в приложение раз в день, хватит минуты. <b>Не удаляй его и не выходи из группы</b>, иначе тест не засчитают.',
   thanks: 'Спасибо, что помогаешь!', ask: 'Вопросы: '}};
 const S = {get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* приватне вікно */ } }};
 // мова: вибір у перемикачі (спільний із сайтом ключ lang), інакше мова телефона; англійської тут немає
@@ -148,19 +159,33 @@ function render() {
   h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><p>${t.lead}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
   h += `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
   // відкритий лише поточний крок; решта згорнуті в рядок із назвою
+  // усі три кроки пройдено: картка «Ти в тесті» з правилами на 14 днів і кнопкою поділитися (окремі картки правил і «поклич друга» тоді зайві)
+  const fin = n === 3, shareBtn = cls => `<button class="btn ${cls} sh" type="button" data-share>${t.shareB}${SHARE}</button>`;
+  if (fin) h += `<section class="card fin"><div class="lbl"><span>${t.finL}</span><span class="chk">${CHECK}XP 3/3</span></div><h2>${t.finH}</h2><p>${t.finP}</p><div class="sh">${shareBtn('p')}<p class="copied" aria-live="polite"></p></div></section>`;
   h += '<div class="steps">';
   t.steps.forEach((s, i) => { const d = done.includes(i), lbl = `<div class="lbl"><span>${t.quest} ${i + 1}/3</span>${d ? `<span class="chk">${CHECK}${t.done}</span>` : '<span>+1 XP</span>'}</div>`;
     h += i === next
       ? `<section class="card q cur">${lbl}<h2>${s.h}</h2><p>${s.p}</p><a class="btn p" href="${s.u}" target="_blank" rel="noopener" data-i="${i}">${s.b}${ARROW}</a></section>`
       : `<section class="card q row${d ? ' done' : ' later'}">${lbl}<h2>${s.h}</h2>${d ? `<a class="again" href="${s.u}" target="_blank" rel="noopener">${t.again}</a>` : ''}</section>`; });
-  h += '</div><div class="info">';
-  h += `<section class="card"><div class="lbl"><span>${t.rulesH}</span></div><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul></section>`;
+  h += `</div><div class="info${fin ? ' one' : ''}">`;
+  if (!fin) h += `<div class="col"><section class="card"><div class="lbl"><span>${t.rulesH}</span></div><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul></section>`
+    + `<section class="card"><div class="lbl"><span>${t.shareH}</span></div><p>${t.shareP}</p>${shareBtn('')}<p class="copied" aria-live="polite"></p></section></div>`;
   h += `<section class="card"><div class="lbl"><span>${t.faqH}</span></div>${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   h += '</div></div>';
   h += `<p class="foot">${t.thanks}<br>${t.ask}<a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a></p>`;
   app.innerHTML = h;
 }
+// поділитися: системне меню телефона (Telegram, Viber…), інакше скопіювати посилання
+const LINK = 'https://levelup-tracker.com/test';
+async function share(btn) {
+  const t = T[lang], out = btn.parentElement.querySelector('.copied');
+  if (navigator.share) { try { await navigator.share({title: t.title, text: t.shareT, url: LINK}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(t.shareT + ' ' + LINK); out.textContent = t.copied; }
+  catch (e) { out.textContent = t.copyFail + LINK; }
+  clearTimeout(share.tm); share.tm = setTimeout(() => { out.textContent = ''; }, 4000);
+}
 app.addEventListener('click', e => {
+  const b = e.target.closest('[data-share]'); if (b) { share(b); return; }
   const a = e.target.closest('a[data-i]'); if (a) { const i = +a.dataset.i; if (!done.includes(i)) done.push(i); setTimeout(() => { save(); render(); }, 300); }
 });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; S.set('lang', lang); render(); });
