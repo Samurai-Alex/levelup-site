@@ -45,17 +45,17 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/terms.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privacy.html</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://levelup-tracker.com/privacy.html</loc><lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/privacy.html</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/privacy.html</loc><lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/privacy.html</loc><lastmod>2026-12-01</lastmod>
+  <url><loc>https://levelup-tracker.com/en/privacy.html</loc><lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
@@ -89,6 +89,21 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/news.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/delete-data.html</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/uk/delete-data.html</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/en/delete-data.html</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
   </url>
   <url><loc>https://levelup-tracker.com/trekker-privychek.html</loc><lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/trekker-privychek.html"/>

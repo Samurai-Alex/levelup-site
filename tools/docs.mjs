@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const DOC_NAMES = ['about', 'terms', 'privacy', 'contact', 'news'];
+export const DOC_NAMES = ['about', 'terms', 'privacy', 'contact', 'news', 'delete-data'];   // delete-data — для Google Play: як видалити дані
 const URL0 = 'https://levelup-tracker.com', HOME = {ru: '/', uk: '/uk/', en: '/en/'}, LOCALE = {ru: 'ru_RU', uk: 'uk_UA', en: 'en_US'};
 export const docUrl = (l, d) => HOME[l] + d + '.html';
 const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
