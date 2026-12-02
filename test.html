@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uk">
+<!-- Сторінка для тестувальників Google Play (закритий тест). Посилання надсилають особисто, тому сторінка схована від пошуку і не входить у sitemap. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LEVEL UP: стань тестувальником</title>
+<meta name="description" content="Як стати тестувальником LEVEL UP у Google Play: три кроки з телефона.">
+<link rel="icon" href="/img/icon.png">
+<style>
+@font-face{font-family:'Manrope';font-display:swap;font-weight:400;src:url(/fonts/manrope-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-display:swap;font-weight:400;src:url(/fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Manrope';font-display:swap;font-weight:700;src:url(/fonts/manrope-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-display:swap;font-weight:700;src:url(/fonts/manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Manrope';font-display:swap;font-weight:800;src:url(/fonts/manrope-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-display:swap;font-weight:800;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Press Start 2P';font-display:swap;src:url(/fonts/press-start-2p-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Press Start 2P';font-display:swap;src:url(/fonts/press-start-2p-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#050605;--card:rgba(13,17,13,.66);--card2:rgba(18,24,18,.74);--line:#1f2a1f;--text:#ededed;--muted:#8f948f;--acc:#1fb846;--acc-d:#14361f;--pixel:'Press Start 2P',monospace;--sans:'Manrope','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);padding-bottom:24px}
+a{color:var(--acc)}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:400 12px var(--pixel)}.logo img{width:30px;height:30px}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lang button{border:0;background:none;color:var(--muted);font:700 12px var(--sans);padding:6px 10px;border-radius:7px;cursor:pointer}.lang button.on{background:var(--acc);color:#04140a}
+.kick{font:400 10px var(--pixel);color:var(--acc);text-transform:uppercase;margin:18px 0 12px;text-align:center}
+h1{font:400 20px/1.5 var(--pixel);text-align:center;margin:0 0 14px}h1 b{color:var(--acc);font-weight:400}
+.lead{color:var(--muted);text-align:center;margin:0 auto 26px;max-width:460px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lbl{display:flex;justify-content:space-between;align-items:center;font:400 10px var(--pixel);text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.card h2{font:800 19px/1.3 var(--sans);margin:0 0 6px}
+.card p{margin:0 0 14px;color:#c9ccc9}.card p:last-child{margin-bottom:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 18px;border-radius:999px;font:700 16px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#04140a}
+.btn svg{width:18px;height:18px;flex:none}
+.rules li{margin-bottom:8px}.rules{padding-left:20px;margin:0}.rules b{color:var(--text)}
+details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font:400 14px var(--pixel)}details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;color:#c9ccc9}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 10px}
+.k{color:var(--text);font-weight:700}
+/* квест: поточний крок відкритий, решта рядками */
+.xp{margin:0 0 18px}.xp .lbl{margin-bottom:8px}.bar{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width .4s}
+.q.done{border-color:rgba(31,184,70,.45)}.q.done h2{color:var(--muted)}
+.q.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.q.later{opacity:.55}
+.chk{display:inline-flex;align-items:center;gap:6px;color:var(--acc)}.chk svg{width:14px;height:14px}
+.q.row{padding:14px 18px}.q.row .lbl{margin-bottom:6px}.q.row h2{margin:0;font-size:17px}.q.row .again{margin-top:6px;text-align:left}
+.again{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/"><img src="/img/icon.png" alt="">LEVEL UP</a><div class="lang"><button data-l="uk">UA</button><button data-l="ru">RU</button></div></header>
+<main id="app"></main>
+</div>
+<script>
+(() => {
+const GROUP = 'https://groups.google.com/g/levelup-tracker-testers',
+  TEST = 'https://play.google.com/apps/testing/com.levelup_tracker.app',
+  PLAY = 'https://play.google.com/store/apps/details?id=com.levelup_tracker.app';
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+  CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+const T = {
+uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закрите тестування', h1: 'Стань тестувальником <b>LEVEL UP</b>',
+  lead: 'Допоможи випустити застосунок у Google Play. 3 кроки, 2 хвилини.',
+  quest: 'Крок', progress: 'Прогрес', done: 'Готово', again: 'Відкрити ще раз',
+  steps: [
+   {h: 'Вступи в групу тестувальників', p: 'Увійди під тим самим Gmail, що й у Google Play на телефоні.', b: 'Вступити в групу', u: GROUP},
+   {h: 'Стань тестувальником', p: 'Натисни «Стати тестувальником».', b: 'Стати тестувальником', u: TEST},
+   {h: 'Встанови застосунок', p: 'Не видно в Google Play? Зачекай пів години.', b: 'Встановити з Google Play', u: PLAY}],
+  rulesH: 'Далі 14 днів', rules: ['Заходь у застосунок раз на день, вистачить хвилини.', '<b>Не видаляй застосунок і не виходь із групи</b>, інакше тест не зарахують.'],
+  faqH: 'Щось не виходить?', faq: [
+   ['Пише «застосунок недоступний»', 'Ти не вступив у групу або вступив під іншим Gmail, ніж у Google Play. У Play на телефоні: значок профілю, змінити акаунт.'],
+   ['Застосунку немає в Google Play', 'Після кроку 2 зачекай від 10 до 30 хвилин і відкрий крок 3 ще раз.'],
+   ['У мене iPhone', 'Тест тільки для Android, на iPhone не вийде.'],
+   ['Як написати відгук', 'У застосунку внизу «Ще» → «Написати розробнику». Важливий кожен відгук, навіть «тут незрозуміло».']],
+  thanks: 'Дякую, що допомагаєш!', ask: 'Питання: '},
+ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закрытое тестирование', h1: 'Стань тестировщиком <b>LEVEL UP</b>',
+  lead: 'Помоги выпустить приложение в Google Play. 3 шага, 2 минуты.',
+  quest: 'Шаг', progress: 'Прогресс', done: 'Готово', again: 'Открыть ещё раз',
+  steps: [
+   {h: 'Вступи в группу тестировщиков', p: 'Войди под тем же Gmail, что и в Google Play на телефоне.', b: 'Вступить в группу', u: GROUP},
+   {h: 'Стань тестировщиком', p: 'Нажми «Стать тестировщиком».', b: 'Стать тестировщиком', u: TEST},
+   {h: 'Установи приложение', p: 'Не видно в Google Play? Подожди полчаса.', b: 'Установить из Google Play', u: PLAY}],
+  rulesH: 'Дальше 14 дней', rules: ['Заходи в приложение раз в день, хватит минуты.', '<b>Не удаляй приложение и не выходи из группы</b>, иначе тест не засчитают.'],
+  faqH: 'Что-то не получается?', faq: [
+   ['Пишет «приложение недоступно»', 'Ты не вступил в группу или вступил под другим Gmail, чем в Google Play. В Play на телефоне: значок профиля, сменить аккаунт.'],
+   ['Приложения нет в Google Play', 'После шага 2 подожди от 10 до 30 минут и открой шаг 3 ещё раз.'],
+   ['У меня iPhone', 'Тест только для Android, на iPhone не получится.'],
+   ['Как написать отзыв', 'В приложении внизу «Ещё» → «Написать разработчику». Важен каждый отзыв, даже «тут непонятно».']],
+  thanks: 'Спасибо, что помогаешь!', ask: 'Вопросы: '}};
+const S = {get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* приватне вікно */ } }};
+// мова: вибір у перемикачі (спільний із сайтом ключ lang), інакше мова телефона; англійської тут немає
+let lang = S.get('lang', ''); if (lang !== 'uk' && lang !== 'ru') lang = /^ru/i.test(navigator.language) ? 'ru' : 'uk';
+// пройдені кроки: крок вважається пройденим, коли людина натиснула його кнопку
+let done = []; try { done = JSON.parse(S.get('lvTest', '[]')).filter(i => i === 0 || i === 1 || i === 2); } catch (e) { /* */ }
+const app = document.getElementById('app');
+const save = () => S.set('lvTest', JSON.stringify(done));
+function render() {
+  const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  const n = done.length, next = [0, 1, 2].find(i => !done.includes(i));
+  let h = `<p class="kick">${t.kick}</p><h1>${t.h1}</h1><p class="lead">${t.lead}</p>`;
+  h += `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
+  // відкритий лише поточний крок; решта згорнуті в рядок із назвою
+  t.steps.forEach((s, i) => { const d = done.includes(i), lbl = `<div class="lbl"><span>${t.quest} ${i + 1}/3</span>${d ? `<span class="chk">${CHECK}${t.done}</span>` : '<span>+1 XP</span>'}</div>`;
+    h += i === next
+      ? `<section class="card q cur">${lbl}<h2>${s.h}</h2><p>${s.p}</p><a class="btn p" href="${s.u}" target="_blank" rel="noopener" data-i="${i}">${s.b}${ARROW}</a></section>`
+      : `<section class="card q row${d ? ' done' : ' later'}">${lbl}<h2>${s.h}</h2>${d ? `<a class="again" href="${s.u}" target="_blank" rel="noopener">${t.again}</a>` : ''}</section>`; });
+  h += `<section class="card"><div class="lbl"><span>${t.rulesH}</span></div><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul></section>`;
+  h += `<section class="card"><div class="lbl"><span>${t.faqH}</span></div>${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
+  h += `<p class="foot">${t.thanks}<br>${t.ask}<a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a></p>`;
+  app.innerHTML = h;
+}
+app.addEventListener('click', e => {
+  const a = e.target.closest('a[data-i]'); if (a) { const i = +a.dataset.i; if (!done.includes(i)) done.push(i); setTimeout(() => { save(); render(); }, 300); }
+});
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; S.set('lang', lang); render(); });
+render();
+})();
+</script>
+<script src="/bg.js" defer></script>
+<!-- Cloudflare Web Analytics: відвідування без cookies; токен публічний (вкладка Web Analytics у Cloudflare) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bdae1f94f8e42ca974cc4a9470ef2e1"}'></script>
+</body>
+</html>
