@@ -48,7 +48,18 @@ details p{margin:8px 0 0;color:var(--sub)}
 .foot{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 10px}
 .k{color:var(--text);font-weight:700}
 /* що за застосунок: знімок екрана поруч із текстом */
-.intro{display:flex;gap:14px;align-items:center;margin:0 0 22px}.intro img{flex:none;width:104px;height:auto;aspect-ratio:360/507;border-radius:14px;border:1px solid var(--line)}.intro p{margin:0;color:var(--muted);font-size:15px}.intro b{color:var(--text);font-weight:700}
+.intro{display:flex;gap:16px;align-items:center;margin:0 0 22px}
+/* телефон: чорна рамка, рядок стану з камерою, повний екран застосунку; у світлій темі — знімок світлої теми застосунку */
+.phone{position:relative;flex:none;width:112px;padding:4.5%;border-radius:17% / 8.4%;background:#0c0d0c;box-shadow:inset 0 0 0 1px #2e322e,0 0 0 1px #000,0 14px 30px rgba(0,0,0,.45);container-type:inline-size}
+.phone::after{content:"";position:absolute;right:-2px;top:24%;width:2px;height:10%;border-radius:0 2px 2px 0;background:#262926}
+.phone .scr{position:relative;border-radius:13% / 6.3%;overflow:hidden;background:#0b0c0e}
+.phone .sb{display:flex;justify-content:space-between;align-items:center;padding:4cqw 9cqw 1.5cqw;font:700 6cqw/1 var(--sans);color:#e8e8e8}
+.phone .sb i{width:5.5cqw;height:5.5cqw;border-radius:50%;background:#000;box-shadow:0 0 0 1px #222}
+.phone .sb svg{width:15cqw;height:6cqw}
+.phone img{display:block;width:100%;height:auto}
+.phone .gl{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%);pointer-events:none}
+.phone .lt{display:none}html.light .phone .dk{display:none}html.light .phone .lt{display:block}
+html.light .phone .scr{background:#f3f4f8}html.light .phone .sb{color:#1b1b1b}html.light .phone .sb i{box-shadow:none}html.light .phone{box-shadow:inset 0 0 0 1px #3a3e3a,0 0 0 1px #000,0 16px 34px rgba(20,40,20,.25)}.intro p{margin:0;color:var(--muted);font-size:15px}.intro b{color:var(--text);font-weight:700}
 /* плашки згори: вбудований браузер месенджера, iPhone, компʼютер */
 .warn{border-color:#c99a2e}.warn h2{font-size:18px}.warn .hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .qr{display:block;width:150px;height:150px;margin:4px auto 0;border-radius:10px}
@@ -65,10 +76,10 @@ details p{margin:8px 0 0;color:var(--sub)}
 .deskq h2{margin-bottom:6px}
 @media (min-width:900px){
  .wrap{max-width:1120px;padding:0 32px}
- .side{display:grid;grid-template-columns:1fr 180px 300px;gap:0 36px;align-items:center;margin:24px 0 34px}
+ .side{display:grid;grid-template-columns:1fr 190px 300px;gap:0 36px;align-items:center;margin:24px 0 34px}
  .side .kick{grid-column:1;text-align:left;margin:0 0 12px;align-self:end}.side h1{grid-column:1;text-align:left;font-size:28px;margin:0}
  .intro{display:contents}.intro p{grid-column:1;align-self:start;margin-top:14px;font-size:17px;max-width:520px}
- .intro img{grid-column:2;grid-row:1/4;width:180px}.deskq{grid-column:3;grid-row:1/4;margin:0}
+ .intro .phone{grid-column:2;grid-row:1/4;width:190px}.deskq{grid-column:3;grid-row:1/4;margin:0}
  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}.steps .card{margin:0;display:flex;flex-direction:column}.steps .btn{margin-top:auto}
  .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}.info .card{margin:0}
 }
@@ -144,7 +155,7 @@ function render() {
   if (inApp) h += `<section class="card warn"><h2>${t.inapp[0]}</h2><p>${t.inapp[1]}</p><a class="btn p" href="intent://levelup-tracker.com/test#Intent;scheme=https;package=com.android.chrome;end">${t.inapp[2]}${ARROW}</a><p class="hint">${t.inapp[3]}</p></section>`;
   else if (isIOS) h += `<section class="card warn"><h2>${t.ios[0]}</h2><p>${t.ios[1]}</p></section>`;
   // ліва колонка на компʼютері: що це за застосунок і QR-код; права: прогрес, кроки, правила, питання
-  h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><img src="/img/${lang}/test-phone.webp" width="360" height="507" alt="${t.shot}"><p>${t.lead}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
+  h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><div class="phone" role="img" aria-label="${t.shot}"><div class="scr"><div class="sb"><span>9:41</span><i></i><svg viewBox="0 0 30 12" fill="currentColor" aria-hidden="true"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><rect x="18" y="2.5" width="10" height="7" rx="1.6" fill="none" stroke="currentColor"/><rect x="19.5" y="4" width="6" height="4" rx=".6"/></svg></div><img class="dk" src="/img/${lang}/test-phone.webp" width="420" height="821" alt=""><img class="lt" src="/img/${lang}/test-phone-light.webp" width="420" height="819" alt="" loading="lazy"></div><i class="gl"></i></div><p>${t.lead}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
   h += `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
   // відкритий лише поточний крок; решта згорнуті в рядок із назвою
   h += '<div class="steps">';
