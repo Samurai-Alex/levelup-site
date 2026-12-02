@@ -8,6 +8,16 @@
 <title>LEVEL UP: стань тестувальником</title>
 <meta name="description" content="Як стати тестувальником LEVEL UP у Google Play: три кроки з телефона.">
 <link rel="icon" href="/img/icon.png">
+<!-- превʼю посилання в Telegram і Viber (картинку малює tools/og-test.html) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levelup-tracker.com/test">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Стань тестувальником LEVEL UP">
+<meta property="og:description" content="Трекер звичок, грошей і спорту у вигляді гри. 3 кроки, 2 хвилини з телефона на Android. Тестувальникам безкоштовно назавжди.">
+<meta property="og:image" content="https://levelup-tracker.com/img/og-test.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Manrope';font-display:swap;font-weight:400;src:url(/fonts/manrope-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-display:swap;font-weight:400;src:url(/fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
@@ -50,6 +60,7 @@ details p{margin:8px 0 0;color:var(--sub)}
 /* що за застосунок: один рядок під заголовком */
 .intro{margin:0 0 22px;text-align:center}
 .intro p{margin:0 auto;max-width:460px;color:var(--muted);font-size:15px}.intro b{color:var(--text);font-weight:700}
+.intro .free{margin-top:10px;color:var(--acc);font-weight:700}
 /* плашки згори: вбудований браузер месенджера, iPhone, компʼютер */
 .warn{border-color:#c99a2e}.warn h2{font-size:18px}.warn .hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .qr{display:block;width:150px;height:150px;margin:4px auto 0;border-radius:10px}
@@ -72,7 +83,7 @@ details p{margin:8px 0 0;color:var(--sub)}
  .side{display:grid;grid-template-columns:1fr 300px;gap:0 36px;align-items:center;margin:24px 0 34px}
  .side .kick{grid-column:1;text-align:left;margin:0 0 12px;align-self:end}.side h1{grid-column:1;text-align:left;font-size:28px;margin:0}
  .intro{display:contents}.intro p{grid-column:1;align-self:start;margin:14px 0 0;font-size:17px;max-width:560px;text-align:left}
- .deskq{grid-column:2;grid-row:1/4;margin:0}
+ .deskq{grid-column:2;grid-row:1/5;margin:0}.intro .free{margin-top:10px}
  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}.steps .card{margin:0;display:flex;flex-direction:column}.steps .btn{margin-top:auto}
  .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}.info .card{margin:0}.info .col{display:flex;flex-direction:column;gap:16px}.info.one{grid-template-columns:1fr}
  .fin{display:grid;grid-template-columns:1fr 340px;gap:0 36px;align-items:center;margin-bottom:16px}.fin>*{grid-column:1}.fin .sh{grid-column:2;grid-row:1/4}.fin p{margin:0}.fin .copied{margin-top:10px}
@@ -98,6 +109,7 @@ uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закр
   inapp: ['Відкрий сторінку в Chrome', 'У браузері Telegram чи Viber не вийде увійти в Google, і тест не запрацює.', 'Відкрити в Chrome', 'Не відкривається? Натисни ⋮ угорі праворуч і вибери «Відкрити в браузері».'],
   ios: ['Тест тільки для Android', 'На iPhone і iPad застосунок поки не встановити. Якщо маєш телефон на Android, відкрий це посилання на ньому.'],
   desk: ['Відкрий на телефоні Android', 'Наведи камеру телефона на код або надішли собі це посилання.'],
+  free: 'Тестувальникам безкоштовно назавжди.',
   quest: 'Крок', progress: 'Прогрес', done: 'Готово', again: 'Відкрити ще раз',
   steps: [
    {h: 'Вступи в групу тестувальників', p: 'Увійди під тим самим Gmail, що й у Google Play на телефоні.', b: 'Вступити в групу', u: GROUP},
@@ -105,19 +117,20 @@ uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закр
    {h: 'Встанови застосунок', p: 'Не видно в Google Play? Зачекай пів години.', b: 'Встановити з Google Play', u: PLAY}],
   rulesH: 'Далі 14 днів', rules: ['Заходь у застосунок раз на день, вистачить хвилини.', '<b>Не видаляй застосунок і не виходь із групи</b>, інакше тест не зарахують.'],
   faqH: 'Щось не виходить?', faq: [
-   ['Пише «застосунок недоступний»', 'Ти не вступив у групу або вступив під іншим Gmail, ніж у Google Play. У Play на телефоні: значок профілю, змінити акаунт.'],
+   ['Пише «застосунок недоступний»', 'Найімовірніше, у групу вступили під іншим Gmail, ніж у Google Play, або крок 1 не завершено. У Play на телефоні: значок профілю, змінити акаунт.'],
    ['Застосунку немає в Google Play', 'Після кроку 2 зачекай від 10 до 30 хвилин і відкрий крок 3 ще раз.'],
    ['У мене iPhone', 'Тест тільки для Android, на iPhone не вийде.'],
    ['Як написати відгук', 'У застосунку внизу «Ще» → «Написати розробнику». Важливий кожен відгук, навіть «тут незрозуміло».']],
   shareH: 'Поклич друга', shareP: 'Google випустить застосунок, коли його 14 днів потестують щонайменше 12 людей. Перешли посилання тим, у кого Android.', shareB: 'Поділитися посиланням', copied: 'Посилання скопійовано', copyFail: 'Скопіюй посилання: ',
   shareT: 'Допоможи випустити LEVEL UP у Google Play: 3 кроки, 2 хвилини з телефона на Android.',
-  finL: 'Квест виконано', finH: 'Ти в тесті!', finP: 'Тепер 14 днів заходь у застосунок раз на день, вистачить хвилини. <b>Не видаляй його й не виходь із групи</b>, інакше тест не зарахують.',
+  finL: 'Квест виконано', finH: 'Ти в тесті!', finP: 'Тепер 14 днів заходь у застосунок раз на день, вистачить хвилини. <b>Не видаляй його й не виходь із групи</b>, інакше тест не зарахують. А LEVEL UP для тебе безкоштовний назавжди.',
   thanks: 'Дякую, що допомагаєш!', ask: 'Питання: '},
 ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закрытое тестирование', h1: 'Стань тестировщиком <b>LEVEL UP</b>',
   lead: '<b>LEVEL UP</b> это трекер привычек, денег и спорта в виде игры. Помоги выпустить его в Google Play: 3 шага, 2 минуты.', shot: 'Главный экран LEVEL UP на телефоне',
   inapp: ['Открой страницу в Chrome', 'В браузере Telegram или Viber не получится войти в Google, и тест не заработает.', 'Открыть в Chrome', 'Не открывается? Нажми ⋮ вверху справа и выбери «Открыть в браузере».'],
   ios: ['Тест только для Android', 'На iPhone и iPad приложение пока не установить. Если есть телефон на Android, открой эту ссылку на нём.'],
   desk: ['Открой на телефоне Android', 'Наведи камеру телефона на код или отправь себе эту ссылку.'],
+  free: 'Тестировщикам бесплатно навсегда.',
   quest: 'Шаг', progress: 'Прогресс', done: 'Готово', again: 'Открыть ещё раз',
   steps: [
    {h: 'Вступи в группу тестировщиков', p: 'Войди под тем же Gmail, что и в Google Play на телефоне.', b: 'Вступить в группу', u: GROUP},
@@ -125,13 +138,13 @@ ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закры
    {h: 'Установи приложение', p: 'Не видно в Google Play? Подожди полчаса.', b: 'Установить из Google Play', u: PLAY}],
   rulesH: 'Дальше 14 дней', rules: ['Заходи в приложение раз в день, хватит минуты.', '<b>Не удаляй приложение и не выходи из группы</b>, иначе тест не засчитают.'],
   faqH: 'Что-то не получается?', faq: [
-   ['Пишет «приложение недоступно»', 'Ты не вступил в группу или вступил под другим Gmail, чем в Google Play. В Play на телефоне: значок профиля, сменить аккаунт.'],
+   ['Пишет «приложение недоступно»', 'Скорее всего, в группу вступили под другим Gmail, чем в Google Play, или шаг 1 не завершён. В Play на телефоне: значок профиля, сменить аккаунт.'],
    ['Приложения нет в Google Play', 'После шага 2 подожди от 10 до 30 минут и открой шаг 3 ещё раз.'],
    ['У меня iPhone', 'Тест только для Android, на iPhone не получится.'],
    ['Как написать отзыв', 'В приложении внизу «Ещё» → «Написать разработчику». Важен каждый отзыв, даже «тут непонятно».']],
   shareH: 'Позови друга', shareP: 'Google выпустит приложение, когда его 14 дней потестируют минимум 12 человек. Перешли ссылку тем, у кого Android.', shareB: 'Поделиться ссылкой', copied: 'Ссылка скопирована', copyFail: 'Скопируй ссылку: ',
   shareT: 'Помоги выпустить LEVEL UP в Google Play: 3 шага, 2 минуты с телефона на Android.',
-  finL: 'Квест выполнен', finH: 'Ты в тесте!', finP: 'Теперь 14 дней заходи в приложение раз в день, хватит минуты. <b>Не удаляй его и не выходи из группы</b>, иначе тест не засчитают.',
+  finL: 'Квест выполнен', finH: 'Ты в тесте!', finP: 'Теперь 14 дней заходи в приложение раз в день, хватит минуты. <b>Не удаляй его и не выходи из группы</b>, иначе тест не засчитают. А LEVEL UP для тебя бесплатный навсегда.',
   thanks: 'Спасибо, что помогаешь!', ask: 'Вопросы: '}};
 const S = {get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* приватне вікно */ } }};
 // мова: вибір у перемикачі (спільний із сайтом ключ lang), інакше мова телефона; англійської тут немає
@@ -156,7 +169,7 @@ function render() {
   if (inApp) h += `<section class="card warn"><h2>${t.inapp[0]}</h2><p>${t.inapp[1]}</p><a class="btn p" href="intent://levelup-tracker.com/test#Intent;scheme=https;package=com.android.chrome;end">${t.inapp[2]}${ARROW}</a><p class="hint">${t.inapp[3]}</p></section>`;
   else if (isIOS) h += `<section class="card warn"><h2>${t.ios[0]}</h2><p>${t.ios[1]}</p></section>`;
   // ліва колонка на компʼютері: що це за застосунок і QR-код; права: прогрес, кроки, правила, питання
-  h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><p>${t.lead}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
+  h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><p>${t.lead}</p><p class="free">${t.free}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
   h += `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
   // відкритий лише поточний крок; решта згорнуті в рядок із назвою
   // усі три кроки пройдено: картка «Ти в тесті» з правилами на 14 днів і кнопкою поділитися (окремі картки правил і «поклич друга» тоді зайві)
