@@ -458,7 +458,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 // Посилання на установник і версія — з GitHub-релізу, звідки програма й оновлюється.
 const REPO = 'Samurai-Alex/habit-tracker-updates', DL = `https://github.com/${REPO}/releases/download/levelup/Level-Up-setup.exe`;
 // Лічильник завантажень — Cloudflare Worker (tools/counter): /dl рахує натискання й віддає той самий установник.
-const CNT = 'https://dl.levelup-tracker.com';
+const CNT = {e: 'https://dl.levelup-tracker.com/e?k=', dl: 'https://dl.levelup-tracker.com/dl?from=', reviews: 'https://dl.levelup-tracker.com/reviews', review: 'https://dl.levelup-tracker.com/review', count: 'https://dl.levelup-tracker.com/count'};
 // Після беты: увімкнути платну картку — buy:true і посилання на оплату.
 const SHOP = {buy: false, url: '', price: ''};
 const L = {
@@ -611,7 +611,7 @@ langImgs();
 // Один візит = одна вкладка (sessionStorage): перезавантаження й перемикання мови не рахуються вдруге.
 const ses = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
 const ev = new Set(), evSent = new Set(JSON.parse(ses('lu_ev') || '[]')), evOn = location.hostname === 'levelup-tracker.com';
-const evFlush = () => { const k = [...ev].filter(x => !evSent.has(x)); if (!k.length || !evOn) return; k.forEach(x => evSent.add(x)); ses('lu_ev', JSON.stringify([...evSent])); navigator.sendBeacon(CNT + '/e?k=' + k.join(',')); };
+const evFlush = () => { const k = [...ev].filter(x => !evSent.has(x)); if (!k.length || !evOn) return; k.forEach(x => evSent.add(x)); ses('lu_ev', JSON.stringify([...evSent])); navigator.sendBeacon(CNT.e + k.join(',')); };
 let via = ses('lu_via');
 { // мітка посилання ?s=tg — Telegram і застосунки часто не передають джерело; з адреси прибираємо
   const sp = new URLSearchParams(location.search), tag = (sp.get('s') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
@@ -628,7 +628,7 @@ let via = ses('lu_via');
     evFlush();
   } }
 // кнопка «Завантажити» — лічильник знає, з якої натиснули (шапка, перший екран, ціни, фінальний заклик) і звідки людина прийшла
-document.querySelectorAll('.dl').forEach(a => a.href = CNT + '/dl?from=' + (a.closest('.bar') ? 'head' : a.closest('.fin') ? 'fin' : a.closest('#pricing') ? 'price' : a.closest('#install') ? 'inst' : 'hero') + '&v=' + (via || 'direct'));
+document.querySelectorAll('.dl').forEach(a => a.href = CNT.dl + (a.closest('.bar') ? 'head' : a.closest('.fin') ? 'fin' : a.closest('#pricing') ? 'price' : a.closest('#install') ? 'inst' : 'hero') + '&v=' + (via || 'direct'));
 const T = L[lang], toast = t => { const d = Object.assign(document.createElement('div'), {className: 'toast', role: 'status', textContent: t}); document.body.append(d); setTimeout(() => d.remove(), 3500); };
 // на телефоні програму не встановити — кнопки «Завантажити» надсилають посилання на компʼютер (собі в месенджер чи пошту); відкриття з ?s=share видно у воронці
 const mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent);
@@ -653,7 +653,7 @@ const rvSec = document.getElementById('reviews'), rvTop = document.getElementByI
 let rvStars = 0;
 rvSt.forEach((b, i) => { b.setAttribute('aria-checked', 'false'); b.onclick = () => { rvStars = i + 1; rvSt.forEach((x, k) => { x.classList.toggle('on', k <= i); x.setAttribute('aria-checked', k === i); }); }; });
 new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
-  fetch(CNT + '/reviews').then(r => r.json()).then(list => { if (list.length < 3) return; rvTop.hidden = false; document.querySelector("#rvBox .kicker").hidden = true; rvSec.classList.remove('solo'); rvList.replaceChildren(...list.map(x => { const c = document.createElement('div'); c.className = 'rwc';
+  fetch(CNT.reviews).then(r => r.json()).then(list => { if (list.length < 3) return; rvTop.hidden = false; document.querySelector("#rvBox .kicker").hidden = true; rvSec.classList.remove('solo'); rvList.replaceChildren(...list.map(x => { const c = document.createElement('div'); c.className = 'rwc';
     c.innerHTML = `<div class="rws">${'★'.repeat(x.stars)}<i>${'★'.repeat(5 - x.stars)}</i></div><p></p><small></small>`;
     c.querySelector('p').textContent = x.text; c.querySelector('small').textContent = x.name + ' · ' + new Date(x.at).toLocaleDateString(lang, {month: 'long', year: 'numeric'}); return c; })); }).catch(() => {});
 }, {rootMargin: '400px'}).observe(document.getElementById('pricing'));   // секція відгуків до 3 відгуків схована — стежимо за «Цінами» над нею
@@ -661,7 +661,7 @@ rvF.onsubmit = async e => { e.preventDefault(); const f = new FormData(rvF), b =
   f.set('stars', rvStars); f.set('lang', lang); rvMsg.className = 'rwm';
   if (!rvStars || f.get('name').trim().length < 2 || f.get('text').trim().length < 10) { rvMsg.textContent = T.rvErr; return; }
   b.disabled = true;
-  try { const r = await fetch(CNT + '/review', {method: 'POST', body: new URLSearchParams(f)}); if (!r.ok) throw 0;
+  try { const r = await fetch(CNT.review, {method: 'POST', body: new URLSearchParams(f)}); if (!r.ok) throw 0;
     rvF.reset(); rvSt.forEach(x => x.classList.remove('on')); rvStars = 0; rvMsg.className = 'rwm ok'; rvMsg.textContent = T.rvOk; ev.add('review');
   } catch (x) { rvMsg.textContent = T.rvErr; } b.disabled = false; };
 const evo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ev.add(e.target.dataset.ev); evo.unobserve(e.target); } }), {threshold: .35});
@@ -713,7 +713,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/tags/levelup`).then(r => r.
   if (v && d >= 0) document.getElementById('nwAgo').textContent = ` · v${v[0]}, ${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
 }).catch(() => {});
 // лічильник: показуємо від 300 завантажень (мале число відлякує), «набігає» від нуля
-fetch(CNT + '/count').then(r => r.json()).then(({n}) => {
+fetch(CNT.count).then(r => r.json()).then(({n}) => {
   if (!(n >= 300)) return;
   const box = document.getElementById('dlc'), b = box.querySelector('b'), t0 = performance.now(), T = still ? 0 : 1400;
   box.hidden = false;
@@ -721,7 +721,7 @@ fetch(CNT + '/count').then(r => r.json()).then(({n}) => {
     b.textContent = Math.round(n * (1 - (1 - k) ** 3)).toLocaleString(lang);
     if (k < 1) requestAnimationFrame(tick); })(t0);
 }).catch(() => {});
-if (SHOP.buy) { const p = document.getElementById('paid'); p.classList.remove('soon'); p.querySelector('.n').textContent = SHOP.price; p.insertAdjacentHTML('beforeend', `<a class="btn main" href="${SHOP.url}">${{uk: 'Купити', ru: 'Купить', en: 'Buy'}[lang]}</a>`); }
+if (SHOP.buy) { const p = document.getElementById('paid'); p.classList.remove('soon'); p.querySelector('.n').textContent = SHOP.price; const b = document.createElement('a'); b.className = 'btn main'; b.href = SHOP.url; b.textContent = {uk: 'Купити', ru: 'Купить', en: 'Buy'}[lang]; p.append(b); }
 </script>
 <!-- Cloudflare Web Analytics: відвідування без cookies; токен публічний (вкладка Web Analytics у Cloudflare) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bdae1f94f8e42ca974cc4a9470ef2e1"}'></script>
