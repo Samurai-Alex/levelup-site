@@ -40,13 +40,14 @@ let a = (await r.json()).data?.attributes;
 const age = a ? (Date.now() / 1000 - a.last_analysis_date) / 3600 : 0;
 if (a && age > 20) {
   // Скан старше суток — пересканировать, чтобы увидеть снятые жалобами срабатывания
+  // (карточка файла обновляется с задержкой, поэтому итог берём из самого анализа)
   const an = await (await vt(`/files/${hash}/analyse`, {method: 'POST'})).json();
-  for (let i = 0; i < 20; i++) {
+  if (!an.data?.id) console.log('Пересканировать не удалось:', JSON.stringify(an.error || an));
+  else for (let i = 0; i < 20; i++) {
     await wait(30000);
-    const s = await (await vt(`/analyses/${an.data.id}`)).json();
-    if (s.data.attributes.status === 'completed') break;
+    const s = (await (await vt(`/analyses/${an.data.id}`)).json()).data.attributes;
+    if (s.status === 'completed') { a = {last_analysis_date: s.date, last_analysis_stats: s.stats, last_analysis_results: s.results}; break; }
   }
-  a = (await (await vt(`/files/${hash}`)).json()).data.attributes;
 }
 const stats = a.last_analysis_stats;
 const flagged = Object.fromEntries(Object.entries(a.last_analysis_results)
