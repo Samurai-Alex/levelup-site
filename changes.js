@@ -1,36 +1,69 @@
 // згенеровано tools/changes.mjs — не редагувати вручну
 window.CHANGES = [
  {
-  "v": "1.11.0",
+  "v": "1.12.0",
   "uk": [
-   "Привітання: тест «Підібрати» — 9 цілей замість 5 (вага, сон, ранки, шкідливі звички), «Обрати самому» — усі 36 звичок, популярні першими",
-   "Нові теми «Сталь», «Сакура» й «Кава» замість «Ночі», «Плутона» й «Темної матерії»",
-   "Без трейдингу: розділ угод і монет прибрано; уже записані монети лишаються в «Капіталі» одним рядком «Крипта»",
-   "Синхронізація швидша: зміни приходять одразу; значок біля назви програми показує стан, по кліку — останні зміни з інших пристроїв і «Скасувати»",
-   "«Капітал»: переказ між рахунками (інша валюта — за сьогоднішнім курсом), останні перекази під формою, помилковий можна скасувати",
-   "Видалення операції — одразу, з «Скасувати» на 10 секунд; звичку можна поставити на паузу чи в архів через «⋯»",
-   "«Головна» простіша: «Тиждень» — у «Статистиці», настрій — у «Здоровʼї»; ШІ — карткою в Налаштуваннях → «Загальні»",
-   "Вузьке вікно: меню до 960 px згортається в рядок значків, назви вкладок — у підказках"
+   "Нова вкладка «Твій шлях»: програми на 30 днів — три етапи, кожні 10 днів трохи складніше; віджет на «Головній», наприкінці підсумок і медаль. Рівні відкривають другий шлях (з 5 рівня) і свій (з 15)",
+   "Нові мови: польська та іспанська",
+   "Нова вкладка «Щоденник»: запис дня з фото, голосом і музикою; шаблони й чернетка від ШІ",
+   "«Спорт» із тренером: програма під тебе, перевірка форми за 5 хвилин, челендж на 30 днів; фігурки показують кожну вправу",
+   "ШІ без власного ключа для бета-тестерів і Pro — 30 запитів на день; за фразою записує воду, каву й сон, ставить нагадування й плани",
+   "«Звички»: «Сьогодні» можна поділити на ранок, день і вечір (перемикач у налаштуваннях «Звичок»)",
+   "Підсумок місяця — карткою на «Головній», а не вікном; вивантаження в Excel (CSV): фінанси, звички, спорт, здоровʼя",
+   "Швидкий запис розуміє сон: «сон 7 год 30 хв», «з 23:30 до 7:00»; на телефоні «Здоровʼя» бере кроки й сон із Health Connect (лише читання)"
   ],
   "ru": [
-   "Приветствие: тест «Подобрать» — 9 целей вместо 5 (вес, сон, утро, вредные привычки), «Выбрать самому» — все 36 привычек, популярные первыми",
-   "Новые темы «Сталь», «Сакура» и «Кофе» вместо «Ночи», «Плутона» и «Тёмной материи»",
-   "Без трейдинга: раздел сделок и монет убран; уже записанные монеты остаются в «Капитале» одной строкой «Крипта»",
-   "Синхронизация быстрее: изменения приходят сразу; значок у названия программы показывает состояние, по щелчку — последние изменения с других устройств и «Отменить»",
-   "«Капитал»: перевод между счетами (другая валюта — по сегодняшнему курсу), последние переводы под формой, ошибочный можно отменить",
-   "Удаление операции — сразу, с «Отменить» на 10 секунд; привычку можно поставить на паузу или в архив через «⋯»",
-   "«Главная» проще: «Неделя» — в «Статистике», настроение — в «Здоровье»; ИИ — карточкой в Настройках → «Общие»",
-   "Узкое окно: меню до 960 px сворачивается в ряд значков, названия вкладок — в подсказках"
+   "Новая вкладка «Твой путь»: программы на 30 дней — три этапа, каждые 10 дней чуть сложнее; виджет на «Главной», в конце итог и медаль. Уровни открывают второй путь (с 5 уровня) и свой (с 15)",
+   "Новые языки: польский и испанский",
+   "Новая вкладка «Дневник»: запись дня с фото, голосом и музыкой; шаблоны и черновик от ИИ",
+   "«Спорт» с тренером: программа под тебя, проверка формы за 5 минут, челлендж на 30 дней; фигурки показывают каждое упражнение",
+   "ИИ без своего ключа для бета-тестеров и Pro — 30 запросов в день; по фразе записывает воду, кофе и сон, ставит напоминания и планы",
+   "«Привычки»: «Сегодня» можно разделить на утро, день и вечер (переключатель в настройках «Привычек»)",
+   "Итог месяца — карточкой на «Главной», а не окном; выгрузка в Excel (CSV): финансы, привычки, спорт, здоровье",
+   "Быстрая запись понимает сон: «сон 7 ч 30 мин», «с 23:30 до 7:00»; на телефоне «Здоровье» берёт шаги и сон из Health Connect (только чтение)"
   ],
   "en": [
-   "Welcome: the «Find my set» quiz has 9 goals instead of 5 (weight, sleep, mornings, bad habits), «Pick myself» shows all 36 habits, popular first",
-   "New themes Steel, Sakura and Coffee instead of Night, Pluto and Dark matter",
-   "No trading: the deals and coins section is gone; coins already recorded stay in Capital as one «Crypto» line",
-   "Faster sync: changes arrive at once; an icon by the app name shows the state, click it for the latest changes from other devices and Undo",
-   "Capital: transfer between accounts (another currency at today’s rate), recent transfers under the form, a wrong one can be cancelled",
-   "Deleting a transaction happens at once, with Undo for 10 seconds; a habit can be paused or archived from «⋯»",
-   "A simpler Home: Week is in Statistics, mood in Health; AI is a card in Settings → General",
-   "Narrow window: up to 960 px the menu folds into a row of icons, tab names show as hints"
+   "New Your path tab: 30-day programs in three stages, a little harder every 10 days; a widget on Home, a summary and a medal at the end. Levels unlock a second path (level 5) and your own (level 15)",
+   "New languages: Polish and Spanish",
+   "New Diary tab: a daily entry with photos, voice and music; templates and an AI draft",
+   "Sport with a coach: a program made for you, a 5-minute fitness check, a 30-day challenge; figures show every exercise",
+   "AI without your own key for beta testers and Pro, 30 requests a day; it logs water, coffee and sleep from a phrase and sets reminders and plans",
+   "Habits: Today can be split into morning, afternoon and evening (a switch in Habits settings)",
+   "The month summary is a card on Home, not a pop-up; export to Excel (CSV): finance, habits, sport, health",
+   "Quick entry understands sleep: «sleep 7 h 30 min», «from 23:30 to 7:00»; on the phone, Health reads steps and sleep from Health Connect (read only)"
+  ]
+ },
+ {
+  "v": "1.11.0",
+  "uk": [
+   "Нова вкладка «Твій шлях»: програми на 30 днів — три етапи, кожні 10 днів трохи складніше; віджет на «Головній», наприкінці підсумок і медаль",
+   "Рівні відкривають можливості: другий шлях — з 5 рівня, свій шлях — з 15, більше заморозок серії",
+   "Нові мови: польська та іспанська",
+   "Звички: пауза чи архів через «⋯»; «Сьогодні» можна поділити на ранок, день і вечір (перемикач у налаштуваннях «Звичок»)",
+   "Привітання: тест «Підібрати» — 9 цілей замість 5, «Обрати самому» — усі 36 звичок, популярні першими",
+   "Синхронізація швидша: зміни приходять одразу; значок біля назви програми показує стан, по кліку — останні зміни з інших пристроїв і «Скасувати»",
+   "«Капітал»: переказ між рахунками (інша валюта — за сьогоднішнім курсом); видалення операції — одразу, з «Скасувати» на 10 секунд",
+   "Нові теми «Сталь», «Сакура» й «Кава»; розділ трейдингу прибрано — монети лишаються в «Капіталі» рядком «Крипта»"
+  ],
+  "ru": [
+   "Новая вкладка «Твой путь»: программы на 30 дней — три этапа, каждые 10 дней чуть сложнее; виджет на «Главной», в конце итог и медаль",
+   "Уровни открывают возможности: второй путь — с 5 уровня, свой путь — с 15, больше заморозок серии",
+   "Новые языки: польский и испанский",
+   "Привычки: пауза или архив через «⋯»; «Сегодня» можно разделить на утро, день и вечер (переключатель в настройках «Привычек»)",
+   "Приветствие: тест «Подобрать» — 9 целей вместо 5, «Выбрать самому» — все 36 привычек, популярные первыми",
+   "Синхронизация быстрее: изменения приходят сразу; значок у названия программы показывает состояние, по щелчку — последние изменения с других устройств и «Отменить»",
+   "«Капитал»: перевод между счетами (другая валюта — по сегодняшнему курсу); удаление операции — сразу, с «Отменить» на 10 секунд",
+   "Новые темы «Сталь», «Сакура» и «Кофе»; раздел трейдинга убран — монеты остаются в «Капитале» строкой «Крипта»"
+  ],
+  "en": [
+   "New Your path tab: 30-day programs in three stages, a little harder every 10 days; a widget on Home, a summary and a medal at the end",
+   "Levels unlock features: a second path from level 5, your own path from level 15, more streak freezes",
+   "New languages: Polish and Spanish",
+   "Habits: pause or archive from “⋯”; Today can be split into morning, afternoon and evening (a switch in Habits settings)",
+   "Welcome: the “Find my set” quiz has 9 goals instead of 5, “Pick myself” shows all 36 habits, popular first",
+   "Faster sync: changes arrive at once; an icon by the app name shows the state; tap or click it for the latest changes from other devices and Undo",
+   "Capital: transfer between accounts (another currency at today’s rate); deleting a transaction happens at once, with Undo for 10 seconds",
+   "New themes Steel, Sakura and Coffee; crypto coins now live in Capital as a “Crypto” line"
   ]
  },
  {
@@ -64,18 +97,6 @@ window.CHANGES = [
    "Week shows frozen and paused days, with a legend under the table",
    "Light theme on a dark live background: headings and icons are readable",
    "One switch style across the whole app"
-  ]
- },
- {
-  "v": "1.9.1",
-  "uk": [
-   "Налаштування → Загальні: «Анонімна статистика» — раз на день програма повідомляє лише номер установки й версію, без твоїх записів; вимикається одним перемикачем"
-  ],
-  "ru": [
-   "Настройки → Общие: «Анонимная статистика» — раз в день программа сообщает только номер установки и версию, без твоих записей; выключается одним переключателем"
-  ],
-  "en": [
-   "Settings → General: «Anonymous statistics» — once a day the app reports only the install number and version, none of your entries; one switch turns it off"
   ]
  }
 ];

@@ -1,12 +1,12 @@
 // «Що нового» для сайту: останні 3 версії LEVEL UP зі списку змін програми (app/js/updates.js → changes.js).
-// Запускати після кожного релізу: node tools/changes.mjs
+// Запускати після кожного релізу: node tools/changes.mjs [шлях до updates.js — якщо ../HabitTrackerApp не на main]
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {renderNews} from './news.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..');
-const src = fs.readFileSync(path.resolve(SITE, '../HabitTrackerApp/app/js/updates.js'), 'utf8');
+const src = fs.readFileSync(process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(SITE, '../HabitTrackerApp/app/js/updates.js'), 'utf8');
 const m = src.match(/const CHANGES = (\{[\s\S]*?\n\});/);
 if (!m) throw new Error('CHANGES not found in updates.js');
 const CHANGES = vm.runInNewContext('(' + m[1].replace(/;$/, '') + ')');
