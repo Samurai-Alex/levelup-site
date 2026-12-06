@@ -27,8 +27,8 @@
 
 <article data-l="en" class="on">
 <h1>Privacy policy</h1>
-<p class="upd">Effective 5 December 2026</p>
-<div class="box">In short: everything you record in LEVEL UP stays on your device — your computer or phone. There is no account and no ads. Sync between devices is encrypted: the developer cannot read your records. Once a day the app tells the developer only that it was opened (an anonymous install number and the version) — never your records. Anything else reaches the developer only when you send feedback yourself or have agreed to error reports.</div>
+<p class="upd">Effective 6 December 2026</p>
+<div class="box">In short: everything you record in LEVEL UP stays on your device — your computer or phone. There is no account and no ads. Sync between devices is encrypted: the developer cannot read your records. Once a day the app tells the developer only that it was opened (an anonymous install number and the version) — never your records. Anything else reaches the developer only when you send feedback yourself or have agreed to error reports. If you use AI without your own key, the request passes through the developer’s server to Claude (Anthropic) and is not stored on that server.</div>
 
 <h2>1. Who processes data</h2>
 <p>LEVEL UP is an app for tracking habits, money and sport for Windows and Android (the “app”), together with the website levelup-tracker.com (the “site”). Everything here applies to both versions of the app unless stated otherwise. Data questions: <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>.</p>
@@ -39,18 +39,20 @@
 
 <h2>3. What the app sends over the internet</h2>
 <ul>
-<li><b>Exchange rates</b> — a request to the NBU (bank.gov.ua), or, if it is unreachable, to open.er-api.com and currency-api (jsDelivr). Only the date and currency are sent.</li>
+<li><b>Exchange rates</b> — a request to the NBU (bank.gov.ua), for the Belarusian ruble to the National Bank of Belarus (api.nbrb.by), or, if they are unreachable, to open.er-api.com and currency-api (jsDelivr). Only the date and currency are sent.</li>
+<li><b>Crypto prices</b> — a request to CoinGecko, only if you have coins recorded in Capital. Only coin identifiers and dates are sent.</li>
 <li><b>Updates</b> — on a computer, a check for a new version on GitHub. On a phone the app does not check for updates.</li>
 <li><b>Voice model</b> — a one-time download from Hugging Face if you choose on-device recognition.</li>
 <li><b>Voice input on a phone</b> — speech is recognised by the phone’s system speech service (usually Google); audio may be sent to its servers and is handled under its own policy. If you added an AI key, audio goes to Groq or Google.</li>
 <li><b>AI features</b> — only if you added your own Groq or Google Gemini key. That service then receives what the feature needs: a phrase or voice clip, a receipt photo, summary figures for insights and reviews, and in the “Ask your data” chat, summaries of your records with comments: transactions and their notes, habit names, workouts, 60-day health summaries (sleep, water, coffee, mood, energy, weight), daily notes and saved phrases for language learning. The key stays on this device. Processing by those services is governed by their own policies.</li>
+<li><b>AI without your own key</b> — if you have not added a key and AI features in your version work without one, the request goes through the developer’s server (Cloudflare Workers) to Claude (Anthropic). It carries the same data listed above for your own key, except voice (without a key, voice is not recognised by AI), plus the anonymous install number and app version. The developer’s server stores neither texts nor photos: it only passes the request and the answer along. To enforce the daily limit it counts requests per day by install number and IP address; these counters are deleted after 7 days. Processing by Anthropic is governed by its own policy.</li>
 <li><b>Phone–computer sync</b> — only if you turned it on. Data is encrypted on the device with a key derived from your sync code (AES-GCM, 256-bit), and only ciphertext passes through the server (Cloudflare Workers): neither the developer nor Cloudflare can read your records. The server sees a sync identifier (derived from the code), your IP address, and the time and size of uploads. When you change the sync code, the old encrypted copy is deleted from the server.</li>
 </ul>
 <p>In all these requests your IP address is visible to the service, as when opening any website.</p>
 
 <h2>4. What the developer receives</h2>
 <ul>
-<li><b>Launch ping</b> — once a day: an anonymous random install number (the same one used for feedback, no name or email) and the app version — from both computer and phone. This shows the developer how many people use the app and come back to it. Your records are never sent and your IP address is not stored. To turn it off: Settings → General → Anonymous statistics.</li>
+<li><b>Launch ping</b> — once a day: an anonymous random install number (the same one used for feedback, no name or email) and the app version — from both computer and phone. While you are new, the ping also says whether the first steps are done: the welcome, the first habit, the first tick. This shows the developer how many people use the app and come back to it. Your records are never sent and your IP address is not stored. To turn it off: Settings → General → Anonymous statistics.</li>
 <li><b>Feedback</b> (“Report a bug”, “Suggest an idea”) — only when you press “Send”: your text, a contact if you gave one, the app version and, if the box is ticked, the Windows version (Android on a phone) and language. An anonymous random install number (no name or email) is attached so the developer can reply and the app can fetch the reply. Replies are kept for up to 6 months.</li>
 <li><b>Error reports</b> — only if you agreed: the error text, the place in the code, the open page, the app version, the Windows version (Android on a phone) and language. Never your records.</li>
 <li><b>A message to the Telegram bot</b> @levelup_otzyvy_bot — your text or attachment, your Telegram name and username, and the chat number so we can reply. It is relayed via Cloudflare Workers.</li>
@@ -63,6 +65,7 @@
 <li><b>Microphone</b> — voice input.</li>
 <li><b>Camera</b> — to scan the sync QR code. The image is not saved and never leaves the phone.</li>
 <li><b>Notifications and exact alarms</b> — habit reminders and the timer-end signal at the time you choose.</li>
+<li><b>Health Connect: steps and sleep</b> — read only, and only after you turn on “Steps from your phone” or “Sleep from your phone” (see section 2).</li>
 <li><b>Foreground service</b> — the focus timer: a countdown in a notification while a timer you started is running.</li>
 </ul>
 <p>You can revoke any permission in your phone settings; only the related feature will stop working.</p>
@@ -72,7 +75,7 @@
 <p>A review you leave on the site — the rating, a name (it can be made up) and the text — is stored by the developer and published on the site after a check. To remove your review, write to support@levelup-tracker.com.</p>
 
 <h2>7. Your rights</h2>
-<p>You can delete all app data at any time (Settings → Data → Demo and reset → Erase everything, by uninstalling the app with its folder on a computer, or by uninstalling the app on a phone). The encrypted sync copy is deleted from the server when you change the sync code. For data you sent to the developer you can request access, correction or deletion, and withdraw consent — write to <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>. If you are in the EU you may also complain to a data protection authority. Step by step: <a href="delete-data.html">how to delete your LEVEL UP data</a>.</p>
+<p>You can delete all app data at any time (Settings → Data → Demo and reset → Erase everything, by uninstalling the app with its folder on a computer, or by uninstalling the app on a phone). Steps and sleep read from Health Connect can be deleted on their own with the “Delete phone data” button in the Health settings; entries you added by hand stay. The encrypted sync copy is deleted from the server when you change the sync code. For data you sent to the developer you can request access, correction or deletion, and withdraw consent — write to <a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a>. If you are in the EU you may also complain to a data protection authority. Step by step: <a href="delete-data.html">how to delete your LEVEL UP data</a>.</p>
 
 <h2>8. Children</h2>
 <p>The app is not intended for children under 16, and we do not knowingly receive their data.</p>
