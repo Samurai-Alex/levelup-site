@@ -118,7 +118,6 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .lvb li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:5px;border:2px solid var(--acc);border-top:0;border-right:0;transform:rotate(-45deg)}
 .lvm{display:grid;gap:16px}
 .frame{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(31,184,70,.45);box-shadow:0 0 0 4px rgba(31,184,70,.06),0 24px 70px -24px rgba(31,184,70,.35);background:#000}
-.lvm .dots{justify-content:flex-start;margin:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}.lvm .dots button{flex:none;gap:7px;padding:6px 10px 6px 9px;font-size:12px;line-height:16px}.lvm .dots i{flex:none;width:10px;height:10px;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent)}
 /* LVL 2 і 3: перемикач як у програмі («Сьогодні / Тиждень / Рік» у «Звичках», .hb-seg) */
 .seg{display:inline-flex;justify-self:start;gap:2px;padding:3px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
 .seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font-size:14px;color:var(--muted);transition:background .3s,color .3s}
@@ -128,6 +127,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .lvm .frame{width:100%;height:auto;aspect-ratio:1140/824;object-fit:contain}   /* усі кадри LVL (відео й знімки) одного розміру */
 .sw{display:grid}.sw>img{grid-area:1/1;align-self:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease}.sw>img.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.sw>img{transition:none}}
+/* Android: кадри з телефона в рамці телефона (знімки 824×1330 — tools/capture.mjs phone, відео — tools/capture-video-m.mjs); низ кадру гасне */
+.pf{justify-self:center;width:min(78vw,300px);padding:7px 7px 0;border-radius:34px 34px 0 0;background:#050705;border:1px solid rgba(31,184,70,.5);border-bottom:0}
+.pf .cut{overflow:hidden;border-radius:27px 27px 0 0;aspect-ratio:824/1330;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.lvm .pf .frame{aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.andr .lvm .seg{justify-self:center}
 .fin{text-align:center;border-top:1px solid var(--line)}
 .fin h2{font-size:clamp(16px,2.4vw,24px);line-height:1.6;max-width:760px;margin:0 auto 14px;text-wrap:balance}.fin h2 b{color:var(--acc);font-weight:400}
 .fin .sub{margin:0 auto 18px;max-width:560px}.fin .fin-tr{margin:0 0 28px}
@@ -201,10 +205,9 @@ details.flash{animation:flash 1.6s ease-out}
 .trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:14px 0 0;padding:0;font-size:14px;color:var(--muted)}
 .trust li{display:flex;align-items:center;gap:8px}.trust svg{width:18px;height:18px;color:var(--acc)}
 .zoom{cursor:zoom-in}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
-.dots button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 15px 7px 8px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
-.dots i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-.dots button.on{color:var(--text);border-color:var(--c)}
+.thc{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 0;min-height:42px;will-change:opacity,transform}
+.thc i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,#1fb846);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#1fb846) 25%,transparent)}
+.thc b{display:block;font-size:16px;line-height:1.25;color:var(--text)}.thc small{display:block;font-size:13px;line-height:1.35;color:var(--muted)}
 .nl{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}.nl li{margin:4px 0}
 #news summary .pill{margin-left:8px;font-size:12px;padding:2px 10px}
 #lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
@@ -222,7 +225,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 @media (max-width:720px){.steps{grid-template-columns:1fr}}
 @media (max-width:600px){#more .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#more .f{padding:14px}#more .f svg{width:22px;height:22px}#more .f h3{font-size:14px;margin:8px 0 4px}#more .f p{font-size:12px;line-height:1.5}
 .step{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:16px}.step::before{grid-row:span 2;margin:0}.step h3{margin:6px 0 2px}
-.steps,.prices{grid-template-columns:1fr}.lvm .dots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.qc{font-size:9px;padding:12px 14px 16px}.lvm .dots button{flex:none}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section,.lvl{padding:52px 0}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
+.steps,.prices{grid-template-columns:1fr}.qc{font-size:9px;padding:12px 14px 16px}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section{padding:52px 0}.lvl{padding:36px 0}.ibtn{justify-content:center;row-gap:10px}.ibtn::before{content:"";flex-basis:100%;order:1}.ibtn .m{order:2}.andr .bar .btn span{display:inline}.andr .bar .logo span{display:none}.andr .bar{gap:8px}.andr .bar .btn{padding:8px 12px;gap:6px}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
 </style>
 </head>
 <body>
@@ -300,10 +303,8 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
     <ul class="lvb"><li data-i="l5a">Новые функции открываются с уровнем</li><li data-i="l5b">Стеклянные карточки и живые фоны</li><li data-i="l5c">Свои цвета темы</li></ul>
   </div>
   <div class="lvm">
-    <div class="dots" id="dots">
-      <button class="on" data-t="levelup" style="--c:#1fb846"><i></i>LEVEL UP</button><button data-t="steel" style="--c:#7c8aa5"><i></i><span data-i="thSteel">Сталь</span></button><button data-t="nebula" style="--c:#9d8cf2"><i></i><span data-i="thNebula">Звёздный аметист</span></button><button data-t="champagne" style="--c:#c8b27d"><i></i><span data-i="thChamp">Шампань</span></button><button data-t="gold" style="--c:#e8b923"><i></i><span data-i="thGold">Золото</span></button>
-    </div>
     <video class="frame" id="thv" muted loop playsinline preload="none" width="1280" height="800" aria-label="LEVEL UP"></video>
+    <p class="thc" id="thc"><i></i><span><b>LEVEL UP</b><small data-i="thD0">Фирменная: чёрный и зелёный</small></span></p>
   </div>
 </div></section>
 </div>
@@ -347,7 +348,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
     <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></svg><h3 data-i="m11">Экскурсия на старте</h3><p data-i="m11d">При первом запуске меню собирается на глазах, у каждой вкладки подсказка в одну строку.</p></div>
     <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3 data-i="m12">Письмо разработчику</h3><p data-i="m12d">Проблема или идея? Прямо из программы, в одном окне.</p></div>
     <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><h3 data-i="m13">Можно голосом</h3><p data-i="m13d">Win + H, и диктовка Windows сама напишет запись в строку быстрого ввода.</p></div>
-    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3 data-i="m15">Три языка</h3><p data-i="m15d">Украинский, русский и английский. Валюта по твоему региону.</p></div>
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3 data-i="m15">Пять языков</h3><p data-i="m15d">Украинский, русский, английский, польский и испанский. Валюта по твоему региону.</p></div>
   </div></details>
 </div></section>
 
@@ -479,17 +480,20 @@ uk: {fProj:'Проєкт', fUse:'Корисне', fVsH:'LEVEL UP чи Habitica',
  l4P:'Одна фраза, і витрата, тренування, заняття та звичка вже на своїх місцях. Працює й без ШІ.', l4b:'Розуміє «вчора» і різні валюти', l4c:'З безкоштовним ШІ: фото чека й підсумки місяця',
  l5K:'ПІД СЕБЕ', l5H:'Програма під тебе', l5P:'Теми, форма карток і кнопок, шрифти й розмір тексту. Зайві вкладки можна сховати, а віджети головної переставити.', l5a:'Нові функції відкриваються з рівнем',
  l5b:'Скляні картки й живі фони', l5c:'Власні кольори теми', swH:'Здоров’я', swS:'Спорт', swB:'Бюджет', swC:'Капітал', swA:'Активи', thSteel:'Сталь', thNebula:'Зоряний аметист',
- thChamp:'Шампань', thGold:'Золото', mK:'А ще',
+ thChamp:'Шампань', thGold:'Золото', thD0:'Фірмова: чорний і зелений', thD1:'Синювато-сталевий фон', thD2:'Нічний фіолет і лаванда', thD3:'Графіт і м’яке золото', thD4:'Темний фон, яскраве золото', mK:'А ще',
  mH:'Що ще вміє програма', m1:'Щоденник', m1d:'Справи на день і головна ціль тижня.', m2:'Тільки потрібне',
  m2d:'Не потрібні англійська чи спорт? Сховай зайві вкладки, залишиться тільки твоє.', m3:'Статистика', m3d:'Теплові карти, підсумки тижня, місяця й року.', m4:'Дані тільки в тебе',
  m4d:'Без облікового запису й реклами. Автокопії: у твою папку, наприклад OneDrive.', m5:'Працює офлайн', m5d:'Інтернет потрібен лише для курсів валют, оновлень і ШІ.', m6:'Головна під себе',
- m6d:'Таймер фокусу, курси, цілі, ліміти, настрій: вибери віджети, перетягни й задай розмір.', mMore:'Ще можливості', m7:'Звуки як у грі', m7d:'8-бітний звук на галочку, досвід і новий рівень. Можна м’якше або вимкнути.', m8:'Знайти все за секунду', m8d:'Ctrl+K, і будь-яка вкладка, звичка чи налаштування під рукою.', m9:'Значки й нагороди', m9d:'Значки за успіхи. За рівні нові теми, стилі карток та ефекти.', m10:'ШІ налаштує за тебе', m10d:'Напиши «зроби темну тему й текст більший», ШІ сам змінить налаштування. А ще відповість на питання про твої дані й підбере звички під ціль.', m11:'Екскурсія на старті', m11d:'Під час першого запуску меню збирається на очах, біля кожної вкладки підказка в один рядок.', m12:'Лист розробнику', m12d:'Проблема чи ідея? Просто з програми, в одному вікні.', m13:'Можна голосом', m13d:'Win + H, і диктування Windows саме напише запис у рядок швидкого вводу.', m14:'Підсумок тижня', m14d:'Щонеділі картка: скільки звичок виконано, найкраща й відстаюча, витрати.', m15:'Три мови', m15d:'Українська, російська й англійська. Валюта за твоїм регіоном.', cH:'Гра починається <b>з першої галочки</b>', cP:'Завантаж під час бети, і платити не доведеться.',
+ m6d:'Таймер фокусу, курси, цілі, ліміти, настрій: вибери віджети, перетягни й задай розмір.', mMore:'Ще можливості', m7:'Звуки як у грі', m7d:'8-бітний звук на галочку, досвід і новий рівень. Можна м’якше або вимкнути.', m8:'Знайти все за секунду', m8d:'Ctrl+K, і будь-яка вкладка, звичка чи налаштування під рукою.', m9:'Значки й нагороди', m9d:'Значки за успіхи. За рівні нові теми, стилі карток та ефекти.', m10:'ШІ налаштує за тебе', m10d:'Напиши «зроби темну тему й текст більший», ШІ сам змінить налаштування. А ще відповість на питання про твої дані й підбере звички під ціль.', m11:'Екскурсія на старті', m11d:'Під час першого запуску меню збирається на очах, біля кожної вкладки підказка в один рядок.', m12:'Лист розробнику', m12d:'Проблема чи ідея? Просто з програми, в одному вікні.', m13:'Можна голосом', m13d:'Win + H, і диктування Windows саме напише запис у рядок швидкого вводу.', m14:'Підсумок тижня', m14d:'Щонеділі картка: скільки звичок виконано, найкраща й відстаюча, витрати.', m15:'П’ять мов', m15d:'Українська, російська, англійська, польська й іспанська. Валюта за твоїм регіоном.', cH:'Гра починається <b>з першої галочки</b>', cP:'Завантаж під час бети, і платити не доведеться.',
  iH:'Встановлення за хвилину', iSub:'Програма сама оновлюється, завантажити потрібно один раз.',
  s1:'Завантаж', s1d:'Натисни кнопку нижче: завантажиться файл Level-Up-setup.exe.', s2:'Запусти', s2d:'Відкрий файл. Якщо Windows покаже синє вікно, дивись нижче.', s3:'Готово', s3d:'Обери звички зі списку або додай свої й почни свій перший день.',
  ssH:'Windows показала синє вікно? Як запустити', ssP:'Так Windows зустрічає нові програми, у яких ще мало завантажень. Вірусу в LEVEL UP немає.',
  ss1:'Натисни <b>«Докладніше»</b>', ss2:'Потім <b>«Усе одно запустити»</b>',
  wT:'Windows захистила ваш ПК', wP:'Фільтр SmartScreen у Microsoft Defender заблокував запуск невідомої програми.', wMore:'Докладніше', wRun:'Усе одно запустити', wNo:'Не запускати',
- pLater:'Покупка відкриється після релізу', s1m:'Відкрий на компʼютері', s1dm:'Поки програма встановлюється лише на компʼютер. Надішли собі посилання кнопкою нижче.', iMeta:'Windows 10 і 11', pH:'Встигни до релізу',  pNow:'Зараз, бета', pFree:'Безкоштовно назавжди', p1:'Усі функції без обмежень, ШІ теж', p3:'Автооновлення й автокопії', p4:'Записи перейдуть у повну версію',
+ pLater:'Покупка відкриється після релізу', s1m:'Відкрий на компʼютері', s1dm:'Поки програма встановлюється лише на компʼютер. Надішли собі посилання кнопкою нижче.', iMeta:'Windows 10 і 11',
+ // Android: тексти замість ПК-шних (andr у скрипті нижче)
+ dlAS:'Завантажити', reqA:'Android 7+ · безкоштовно', iSubA:'Файл APK просто з сайту, без Google Play.', s1dA:'Натисни кнопку нижче: завантажиться файл Level-Up.apk.', s2A:'Встанови', s2dA:'Відкрий файл. Телефон попросить дозволити встановлення з цього джерела: дозволь один раз.', iMetaA:'Android 7 і новіші',
+ a8A:'Чому телефон попереджає і чи це безпечно?', a8dA:'Так Android зустрічає будь-який файл APK не з Google Play. Дозволь встановлення один раз, вірусу в LEVEL UP немає.', a3dA:'Тільки на твоєму телефоні. Облікового запису немає, розробник твоїх записів не бачить. Звіт про помилку надсилається лише з твоєї згоди і без твоїх записів.', a4A:'Є версія для компʼютера?', a4dA:'Так, для Windows 10 і 11: відкрий цей сайт на компʼютері. Телефон і компʼютер синхронізуються без реєстрації, за кодом або QR (у налаштуваннях). Версій для iPhone і Mac поки немає.', a6dA:'Завантаж новий файл із цієї сторінки й встанови поверх старого: записи залишаться.', a11dA:'Як будь-яку програму: утримуй значок LEVEL UP і вибери «Видалити». Разом із нею зникнуть і записи на телефоні.', m13dA:'Натисни мікрофон на клавіатурі телефона й надиктуй запис голосом.', tr4A:'Синхронізація з ПК', m4dA:'Без облікового запису й реклами. З комп’ютером синхронізується за кодом або QR.', p3A:'Синхронізація телефона й ПК', m5dA:'Інтернет потрібен лише для курсів валют, синхронізації та ШІ.', a2dA:'Ні. Інтернет потрібен лише для курсів валют, синхронізації з ПК і ШІ-функцій (за бажанням).', pH:'Встигни до релізу',  pNow:'Зараз, бета', pFree:'Безкоштовно назавжди', p1:'Усі функції без обмежень, ШІ теж', p3:'Автооновлення й автокопії', p4:'Записи перейдуть у повну версію',
  pSoon:'Після релізу', q1:'Ті самі функції, що в беті', q2:'Оплата прямо на цьому сайті',
  qH:'Часті питання', qMore:'Ще питання',
  a1:'Це справді безкоштовно?', a1d:'Так. Після релізу програма коштуватиме $14.99 один раз, без підписки. Тим, хто завантажив її під час бети, платити не потрібно.',
@@ -519,17 +523,19 @@ ru: {fProj:'Проект', fUse:'Полезное', fVsH:'LEVEL UP или Habiti
  l4P:'Одна фраза, и трата, тренировка, занятие и привычка уже на своих местах. Работает и без ИИ.', l4b:'Понимает «вчера» и разные валюты', l4c:'С бесплатным ИИ: фото чека и итоги месяца',
  l5K:'ПОД СЕБЯ', l5H:'Программа под тебя', l5P:'Темы, форма карточек и кнопок, шрифты и размер текста. Лишние вкладки можно спрятать, а виджеты главной переставить.', l5a:'Новые функции открываются с уровнем',
  l5b:'Стеклянные карточки и живые фоны', l5c:'Свои цвета темы', swH:'Здоровье', swS:'Спорт', swB:'Бюджет', swC:'Капитал', swA:'Активы', thSteel:'Сталь', thNebula:'Звёздный аметист',
- thChamp:'Шампань', thGold:'Золото', mK:'А ещё',
+ thChamp:'Шампань', thGold:'Золото', thD0:'Фирменная: чёрный и зелёный', thD1:'Синевато-стальной фон', thD2:'Ночной фиолет и лаванда', thD3:'Графит и мягкое золото', thD4:'Тёмный фон, яркое золото', mK:'А ещё',
  mH:'Что ещё умеет программа', m1:'Ежедневник', m1d:'Дела на день и главная цель недели.', m2:'Только нужное',
  m2d:'Не нужен английский или спорт? Спрячь лишние вкладки, останется только твоё.', m3:'Статистика', m3d:'Тепловые карты, итоги недели, месяца и года.', m4:'Данные только у тебя',
  m4d:'Без аккаунта и рекламы. Автокопии: в твою папку, например OneDrive.', m5:'Работает офлайн', m5d:'Интернет нужен только для курсов валют, обновлений и ИИ.', m6:'Главная под себя',
- m6d:'Таймер фокуса, курсы, цели, лимиты, настроение: выбери виджеты, перетащи и задай размер.', mMore:'Ещё возможности', m7:'Звуки как в игре', m7d:'8-битный звук на галочку, опыт и новый уровень. Можно мягче или выключить.', m8:'Найти всё за секунду', m8d:'Ctrl+K, и любая вкладка, привычка или настройка под рукой.', m9:'Значки и награды', m9d:'Значки за успехи. За уровни новые темы, стили карточек и эффекты.', m10:'ИИ настроит за тебя', m10d:'Напиши «сделай тёмную тему и текст крупнее», ИИ сам поменяет настройки. А ещё ответит на вопросы о твоих данных и подберёт привычки под цель.', m11:'Экскурсия на старте', m11d:'При первом запуске меню собирается на глазах, у каждой вкладки подсказка в одну строку.', m12:'Письмо разработчику', m12d:'Проблема или идея? Прямо из программы, в одном окне.', m13:'Можно голосом', m13d:'Win + H, и диктовка Windows сама напишет запись в строку быстрого ввода.', m14:'Итог недели', m14d:'Каждое воскресенье карточка: сколько привычек выполнено, лучшая и отстающая, траты.', m15:'Три языка', m15d:'Украинский, русский и английский. Валюта по твоему региону.', cH:'Игра начинается <b>с первой галочки</b>', cP:'Скачай во время беты, и платить не придётся.',
+ m6d:'Таймер фокуса, курсы, цели, лимиты, настроение: выбери виджеты, перетащи и задай размер.', mMore:'Ещё возможности', m7:'Звуки как в игре', m7d:'8-битный звук на галочку, опыт и новый уровень. Можно мягче или выключить.', m8:'Найти всё за секунду', m8d:'Ctrl+K, и любая вкладка, привычка или настройка под рукой.', m9:'Значки и награды', m9d:'Значки за успехи. За уровни новые темы, стили карточек и эффекты.', m10:'ИИ настроит за тебя', m10d:'Напиши «сделай тёмную тему и текст крупнее», ИИ сам поменяет настройки. А ещё ответит на вопросы о твоих данных и подберёт привычки под цель.', m11:'Экскурсия на старте', m11d:'При первом запуске меню собирается на глазах, у каждой вкладки подсказка в одну строку.', m12:'Письмо разработчику', m12d:'Проблема или идея? Прямо из программы, в одном окне.', m13:'Можно голосом', m13d:'Win + H, и диктовка Windows сама напишет запись в строку быстрого ввода.', m14:'Итог недели', m14d:'Каждое воскресенье карточка: сколько привычек выполнено, лучшая и отстающая, траты.', m15:'Пять языков', m15d:'Украинский, русский, английский, польский и испанский. Валюта по твоему региону.', cH:'Игра начинается <b>с первой галочки</b>', cP:'Скачай во время беты, и платить не придётся.',
  iH:'Установка за минуту', iSub:'Программа обновляется сама, скачать нужно один раз.',
  s1:'Скачай', s1d:'Нажми кнопку ниже: скачается файл Level-Up-setup.exe.', s2:'Запусти', s2d:'Открой файл. Если Windows покажет синее окно, смотри ниже.', s3:'Готово', s3d:'Выбери привычки из списка или добавь свои и начни свой первый день.',
  ssH:'Windows показала синее окно? Как запустить', ssP:'Так Windows встречает новые программы, у которых ещё мало скачиваний. Вируса в LEVEL UP нет.',
  ss1:'Нажми <b>«Подробнее»</b>', ss2:'Затем <b>«Выполнить в любом случае»</b>',
  wT:'Система Windows защитила ваш компьютер', wP:'Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения.', wMore:'Подробнее', wRun:'Выполнить в любом случае', wNo:'Не выполнять',
- pLater:'Покупка откроется после релиза', s1m:'Открой на компьютере', s1dm:'Пока программа ставится только на компьютер. Отправь себе ссылку кнопкой ниже.', iMeta:'Windows 10 и 11', pH:'Успей до релиза',  pNow:'Сейчас, бета', pFree:'Бесплатно навсегда', p1:'Все функции без ограничений, ИИ тоже', p3:'Автообновления и автокопии', p4:'Записи перейдут в полную версию',
+ pLater:'Покупка откроется после релиза', s1m:'Открой на компьютере', s1dm:'Пока программа ставится только на компьютер. Отправь себе ссылку кнопкой ниже.', iMeta:'Windows 10 и 11',
+ dlAS:'Скачать', reqA:'Android 7+ · бесплатно', iSubA:'Файл APK прямо с сайта, без Google Play.', s1dA:'Нажми кнопку ниже: скачается файл Level-Up.apk.', s2A:'Установи', s2dA:'Открой файл. Телефон попросит разрешить установку из этого источника: разреши один раз.', iMetaA:'Android 7 и новее',
+ a8A:'Почему телефон предупреждает и это безопасно?', a8dA:'Так Android встречает любой файл APK не из Google Play. Разреши установку один раз, вируса в LEVEL UP нет.', a3dA:'Только на твоём телефоне. Аккаунта нет, разработчик твоих записей не видит. Отчёт об ошибке отправляется только с твоего согласия и без твоих записей.', a4A:'Есть версия для компьютера?', a4dA:'Да, для Windows 10 и 11: открой этот сайт на компьютере. Телефон и компьютер синхронизируются без регистрации, по коду или QR (в настройках). Версий для iPhone и Mac пока нет.', a6dA:'Скачай новый файл с этой страницы и установи поверх старого: записи останутся.', a11dA:'Как любое приложение: удержи значок LEVEL UP и выбери «Удалить». Вместе с ним удалятся и записи на телефоне.', m13dA:'Нажми микрофон на клавиатуре телефона и надиктуй запись голосом.', tr4A:'Синхронизация с ПК', m4dA:'Без аккаунта и рекламы. С компьютером синхронизируется по коду или QR.', p3A:'Синхронизация телефона и ПК', m5dA:'Интернет нужен только для курсов валют, синхронизации и ИИ.', a2dA:'Нет. Интернет нужен только для курсов валют, синхронизации с ПК и ИИ-функций (по желанию).', pH:'Успей до релиза',  pNow:'Сейчас, бета', pFree:'Бесплатно навсегда', p1:'Все функции без ограничений, ИИ тоже', p3:'Автообновления и автокопии', p4:'Записи перейдут в полную версию',
  pSoon:'После релиза', q1:'Те же функции, что в бете', q2:'Оплата прямо на этом сайте',
  qH:'Частые вопросы', qMore:'Ещё вопросы',
  a1:'Это правда бесплатно?', a1d:'Да. После релиза программа будет стоить $14.99 один раз, без подписки. Тем, кто скачал её во время беты, платить не нужно.',
@@ -559,17 +565,19 @@ en: {fProj:'Project', fUse:'Guides', fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP
  l4P:'One phrase puts the expense, workout, lesson and habit in place. Works without AI too.', l4b:'Understands “yesterday” and different currencies', l4c:'With free AI: receipt photos and monthly reviews',
  l5K:'YOUR WAY', l5H:'Make it yours', l5P:'Themes, card and button shapes, fonts and text size. Hide the tabs you don’t need, rearrange the home widgets.', l5a:'New features unlock as you level up',
  l5b:'Glass cards and live backgrounds', l5c:'Your own theme colours', swH:'Health', swS:'Sport', swB:'Budget', swC:'Capital', swA:'Assets', thSteel:'Steel', thNebula:'Starry amethyst',
- thChamp:'Champagne', thGold:'Gold', mK:'And more',
+ thChamp:'Champagne', thGold:'Gold', thD0:'Signature: black and green', thD1:'Bluish steel background', thD2:'Night violet and lavender', thD3:'Graphite and soft gold', thD4:'Dark background, bright gold', mK:'And more',
  mH:'What else the app can do', m1:'Planner', m1d:'Today’s tasks and the main goal of the week.', m2:'Only what you need',
  m2d:'No use for English or sport? Hide the tabs you don’t need and keep only yours.', m3:'Statistics', m3d:'Heat maps, week, month and year reviews.', m4:'Your data stays yours',
  m4d:'No account, no ads. Auto-backups to your folder, such as OneDrive.', m5:'Works offline', m5d:'The internet is only used for exchange rates, updates and AI.', m6:'Your own home screen',
- m6d:'Focus timer, rates, goals, limits, mood: pick your widgets, drag them around and resize.', mMore:'More features', m7:'Game-like sounds', m7d:'An 8-bit sound for every tick, XP and level-up. Pick a softer style or turn it off.', m8:'Find anything in a second', m8d:'Ctrl+K brings up any tab, habit or setting.', m9:'Badges and rewards', m9d:'Badges for your wins; levels unlock new themes, card styles and effects.', m10:'AI sets it up for you', m10d:'Type “dark theme, bigger text” and the AI changes the settings itself. It also answers questions about your data and suggests habits for your goal.', m11:'A quick tour', m11d:'On first launch the menu builds up before your eyes, with a one-line tip for each tab.', m12:'Message the developer', m12d:'Report a problem or share an idea right from the app.', m13:'Speak instead of typing', m13d:'Press Win + H and Windows dictation types the entry into the quick input.', m14:'Week in review', m14d:'Every Sunday: habits done, your best and weakest one, and spending.', m15:'Three languages', m15d:'Ukrainian, Russian and English. Currency follows your region.', cH:'The game starts <b>with your first tick</b>', cP:'Download during the beta and you never have to pay.',
+ m6d:'Focus timer, rates, goals, limits, mood: pick your widgets, drag them around and resize.', mMore:'More features', m7:'Game-like sounds', m7d:'An 8-bit sound for every tick, XP and level-up. Pick a softer style or turn it off.', m8:'Find anything in a second', m8d:'Ctrl+K brings up any tab, habit or setting.', m9:'Badges and rewards', m9d:'Badges for your wins; levels unlock new themes, card styles and effects.', m10:'AI sets it up for you', m10d:'Type “dark theme, bigger text” and the AI changes the settings itself. It also answers questions about your data and suggests habits for your goal.', m11:'A quick tour', m11d:'On first launch the menu builds up before your eyes, with a one-line tip for each tab.', m12:'Message the developer', m12d:'Report a problem or share an idea right from the app.', m13:'Speak instead of typing', m13d:'Press Win + H and Windows dictation types the entry into the quick input.', m14:'Week in review', m14d:'Every Sunday: habits done, your best and weakest one, and spending.', m15:'Five languages', m15d:'Ukrainian, Russian, English, Polish and Spanish. Currency follows your region.', cH:'The game starts <b>with your first tick</b>', cP:'Download during the beta and you never have to pay.',
  iH:'Installed in a minute', iSub:'The app updates itself. You only download it once.',
  s1:'Download', s1d:'Click the button below to get Level-Up-setup.exe.', s2:'Run it', s2d:'Open the file. If Windows shows a blue window, see below.', s3:'Done', s3d:'Pick habits from the list or add your own, and start your first day.',
  ssH:'Windows showed a blue window? How to run the app', ssP:'Windows shows this for new apps that don’t have many downloads yet. There’s no virus in LEVEL UP.',
  ss1:'Click <b>“More info”</b>', ss2:'Then <b>“Run anyway”</b>',
  wT:'Windows protected your PC', wP:'Microsoft Defender SmartScreen prevented an unrecognized app from starting.', wMore:'More info', wRun:'Run anyway', wNo:'Don’t run',
- pLater:'Purchase opens after release', s1m:'Open it on your PC', s1dm:'For now the app installs on a computer only. Send yourself the link with the button below.', iMeta:'Windows 10 and 11', pH:'Get in before release',  pNow:'Now, beta', pFree:'Free forever', p1:'Every feature, no limits, AI included', p3:'Auto-updates and auto-backups', p4:'Your records carry over to the full version',
+ pLater:'Purchase opens after release', s1m:'Open it on your PC', s1dm:'For now the app installs on a computer only. Send yourself the link with the button below.', iMeta:'Windows 10 and 11',
+ dlAS:'Download', reqA:'Android 7+ · free', iSubA:'An APK file straight from the site, no Google Play needed.', s1dA:'Tap the button below to download Level-Up.apk.', s2A:'Install', s2dA:'Open the file. Your phone will ask to allow installs from this source: allow it once.', iMetaA:'Android 7 and newer',
+ a8A:'Why does my phone warn me, and is it safe?', a8dA:'Android shows this for any APK that is not from Google Play. Allow the install once; there is no virus in LEVEL UP.', a3dA:'Only on your phone. There is no account and the developer cannot see your records. A bug report is sent only with your consent and without your records.', a4A:'Is there a computer version?', a4dA:'Yes, for Windows 10 and 11: open this site on your computer. Phone and computer sync with no sign-up, by code or QR (in settings). There is no iPhone or Mac version yet.', a6dA:'Download the new file from this page and install it over the old one: your records stay.', a11dA:'Like any app: press and hold the LEVEL UP icon and choose Uninstall. Your records on the phone go with it.', m13dA:'Tap the mic on your phone keyboard and dictate the entry.', tr4A:'Syncs with your PC', m4dA:'No account, no ads. Syncs with your PC by code or QR.', p3A:'Phone and PC sync', m5dA:'The internet is only used for exchange rates, sync and AI.', a2dA:'No. It’s only used for exchange rates, PC sync and optional AI features.', pH:'Get in before release',  pNow:'Now, beta', pFree:'Free forever', p1:'Every feature, no limits, AI included', p3:'Auto-updates and auto-backups', p4:'Your records carry over to the full version',
  pSoon:'After release', q1:'The same features as the beta', q2:'Pay right here on this site',
  qH:'Questions', qMore:'More questions',
  a1:'Is it really free?', a1d:'Yes. After release the app will cost $14.99 once, with no subscription. If you downloaded it during the beta, you don’t pay.',
@@ -589,24 +597,36 @@ en: {fProj:'Project', fUse:'Guides', fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP
 const lang = document.documentElement.lang;
 // скриншоти програми — мовою сайту (img/<мова>/, знімає tools/capture.mjs)
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // без анімацій для тих, хто їх вимкнув у системі
+// Android: у розділах LVL — кадри з телефона (m-*.webp, game-m, themes-m) у рамці телефона; збільшення знімка тут ні до чого
+const PH = /Android/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent), VM = PH ? '-m' : '', VV = PH ? 20261206 : 20261202,
+  PM = {lvl2: 'm-health', lvl2b: 'm-sport', lvl3: 'm-fin', lvl3b: 'm-cap', lvl4: 'm-home'};
+if (PH) document.querySelectorAll('.lvm > .frame, .lvm > .sw').forEach(f => {
+  const pf = Object.assign(document.createElement('div'), {className: 'pf', innerHTML: '<div class="cut"></div>'}); f.before(pf); pf.firstChild.append(f);
+  (f.matches('.sw') ? [...f.children] : [f]).forEach(m => { const v = m.tagName === 'VIDEO'; m.classList.remove('zoom'); m.width = v ? 720 : 824; m.height = v ? 1560 : 1330; });
+  f.closest('.lvm').querySelector('.zh')?.remove(); });
 function langImgs() {
-  document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${i.dataset.f}.webp?v=20261202`);
+  document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${PH ? PM[i.dataset.f] : i.dataset.f}.webp?v=${VV}`);
   // «Закритий день» (LVL 1) — відео мовою сайту; заставка — кадр, де «+XP» летить до шкали
-  gv.poster = `/img/${lang}/game.jpg?v=20261202`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
+  gv.poster = `/img/${lang}/game${VM}.jpg?v=${VV}`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
   // «Під себе» (LVL 5): теми по черзі з живими фонами — вантажиться, лише коли розділ близько
-  thv.poster = `/img/${lang}/themes.jpg?v=20261202`; if (thv.dataset.on) thLoad();
+  thv.poster = `/img/${lang}/themes${VM}.jpg?v=${VV}`; if (thv.dataset.on) thLoad();
 }
 // відео LVL 1 вантажиться, лише коли розділ близько (на телефоні він нижче першого екрана — не тягнемо 1 МБ одразу)
 const gv = document.getElementById('game');
-function gvLoad() { const src = `/img/${lang}/game.mp4?v=20261202`; if (!gv.src.endsWith(src)) gv.src = src; }
+function gvLoad() { const src = `/img/${lang}/game${VM}.mp4?v=${VV}`; if (!gv.src.endsWith(src)) gv.src = src; }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gv.dataset.on = 1; gvLoad(); o.disconnect(); } }, {rootMargin: '200px'}).observe(gv);
 const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // секунд на тему й на наплив між темами — як THEME_SEC і THEME_FADE у tools/capture.mjs
-const thBtns = [...document.querySelectorAll('#dots button')];
-function thLoad() { const src = `/img/${lang}/themes.mp4?v=20261202`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
+function thLoad() { const src = `/img/${lang}/themes${VM}.mp4?v=${VV}`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { thv.dataset.on = 1; thLoad(); o.disconnect(); } }, {rootMargin: '300px'}).observe(thv);
-thv.ontimeupdate = () => { const i = Math.floor((thv.currentTime + TH_FADE / 2) / TH_SEC) % thBtns.length, b = thBtns[i]; if (b.classList.contains('on')) return;
-  thBtns.forEach(x => x.classList.toggle('on', x === b));
-  const row = b.parentElement; row.scrollTo({left: row.scrollLeft + b.getBoundingClientRect().left - row.getBoundingClientRect().left - 20, behavior: 'smooth'}); };   // на телефоні ряд тем гортається — поточна завжди на виду
+// підпис теми під відео: назва й рядок «яка вона»; гасне й проявляється разом із напливом між темами у відео
+const thc = document.getElementById('thc'), TH_C = ['#1fb846', '#7c8aa5', '#9d8cf2', '#c8b27d', '#e8b923'], TH_N = () => ['LEVEL UP', T.thSteel, T.thNebula, T.thChamp, T.thGold];
+let thI = -1;
+function thCap() { const u = (thv.currentTime + TH_FADE / 2) % TH_SEC, i = Math.floor((thv.currentTime + TH_FADE / 2) / TH_SEC) % TH_C.length;
+  let o = thv.paused && !thv.currentTime ? 1 : Math.min(1, Math.min(u, TH_SEC - u) / .45); o = o * o * (3 - 2 * o);
+  thc.style.opacity = o; thc.style.transform = `translateY(${((1 - o) * 5).toFixed(2)}px)`;
+  if (i !== thI) { thI = i; thc.style.setProperty('--c', TH_C[i]); thc.querySelector('b').textContent = TH_N()[i]; thc.querySelector('small').textContent = T['thD' + i]; } }
+const thLoop = () => { thCap(); if (!thv.paused) requestAnimationFrame(thLoop); };
+thv.onplay = thLoop; thv.onseeked = thCap;
 // вибір у перемикачі запам'ятовується — наступного разу «/» одразу відкриє цю мову
 document.querySelectorAll('.lang a').forEach(a => { a.classList.toggle('on', a.dataset.l === lang); a.onclick = e => { e.preventDefault(); try { localStorage.setItem('lang', a.dataset.l); } catch (x) { /* */ } location.href = a.getAttribute('href') + location.hash; }; });
 langImgs();
@@ -635,13 +655,23 @@ document.querySelectorAll('.dl').forEach(a => a.href = CNT.dl + (a.closest('.bar
 const T = L[lang], toast = t => { const d = Object.assign(document.createElement('div'), {className: 'toast', role: 'status', textContent: t}); document.body.append(d); setTimeout(() => d.remove(), 3500); };
 // на телефоні програму не встановити — кнопки «Завантажити» надсилають посилання на компʼютер (собі в месенджер чи пошту); відкриття з ?s=share видно у воронці
 const mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent);
-// перший крок установки на телефоні — «відкрий на компʼютері», кнопка під кроками надсилає посилання
-if (mob) ['s1', 's1d'].forEach(k => document.querySelector(`#install [data-i=${k}]`).textContent = T[k + 'm']);
 if (APK) document.querySelectorAll('.apk').forEach(a => a.href = APK);
-// на Android головна кнопка — APK, вона стає першою; «Завантажити для Windows» поруч надсилає посилання на компʼютер. Підказка про iPhone — лише не на Android
+// Android: лише те, що стосується телефона. Усі «Завантажити» ведуть на APK (у шапці — стрілка й слово, а не значок робота), на першому екрані одна кнопка;
+// установка — кроки для APK без синього вікна Windows; у «А ще» і питаннях — телефонні тексти (ключі ...A в L), Ctrl+K прибрано
 const andr = mob && /Android/i.test(navigator.userAgent);
-if (andr) document.querySelectorAll('.hero .apk').forEach(a => { a.classList.add('main'); a.parentElement.prepend(a); a.nextElementSibling?.classList.remove('main'); });
-if (mob) document.querySelectorAll('.mhint').forEach(e => e.hidden = andr), document.querySelectorAll('.dl').forEach(a => {
+if (andr && APK) {
+  document.documentElement.classList.add('andr');
+  document.querySelectorAll('.hero .dl').forEach(a => a.remove());
+  document.querySelectorAll('.hero .apk').forEach(a => a.classList.add('main'));
+  const robot = document.querySelector('.hero .apk svg')?.outerHTML || '';
+  document.querySelectorAll('.dl').forEach(a => { a.href = APK; const bar = a.closest('.bar');
+    a.innerHTML = (bar ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>' : robot) + `<span>${bar ? T.dlAS : T.dlA}</span>`; });
+  ['req', 'iSub', 's1d', 's2', 's2d', 'iMeta', 'a8', 'a8d', 'a3d', 'a4', 'a4d', 'a6d', 'a11d', 'm13d', 'tr4', 'm4d', 'p3', 'm5d', 'a2d'].forEach(k => document.querySelectorAll(`[data-i=${k}]`).forEach(e => e.textContent = T[k + 'A']));
+  document.querySelectorAll('#install .ssd, [data-i=m8]').forEach(e => (e.closest('.f') || e).remove());
+}
+// iPhone: перший крок установки — «відкрий на компʼютері», кнопки «Завантажити» надсилають посилання (Android вище — вже APK)
+if (mob && !andr) ['s1', 's1d'].forEach(k => document.querySelector(`#install [data-i=${k}]`).textContent = T[k + 'm']);
+if (mob && !(andr && APK)) document.querySelectorAll('.mhint').forEach(e => e.hidden = andr), document.querySelectorAll('.dl').forEach(a => {
   const s = a.querySelector('span'); s.textContent = T[s.dataset.i === 'dlShort' ? 'dlSendS' : 'dlSend'];
   a.querySelector('svg')?.remove(); a.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>');
   // своя панель, а не лише navigator.share: у вбудованому браузері Facebook/Instagram системне «Поділитися» часто не працює
@@ -673,23 +703,19 @@ rvF.onsubmit = async e => { e.preventDefault(); const f = new FormData(rvF), b =
   } catch (x) { rvMsg.textContent = T.rvErr; } b.disabled = false; };
 const evo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ev.add(e.target.dataset.ev); evo.unobserve(e.target); } }), {threshold: .35});
 [['#lvl1', 'lvl1'], ['#lvl2', 'lvl2'], ['#lvl3', 'lvl3'], ['#lvl4', 'lvl4'], ['#lvl5', 'lvl5'], ['#more', 'more'], ['#install', 'inst'], ['#pricing', 'price'], ['#faq', 'faq'], ['.fin', 'fin']].forEach(([q, k]) => { const el = document.querySelector(q); if (el) { el.dataset.ev = k; evo.observe(el); } });
-document.getElementById('dots').addEventListener('click', () => ev.add('theme'));
 document.querySelectorAll('a[href="#install"]').forEach(a => a.addEventListener('click', () => ev.add('howto')));
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') evFlush(); });
 addEventListener('pagehide', evFlush);
 // «Хто робить»: «Читати далі»
 const abOpen = () => { document.querySelectorAll('.abx').forEach(p => p.hidden = false); document.getElementById('abMore').hidden = true; };
 document.getElementById('abMore').onclick = abOpen;
-// кнопка теми — перемотати відео на цю тему (без анімацій — показати її кадр)
-document.getElementById('dots').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-  thv.dataset.on = 1; thLoad(); thv.currentTime = thBtns.indexOf(b) * TH_SEC + (still ? 1 : .05); thBtns.forEach(x => x.classList.toggle('on', x === b)); };
 // LVL 2 і LVL 3: кадри в .sw міняються самі кожні SW_SEC секунд, поки розділ на екрані; натиснута кнопка зупиняє автоперемикання
 const SW_SEC = 6;
 document.querySelectorAll('.sw').forEach(sw => {
-  const btns = [...sw.previousElementSibling.querySelectorAll('button')], imgs = [...sw.children];
+  const seg = sw.closest('.lvm').querySelector('.seg'), btns = [...seg.querySelectorAll('button')], imgs = [...sw.children];
   let i = 0, seen = false, auto = !still;
   const show = k => { i = k; btns.forEach((b, j) => b.classList.toggle('on', j === k)); imgs.forEach((m, j) => m.classList.toggle('on', j === k)); };
-  sw.previousElementSibling.onclick = e => { const b = e.target.closest('button'); if (b) { auto = false; show(btns.indexOf(b)); } };
+  seg.onclick = e => { const b = e.target.closest('button'); if (b) { auto = false; show(btns.indexOf(b)); } };
   new IntersectionObserver(es => seen = es[0].isIntersecting, {threshold: .4}).observe(sw);
   setInterval(() => { if (auto && seen && !document.hidden) show((i + 1) % imgs.length); }, SW_SEC * 1000);
 });
@@ -713,11 +739,12 @@ document.querySelectorAll('a[href="#privacy"]').forEach(a => a.onclick = e => { 
 if (location.hash === '#privacy') setTimeout(showPrivacy, 300);
 // актуальна версія й розмір установника
 fetch(`https://api.github.com/repos/${REPO}/releases/tags/levelup`).then(r => r.json()).then(r => {
-  const v = (r.body || '').match(/\d+\.\d+\.\d+/), a = (r.assets || []).find(x => /setup\.exe$/i.test(x.name));
-  document.getElementById('ver').textContent = (v ? 'v' + v[0] : '') + (a ? ` · ${(a.size / 1048576).toFixed(1)} MB` : '');
+  // Android: розмір і дата — файлу APK; версію в описі релізу пише програма для ПК, тож на телефоні її не показуємо
+  const ap = document.documentElement.classList.contains('andr'), v = !ap && (r.body || '').match(/\d+\.\d+\.\d+/), a = (r.assets || []).find(x => (ap ? /\.apk$/i : /setup\.exe$/i).test(x.name));
+  document.getElementById('ver').textContent = [v && 'v' + v[0], a && `${(a.size / 1048576).toFixed(1)} MB`].filter(Boolean).join(' · ');
   // «Що нового · v1.7.7, 2 дні тому» — коли залито установник (тег levelup той самий, тож дата релізу не підходить)
   const d = a && Math.round((Date.now() - Date.parse(a.updated_at)) / 864e5);
-  if (v && d >= 0) document.getElementById('nwAgo').textContent = ` · v${v[0]}, ${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
+  if ((v || ap) && d >= 0) document.getElementById('nwAgo').textContent = ` · ${v ? `v${v[0]}, ` : ''}${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
 }).catch(() => {});
 // лічильник: показуємо від 300 завантажень (мале число відлякує), «набігає» від нуля
 fetch(CNT.count).then(r => r.json()).then(({n}) => {
