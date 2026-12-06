@@ -118,7 +118,6 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .lvb li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:5px;border:2px solid var(--acc);border-top:0;border-right:0;transform:rotate(-45deg)}
 .lvm{display:grid;gap:16px}
 .frame{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(31,184,70,.45);box-shadow:0 0 0 4px rgba(31,184,70,.06),0 24px 70px -24px rgba(31,184,70,.35);background:#000}
-.lvm .dots{justify-content:flex-start;margin:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}.lvm .dots button{flex:none;gap:7px;padding:6px 10px 6px 9px;font-size:12px;line-height:16px}.lvm .dots i{flex:none;width:10px;height:10px;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent)}
 /* LVL 2 і 3: перемикач як у програмі («Сьогодні / Тиждень / Рік» у «Звичках», .hb-seg) */
 .seg{display:inline-flex;justify-self:start;gap:2px;padding:3px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
 .seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font-size:14px;color:var(--muted);transition:background .3s,color .3s}
@@ -201,10 +200,9 @@ details.flash{animation:flash 1.6s ease-out}
 .trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:14px 0 0;padding:0;font-size:14px;color:var(--muted)}
 .trust li{display:flex;align-items:center;gap:8px}.trust svg{width:18px;height:18px;color:var(--acc)}
 .zoom{cursor:zoom-in}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
-.dots button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 15px 7px 8px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
-.dots i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-.dots button.on{color:var(--text);border-color:var(--c)}
+.thc{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 0;min-height:42px;will-change:opacity,transform}
+.thc i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,#1fb846);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#1fb846) 25%,transparent)}
+.thc b{display:block;font-size:16px;line-height:1.25;color:var(--text)}.thc small{display:block;font-size:13px;line-height:1.35;color:var(--muted)}
 .nl{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}.nl li{margin:4px 0}
 #news summary .pill{margin-left:8px;font-size:12px;padding:2px 10px}
 #lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
@@ -222,7 +220,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 @media (max-width:720px){.steps{grid-template-columns:1fr}}
 @media (max-width:600px){#more .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#more .f{padding:14px}#more .f svg{width:22px;height:22px}#more .f h3{font-size:14px;margin:8px 0 4px}#more .f p{font-size:12px;line-height:1.5}
 .step{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:16px}.step::before{grid-row:span 2;margin:0}.step h3{margin:6px 0 2px}
-.steps,.prices{grid-template-columns:1fr}.lvm .dots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.qc{font-size:9px;padding:12px 14px 16px}.lvm .dots button{flex:none}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section,.lvl{padding:52px 0}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
+.steps,.prices{grid-template-columns:1fr}.qc{font-size:9px;padding:12px 14px 16px}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section,.lvl{padding:52px 0}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
 </style>
 </head>
 <body>
@@ -300,10 +298,8 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
     <ul class="lvb"><li data-i="l5a">Нові функції відкриваються з рівнем</li><li data-i="l5b">Скляні картки й живі фони</li><li data-i="l5c">Власні кольори теми</li></ul>
   </div>
   <div class="lvm">
-    <div class="dots" id="dots">
-      <button class="on" data-t="levelup" style="--c:#1fb846"><i></i>LEVEL UP</button><button data-t="steel" style="--c:#7c8aa5"><i></i><span data-i="thSteel">Сталь</span></button><button data-t="nebula" style="--c:#9d8cf2"><i></i><span data-i="thNebula">Зоряний аметист</span></button><button data-t="champagne" style="--c:#c8b27d"><i></i><span data-i="thChamp">Шампань</span></button><button data-t="gold" style="--c:#e8b923"><i></i><span data-i="thGold">Золото</span></button>
-    </div>
     <video class="frame" id="thv" muted loop playsinline preload="none" width="1280" height="800" aria-label="LEVEL UP"></video>
+    <p class="thc" id="thc"><i></i><span><b>LEVEL UP</b><small data-i="thD0">Фірмова: чорний і зелений</small></span></p>
   </div>
 </div></section>
 </div>
@@ -479,7 +475,7 @@ uk: {fProj:'Проєкт', fUse:'Корисне', fVsH:'LEVEL UP чи Habitica',
  l4P:'Одна фраза, і витрата, тренування, заняття та звичка вже на своїх місцях. Працює й без ШІ.', l4b:'Розуміє «вчора» і різні валюти', l4c:'З безкоштовним ШІ: фото чека й підсумки місяця',
  l5K:'ПІД СЕБЕ', l5H:'Програма під тебе', l5P:'Теми, форма карток і кнопок, шрифти й розмір тексту. Зайві вкладки можна сховати, а віджети головної переставити.', l5a:'Нові функції відкриваються з рівнем',
  l5b:'Скляні картки й живі фони', l5c:'Власні кольори теми', swH:'Здоров’я', swS:'Спорт', swB:'Бюджет', swC:'Капітал', swA:'Активи', thSteel:'Сталь', thNebula:'Зоряний аметист',
- thChamp:'Шампань', thGold:'Золото', mK:'А ще',
+ thChamp:'Шампань', thGold:'Золото', thD0:'Фірмова: чорний і зелений', thD1:'Синювато-сталевий фон', thD2:'Нічний фіолет і лаванда', thD3:'Графіт і м’яке золото', thD4:'Темний фон, яскраве золото', mK:'А ще',
  mH:'Що ще вміє програма', m1:'Щоденник', m1d:'Справи на день і головна ціль тижня.', m2:'Тільки потрібне',
  m2d:'Не потрібні англійська чи спорт? Сховай зайві вкладки, залишиться тільки твоє.', m3:'Статистика', m3d:'Теплові карти, підсумки тижня, місяця й року.', m4:'Дані тільки в тебе',
  m4d:'Без облікового запису й реклами. Автокопії: у твою папку, наприклад OneDrive.', m5:'Працює офлайн', m5d:'Інтернет потрібен лише для курсів валют, оновлень і ШІ.', m6:'Головна під себе',
@@ -519,7 +515,7 @@ ru: {fProj:'Проект', fUse:'Полезное', fVsH:'LEVEL UP или Habiti
  l4P:'Одна фраза, и трата, тренировка, занятие и привычка уже на своих местах. Работает и без ИИ.', l4b:'Понимает «вчера» и разные валюты', l4c:'С бесплатным ИИ: фото чека и итоги месяца',
  l5K:'ПОД СЕБЯ', l5H:'Программа под тебя', l5P:'Темы, форма карточек и кнопок, шрифты и размер текста. Лишние вкладки можно спрятать, а виджеты главной переставить.', l5a:'Новые функции открываются с уровнем',
  l5b:'Стеклянные карточки и живые фоны', l5c:'Свои цвета темы', swH:'Здоровье', swS:'Спорт', swB:'Бюджет', swC:'Капитал', swA:'Активы', thSteel:'Сталь', thNebula:'Звёздный аметист',
- thChamp:'Шампань', thGold:'Золото', mK:'А ещё',
+ thChamp:'Шампань', thGold:'Золото', thD0:'Фирменная: чёрный и зелёный', thD1:'Синевато-стальной фон', thD2:'Ночной фиолет и лаванда', thD3:'Графит и мягкое золото', thD4:'Тёмный фон, яркое золото', mK:'А ещё',
  mH:'Что ещё умеет программа', m1:'Ежедневник', m1d:'Дела на день и главная цель недели.', m2:'Только нужное',
  m2d:'Не нужен английский или спорт? Спрячь лишние вкладки, останется только твоё.', m3:'Статистика', m3d:'Тепловые карты, итоги недели, месяца и года.', m4:'Данные только у тебя',
  m4d:'Без аккаунта и рекламы. Автокопии: в твою папку, например OneDrive.', m5:'Работает офлайн', m5d:'Интернет нужен только для курсов валют, обновлений и ИИ.', m6:'Главная под себя',
@@ -559,7 +555,7 @@ en: {fProj:'Project', fUse:'Guides', fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP
  l4P:'One phrase puts the expense, workout, lesson and habit in place. Works without AI too.', l4b:'Understands “yesterday” and different currencies', l4c:'With free AI: receipt photos and monthly reviews',
  l5K:'YOUR WAY', l5H:'Make it yours', l5P:'Themes, card and button shapes, fonts and text size. Hide the tabs you don’t need, rearrange the home widgets.', l5a:'New features unlock as you level up',
  l5b:'Glass cards and live backgrounds', l5c:'Your own theme colours', swH:'Health', swS:'Sport', swB:'Budget', swC:'Capital', swA:'Assets', thSteel:'Steel', thNebula:'Starry amethyst',
- thChamp:'Champagne', thGold:'Gold', mK:'And more',
+ thChamp:'Champagne', thGold:'Gold', thD0:'Signature: black and green', thD1:'Bluish steel background', thD2:'Night violet and lavender', thD3:'Graphite and soft gold', thD4:'Dark background, bright gold', mK:'And more',
  mH:'What else the app can do', m1:'Planner', m1d:'Today’s tasks and the main goal of the week.', m2:'Only what you need',
  m2d:'No use for English or sport? Hide the tabs you don’t need and keep only yours.', m3:'Statistics', m3d:'Heat maps, week, month and year reviews.', m4:'Your data stays yours',
  m4d:'No account, no ads. Auto-backups to your folder, such as OneDrive.', m5:'Works offline', m5d:'The internet is only used for exchange rates, updates and AI.', m6:'Your own home screen',
@@ -601,12 +597,17 @@ const gv = document.getElementById('game');
 function gvLoad() { const src = `/img/${lang}/game.mp4?v=20261202`; if (!gv.src.endsWith(src)) gv.src = src; }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gv.dataset.on = 1; gvLoad(); o.disconnect(); } }, {rootMargin: '200px'}).observe(gv);
 const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // секунд на тему й на наплив між темами — як THEME_SEC і THEME_FADE у tools/capture.mjs
-const thBtns = [...document.querySelectorAll('#dots button')];
 function thLoad() { const src = `/img/${lang}/themes.mp4?v=20261202`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { thv.dataset.on = 1; thLoad(); o.disconnect(); } }, {rootMargin: '300px'}).observe(thv);
-thv.ontimeupdate = () => { const i = Math.floor((thv.currentTime + TH_FADE / 2) / TH_SEC) % thBtns.length, b = thBtns[i]; if (b.classList.contains('on')) return;
-  thBtns.forEach(x => x.classList.toggle('on', x === b));
-  const row = b.parentElement; row.scrollTo({left: row.scrollLeft + b.getBoundingClientRect().left - row.getBoundingClientRect().left - 20, behavior: 'smooth'}); };   // на телефоні ряд тем гортається — поточна завжди на виду
+// підпис теми під відео: назва й рядок «яка вона»; гасне й проявляється разом із напливом між темами у відео
+const thc = document.getElementById('thc'), TH_C = ['#1fb846', '#7c8aa5', '#9d8cf2', '#c8b27d', '#e8b923'], TH_N = () => ['LEVEL UP', T.thSteel, T.thNebula, T.thChamp, T.thGold];
+let thI = -1;
+function thCap() { const u = (thv.currentTime + TH_FADE / 2) % TH_SEC, i = Math.floor((thv.currentTime + TH_FADE / 2) / TH_SEC) % TH_C.length;
+  let o = thv.paused && !thv.currentTime ? 1 : Math.min(1, Math.min(u, TH_SEC - u) / .45); o = o * o * (3 - 2 * o);
+  thc.style.opacity = o; thc.style.transform = `translateY(${((1 - o) * 5).toFixed(2)}px)`;
+  if (i !== thI) { thI = i; thc.style.setProperty('--c', TH_C[i]); thc.querySelector('b').textContent = TH_N()[i]; thc.querySelector('small').textContent = T['thD' + i]; } }
+const thLoop = () => { thCap(); if (!thv.paused) requestAnimationFrame(thLoop); };
+thv.onplay = thLoop; thv.onseeked = thCap;
 // вибір у перемикачі запам'ятовується — наступного разу «/» одразу відкриє цю мову
 document.querySelectorAll('.lang a').forEach(a => { a.classList.toggle('on', a.dataset.l === lang); a.onclick = e => { e.preventDefault(); try { localStorage.setItem('lang', a.dataset.l); } catch (x) { /* */ } location.href = a.getAttribute('href') + location.hash; }; });
 langImgs();
@@ -673,16 +674,12 @@ rvF.onsubmit = async e => { e.preventDefault(); const f = new FormData(rvF), b =
   } catch (x) { rvMsg.textContent = T.rvErr; } b.disabled = false; };
 const evo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ev.add(e.target.dataset.ev); evo.unobserve(e.target); } }), {threshold: .35});
 [['#lvl1', 'lvl1'], ['#lvl2', 'lvl2'], ['#lvl3', 'lvl3'], ['#lvl4', 'lvl4'], ['#lvl5', 'lvl5'], ['#more', 'more'], ['#install', 'inst'], ['#pricing', 'price'], ['#faq', 'faq'], ['.fin', 'fin']].forEach(([q, k]) => { const el = document.querySelector(q); if (el) { el.dataset.ev = k; evo.observe(el); } });
-document.getElementById('dots').addEventListener('click', () => ev.add('theme'));
 document.querySelectorAll('a[href="#install"]').forEach(a => a.addEventListener('click', () => ev.add('howto')));
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') evFlush(); });
 addEventListener('pagehide', evFlush);
 // «Хто робить»: «Читати далі»
 const abOpen = () => { document.querySelectorAll('.abx').forEach(p => p.hidden = false); document.getElementById('abMore').hidden = true; };
 document.getElementById('abMore').onclick = abOpen;
-// кнопка теми — перемотати відео на цю тему (без анімацій — показати її кадр)
-document.getElementById('dots').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-  thv.dataset.on = 1; thLoad(); thv.currentTime = thBtns.indexOf(b) * TH_SEC + (still ? 1 : .05); thBtns.forEach(x => x.classList.toggle('on', x === b)); };
 // LVL 2 і LVL 3: кадри в .sw міняються самі кожні SW_SEC секунд, поки розділ на екрані; натиснута кнопка зупиняє автоперемикання
 const SW_SEC = 6;
 document.querySelectorAll('.sw').forEach(sw => {
