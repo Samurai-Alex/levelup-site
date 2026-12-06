@@ -1,6 +1,33 @@
 // згенеровано tools/changes.mjs — не редагувати вручну
 window.CHANGES = [
  {
+  "v": "1.12.1",
+  "uk": [
+   "«Здоровʼя» бере кроки й сон із телефона (Health Connect, лише читання): два перемикачі в налаштуваннях «Здоровʼя»",
+   "ШІ без власного ключа для бета-тестерів і Pro: 30 запитів на день",
+   "Підсумок місяця — карткою на «Головній», а не вікном",
+   "Швидкий запис розуміє сон: «сон 7 год 30 хв», «з 23:30 до 7:00»",
+   "Синхронізація: текст «Щоденника», змінений на двох пристроях, не губиться; кнопка «Видалити копію із сервера»",
+   "Зручніше з крупним текстом; виправлення в привітанні, «Звичках», «Здоровʼї», «Спорті» й «Щоденнику»"
+  ],
+  "ru": [
+   "«Здоровье» берёт шаги и сон из телефона (Health Connect, только чтение): два переключателя в настройках «Здоровья»",
+   "ИИ без своего ключа для бета-тестеров и Pro: 30 запросов в день",
+   "Итог месяца — карточкой на «Главной», а не окном",
+   "Быстрая запись понимает сон: «сон 7 ч 30 мин», «с 23:30 до 7:00»",
+   "Синхронизация: текст «Дневника», изменённый на двух устройствах, не теряется; кнопка «Удалить копию с сервера»",
+   "Удобнее с крупным текстом; исправления в приветствии, «Привычках», «Здоровье», «Спорте» и «Дневнике»"
+  ],
+  "en": [
+   "Health reads steps and sleep from your phone (Health Connect, read only): two switches in Health settings",
+   "AI without your own key for beta testers and Pro: 30 requests a day",
+   "The month summary is a card on Home, not a pop-up",
+   "Quick entry understands sleep: «sleep 7 h 30 min», «from 23:30 to 7:00»",
+   "Sync: Diary text changed on two devices is no longer lost; a «Delete copy from server» button",
+   "Easier with large text; fixes in the welcome screen, Habits, Health, Sport and Diary"
+  ]
+ },
+ {
   "v": "1.12.0",
   "uk": [
    "Нова вкладка «Твій шлях»: програми на 30 днів — три етапи, кожні 10 днів трохи складніше; віджет на «Головній», наприкінці підсумок і медаль. Рівні відкривають другий шлях (з 5 рівня) і свій (з 15)",
@@ -64,39 +91,6 @@ window.CHANGES = [
    "Faster sync: changes arrive at once; an icon by the app name shows the state; tap or click it for the latest changes from other devices and Undo",
    "Capital: transfer between accounts (another currency at today’s rate); deleting a transaction happens at once, with Undo for 10 seconds",
    "New themes Steel, Sakura and Coffee; crypto coins now live in Capital as a “Crypto” line"
-  ]
- },
- {
-  "v": "1.10.0",
-  "uk": [
-   "Синхронізація телефона й компʼютера: Налаштування → Дані → «Синхронізація», код або QR, без реєстрації — дані шифруються на пристрої",
-   "«Поділитися» — картка гравця: рівень, серія, відсоток дня й тижня на фірмовому живому фоні, без сум і назв звичок",
-   "Серії за одним правилом: день без плану не рве загальну серію, заморожений день не рве серію звички",
-   "Новий розклад звички діє від дня зміни — минулі дні й відсоток лишаються як були; дні до появи звички не рахуються",
-   "Видалену звичку можна повернути кнопкою «Скасувати» — разом із відмітками",
-   "«Тиждень» показує заморожені дні й паузу, з підписом під таблицею",
-   "Світла тема на темному живому фоні: заголовки й значки читаються",
-   "Один вигляд перемикачів у всій програмі"
-  ],
-  "ru": [
-   "Синхронизация телефона и компьютера: Настройки → Данные → «Синхронизация», код или QR, без регистрации — данные шифруются на устройстве",
-   "«Поделиться» — карточка игрока: уровень, серия, процент дня и недели на фирменном живом фоне, без сумм и названий привычек",
-   "Серии по одному правилу: день без плана не рвёт общую серию, замороженный день не рвёт серию привычки",
-   "Новое расписание привычки действует со дня изменения — прошлые дни и процент остаются как были; дни до появления привычки не считаются",
-   "Удалённую привычку можно вернуть кнопкой «Отменить» — вместе с отметками",
-   "«Неделя» показывает замороженные дни и паузу, с подписью под таблицей",
-   "Светлая тема на тёмном живом фоне: заголовки и значки читаются",
-   "Один вид переключателей во всей программе"
-  ],
-  "en": [
-   "Phone and computer sync: Settings → Data → Sync, by code or QR, no sign-up; data is encrypted on the device",
-   "Share is now a player card: level, streak, day and week progress on the live brand background, no amounts or habit names",
-   "Streaks follow one rule: a day with nothing planned does not break the overall streak, a frozen day does not break a habit’s streak",
-   "A new habit schedule applies from the day you change it; past days and the percentage stay as they were, and days before the habit existed do not count",
-   "A deleted habit comes back with Undo, marks included",
-   "Week shows frozen and paused days, with a legend under the table",
-   "Light theme on a dark live background: headings and icons are readable",
-   "One switch style across the whole app"
   ]
  }
 ];
