@@ -167,19 +167,38 @@ try {
     const PW = 412, PH = 892;   // екран телефона в CSS-пікселях (20:9 без системних смуг)
     await cmd('Emulation.setUserAgentOverride', {userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
     await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
-    const pshot = async name => { await freeze(); const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86}); fs.writeFileSync(path.join(IMG, name + '.webp'), Buffer.from(result.data, 'base64')); console.log('img/' + name + '.webp'); };
     for (const l of (process.env.CAPTURE_LANGS || LANGS.join(',')).split(',')) {
       await setup(l);
       await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); ${CAP_UP}
         { const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
         S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
         const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } save(); 1`);
-      for (const [name, p, pre] of [['m-home', 'home', ''], ['m-health', 'health', ''], ['m-sport', 'sport', ''], ['m-fin', 'finance', `UI.fin = 'budget';`], ['m-cap', 'finance', `UI.fin = 'capital';`]]) {
+      // «зібраний екран» для рамки телефона на сайті: прибрати блоки між підсумком і головними картками (форми вводу, довгі списки),
+      // cut — смуга вкладки в CSS-пікселях від верху (за довгими знімками PHONE_LONG); знімок — верхні PFH пікселів того, що лишилось
+      const PFH = 665;
+      for (const [name, p, pre, cut] of [['m-home', 'home', '', [245, 677]], ['m-health', 'health', '', [0, 395]], ['m-sport', 'sport', '', [235, 670]],
+        ['m-fin', 'finance', `UI.fin = 'budget';`, [372, 680]], ['m-cap', 'finance', `UI.fin = 'capital';`, [332, 447]]]) {
         await ev(`${pre} 1`); await page(p);
-        if (!process.env.PHONE_LONG) { await pshot(`${l}/${name}`); continue; }
-        // PHONE_LONG=<тека>: вкладка на всю довжину (щоб вибрати кадр із головними функціями), у теку поза img
+        // вікно на всю довжину вкладки: програма малює картки лише у вікні (нижче — порожні рамки), а смуги cut взяті з довгих знімків саме такого вигляду
         const h = await ev(`{ let d = document.scrollingElement.scrollHeight - innerHeight; for (const e of document.querySelectorAll('*')) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight - e.clientHeight > d) d = e.scrollHeight - e.clientHeight; } innerHeight + d }`);
-        await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: Math.min(h, 6000), deviceScaleFactor: 2, mobile: true}); await sleep(900); await freeze();
+        await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: Math.min(h, 6000), deviceScaleFactor: 2, mobile: true}); await sleep(900);
+        if (!process.env.PHONE_LONG) {
+          await freeze();
+          // спершу зібрати все, що в смузі, і лише потім ховати: інакше нижні блоки підтягуються вгору в смугу й теж зникають
+          const left = await ev(`(() => { const [a, b] = [${cut}], odd = [], hide = [];
+            const walk = el => { for (const c of [...el.children]) { const s = getComputedStyle(c); if (s.position === 'fixed' || s.display === 'none' || !c.getClientRects().length) continue;
+              const r = c.getBoundingClientRect(), t = r.top + scrollY, d = r.bottom + scrollY; if (d <= a + 1 || t >= b - 1) continue;
+              if (t >= a - 2 && d <= b + 2) hide.push(c); else if (c.children.length) walk(c); else odd.push(c.className || c.tagName); } };
+            walk(document.querySelector('#page')); hide.forEach(c => c.style.display = 'none'); return odd.join(', '); })()`);
+          if (left) console.log('  ' + name + ': не вмістилось у смугу —', left);
+          await sleep(400);
+          const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86, clip: {x: 0, y: 0, width: PW, height: PFH, scale: 1}});
+          fs.writeFileSync(path.join(IMG, l, name + '.webp'), Buffer.from(result.data, 'base64')); console.log(`img/${l}/${name}.webp`);
+          await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
+          continue;
+        }
+        // PHONE_LONG=<тека>: вкладка на всю довжину (щоб вибрати кадр із головними функціями), у теку поза img
+        await freeze();
         const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86}); fs.mkdirSync(path.join(process.env.PHONE_LONG, l), {recursive: true});
         fs.writeFileSync(path.join(process.env.PHONE_LONG, l, name + '.webp'), Buffer.from(result.data, 'base64')); console.log(l + '/' + name + ' ' + h + 'px');
         await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
