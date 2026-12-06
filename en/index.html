@@ -127,6 +127,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .lvm .frame{width:100%;height:auto;aspect-ratio:1140/824;object-fit:contain}   /* усі кадри LVL (відео й знімки) одного розміру */
 .sw{display:grid}.sw>img{grid-area:1/1;align-self:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease}.sw>img.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.sw>img{transition:none}}
+/* Android: кадри з телефона в рамці телефона (знімки 824×1330 — tools/capture.mjs phone, відео — tools/capture-video-m.mjs); низ кадру гасне */
+.pf{justify-self:center;width:min(78vw,300px);padding:7px 7px 0;border-radius:34px 34px 0 0;background:#050705;border:1px solid rgba(31,184,70,.5);border-bottom:0}
+.pf .cut{overflow:hidden;border-radius:27px 27px 0 0;aspect-ratio:824/1330;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.lvm .pf .frame{aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.andr .lvm .seg{justify-self:center}
 .fin{text-align:center;border-top:1px solid var(--line)}
 .fin h2{font-size:clamp(16px,2.4vw,24px);line-height:1.6;max-width:760px;margin:0 auto 14px;text-wrap:balance}.fin h2 b{color:var(--acc);font-weight:400}
 .fin .sub{margin:0 auto 18px;max-width:560px}.fin .fin-tr{margin:0 0 28px}
@@ -592,19 +597,26 @@ en: {fProj:'Project', fUse:'Guides', fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP
 const lang = document.documentElement.lang;
 // скриншоти програми — мовою сайту (img/<мова>/, знімає tools/capture.mjs)
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // без анімацій для тих, хто їх вимкнув у системі
+// Android: у розділах LVL — кадри з телефона (m-*.webp, game-m, themes-m) у рамці телефона; збільшення знімка тут ні до чого
+const PH = /Android/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent), VM = PH ? '-m' : '', VV = PH ? 20261206 : 20261202,
+  PM = {lvl2: 'm-health', lvl2b: 'm-sport', lvl3: 'm-fin', lvl3b: 'm-cap', lvl4: 'm-home'};
+if (PH) document.querySelectorAll('.lvm > .frame, .lvm > .sw').forEach(f => {
+  const pf = Object.assign(document.createElement('div'), {className: 'pf', innerHTML: '<div class="cut"></div>'}); f.before(pf); pf.firstChild.append(f);
+  (f.matches('.sw') ? [...f.children] : [f]).forEach(m => { const v = m.tagName === 'VIDEO'; m.classList.remove('zoom'); m.width = v ? 720 : 824; m.height = v ? 1560 : 1330; });
+  f.closest('.lvm').querySelector('.zh')?.remove(); });
 function langImgs() {
-  document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${i.dataset.f}.webp?v=20261202`);
+  document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${PH ? PM[i.dataset.f] : i.dataset.f}.webp?v=${VV}`);
   // «Закритий день» (LVL 1) — відео мовою сайту; заставка — кадр, де «+XP» летить до шкали
-  gv.poster = `/img/${lang}/game.jpg?v=20261202`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
+  gv.poster = `/img/${lang}/game${VM}.jpg?v=${VV}`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
   // «Під себе» (LVL 5): теми по черзі з живими фонами — вантажиться, лише коли розділ близько
-  thv.poster = `/img/${lang}/themes.jpg?v=20261202`; if (thv.dataset.on) thLoad();
+  thv.poster = `/img/${lang}/themes${VM}.jpg?v=${VV}`; if (thv.dataset.on) thLoad();
 }
 // відео LVL 1 вантажиться, лише коли розділ близько (на телефоні він нижче першого екрана — не тягнемо 1 МБ одразу)
 const gv = document.getElementById('game');
-function gvLoad() { const src = `/img/${lang}/game.mp4?v=20261202`; if (!gv.src.endsWith(src)) gv.src = src; }
+function gvLoad() { const src = `/img/${lang}/game${VM}.mp4?v=${VV}`; if (!gv.src.endsWith(src)) gv.src = src; }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gv.dataset.on = 1; gvLoad(); o.disconnect(); } }, {rootMargin: '200px'}).observe(gv);
 const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // секунд на тему й на наплив між темами — як THEME_SEC і THEME_FADE у tools/capture.mjs
-function thLoad() { const src = `/img/${lang}/themes.mp4?v=20261202`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
+function thLoad() { const src = `/img/${lang}/themes${VM}.mp4?v=${VV}`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { thv.dataset.on = 1; thLoad(); o.disconnect(); } }, {rootMargin: '300px'}).observe(thv);
 // підпис теми під відео: назва й рядок «яка вона»; гасне й проявляється разом із напливом між темами у відео
 const thc = document.getElementById('thc'), TH_C = ['#1fb846', '#7c8aa5', '#9d8cf2', '#c8b27d', '#e8b923'], TH_N = () => ['LEVEL UP', T.thSteel, T.thNebula, T.thChamp, T.thGold];
@@ -700,10 +712,10 @@ document.getElementById('abMore').onclick = abOpen;
 // LVL 2 і LVL 3: кадри в .sw міняються самі кожні SW_SEC секунд, поки розділ на екрані; натиснута кнопка зупиняє автоперемикання
 const SW_SEC = 6;
 document.querySelectorAll('.sw').forEach(sw => {
-  const btns = [...sw.previousElementSibling.querySelectorAll('button')], imgs = [...sw.children];
+  const seg = sw.closest('.lvm').querySelector('.seg'), btns = [...seg.querySelectorAll('button')], imgs = [...sw.children];
   let i = 0, seen = false, auto = !still;
   const show = k => { i = k; btns.forEach((b, j) => b.classList.toggle('on', j === k)); imgs.forEach((m, j) => m.classList.toggle('on', j === k)); };
-  sw.previousElementSibling.onclick = e => { const b = e.target.closest('button'); if (b) { auto = false; show(btns.indexOf(b)); } };
+  seg.onclick = e => { const b = e.target.closest('button'); if (b) { auto = false; show(btns.indexOf(b)); } };
   new IntersectionObserver(es => seen = es[0].isIntersecting, {threshold: .4}).observe(sw);
   setInterval(() => { if (auto && seen && !document.hidden) show((i + 1) % imgs.length); }, SW_SEC * 1000);
 });
