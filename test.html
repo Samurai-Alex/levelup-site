@@ -99,7 +99,9 @@ details p{margin:8px 0 0;color:var(--sub)}
 (() => {
 const GROUP = 'https://groups.google.com/g/levelup-tracker-testers',
   TEST = 'https://play.google.com/apps/testing/com.levelup_tracker.app',
-  PLAY = 'https://play.google.com/store/apps/details?id=com.levelup_tracker.app';
+  PLAY = 'https://play.google.com/store/apps/details?id=com.levelup_tracker.app',
+  // Discord-сервер бета-тестерів «LEVEL UP Beta» (постійне запрошення); порожньо — картки немає
+  DISCORD = '';
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
   SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
   CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
@@ -124,6 +126,7 @@ uk: {title: 'LEVEL UP: стань тестувальником', kick: 'Закр
   shareH: 'Поклич друга', shareP: 'Google випустить застосунок, коли його 14 днів потестують щонайменше 12 людей. Перешли посилання тим, у кого Android.', shareB: 'Поділитися посиланням', copied: 'Посилання скопійовано', copyFail: 'Скопіюй посилання: ',
   shareT: 'Допоможи випустити LEVEL UP у Google Play: 3 кроки, 2 хвилини з телефона на Android.',
   finL: 'Квест виконано', finH: 'Ти в тесті!', finP: 'Тепер 14 днів заходь у застосунок раз на день, вистачить хвилини. <b>Не видаляй його й не виходь із групи</b>, інакше тест не зарахують. А LEVEL UP для тебе безкоштовний назавжди.',
+  dc: ['Спільнота тестувальників', 'Сюди пиши про помилки та ідеї. Щомісяця найактивніший стає «тестувальником місяця». Спільнота російською.', 'Відкрити Discord'],
   thanks: 'Дякую, що допомагаєш!', ask: 'Питання: '},
 ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закрытое тестирование', h1: 'Стань тестировщиком <b>LEVEL&nbsp;UP</b>',
   lead: 'Это игра, в которой прокачиваешь себя: привычки, здоровье, деньги, спорт и английский. Помоги выпустить её в Google Play: 3&nbsp;шага,&nbsp;2&nbsp;минуты.', shot: 'Главный экран LEVEL UP на телефоне',
@@ -145,6 +148,7 @@ ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закры
   shareH: 'Позови друга', shareP: 'Google выпустит приложение, когда его 14 дней потестируют минимум 12 человек. Перешли ссылку тем, у кого Android.', shareB: 'Поделиться ссылкой', copied: 'Ссылка скопирована', copyFail: 'Скопируй ссылку: ',
   shareT: 'Помоги выпустить LEVEL UP в Google Play: 3 шага, 2 минуты с телефона на Android.',
   finL: 'Квест выполнен', finH: 'Ты в тесте!', finP: 'Теперь 14 дней заходи в приложение раз в день, хватит минуты. <b>Не удаляй его и не выходи из группы</b>, иначе тест не засчитают. А LEVEL UP для тебя бесплатный навсегда.',
+  dc: ['Сообщество тестеров', 'Сюда пиши об ошибках и идеях. Каждый месяц выбираем самого активного: «Тестер месяца».', 'Открыть Discord'],
   thanks: 'Спасибо, что помогаешь!', ask: 'Вопросы: '}};
 const S = {get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* приватне вікно */ } }};
 // мова: вибір у перемикачі (спільний із сайтом ключ lang), інакше мова телефона; англійської тут немає
@@ -180,9 +184,12 @@ function render() {
     h += i === next
       ? `<section class="card q cur">${lbl}<h2>${s.h}</h2><p>${s.p}</p><a class="btn p" href="${s.u}" target="_blank" rel="noopener" data-i="${i}">${s.b}${ARROW}</a></section>`
       : `<section class="card q row${d ? ' done' : ' later'}">${lbl}<h2>${s.h}</h2>${d ? `<a class="again" href="${s.u}" target="_blank" rel="noopener">${t.again}</a>` : ''}</section>`; });
+  // Discord бета-тестерів: під «поклич друга», а після квесту — над питаннями
+  const dc = DISCORD ? `<section class="card dc"><div class="lbl"><span>${t.dc[0]}</span></div><h2>LEVEL UP Beta</h2><p>${t.dc[1]}</p><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">${t.dc[2]}${ARROW}</a></section>` : '';
   h += `</div><div class="info${fin ? ' one' : ''}">`;
+  if (fin) h += dc;
   if (!fin) h += `<div class="col"><section class="card"><div class="lbl"><span>${t.rulesH}</span></div><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul></section>`
-    + `<section class="card"><div class="lbl"><span>${t.shareH}</span></div><p>${t.shareP}</p>${shareBtn('')}<p class="copied" aria-live="polite"></p></section></div>`;
+    + `<section class="card"><div class="lbl"><span>${t.shareH}</span></div><p>${t.shareP}</p>${shareBtn('')}<p class="copied" aria-live="polite"></p></section>${dc}</div>`;
   h += `<section class="card"><div class="lbl"><span>${t.faqH}</span></div>${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   h += '</div></div>';
   h += `<p class="foot">${t.thanks}<br>${t.ask}<a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a></p>`;
