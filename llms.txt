@@ -1,6 +1,6 @@
 # LEVEL UP
 
-> LEVEL UP (also "LEVEL UP Tracker") is a desktop app for Windows 10 and 11 that turns habits, health, money and workouts into a game: every tracked action earns XP, your level grows, and titles and 30+ achievements unlock. Data stays on the user's computer: no account, no ads, works offline. Free during the open beta; everyone who downloads before release keeps it free forever. After release it will cost $14.99 once, with no subscription. An Android version is waiting for Google Play approval. Interface in Ukrainian, Russian and English.
+> LEVEL UP (also "LEVEL UP Tracker") is an app for Windows 10 and 11 and Android 7+ that turns habits, health, money and workouts into a game: every tracked action earns XP, your level grows, and titles and 30+ achievements unlock. Data stays on the user's device: no account, no ads, works offline. Free during the open beta; everyone who downloads before release keeps it free forever. After release it will cost $14.99 once, with no subscription. An Android version is waiting for Google Play approval. Interface in Ukrainian, Russian and English.
 
 ## What it does
 
@@ -12,6 +12,7 @@
 - Optional AI with a free Google Gemini or Groq key: receipt photos, monthly summaries, settings changed by a plain request.
 - Themes, live backgrounds, glass cards, widgets on the home screen; new themes unlock with levels.
 - Automatic updates and automatic backups to a folder the user picks (for example OneDrive).
+- Android: the APK is downloaded from the home page. It is a separate build from the Google Play version: it installs alongside it and is not updated through Google Play. Sync links the phone with the computer.
 
 ## Main pages
 
