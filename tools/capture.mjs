@@ -175,7 +175,14 @@ try {
         S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
         const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } save(); 1`);
       for (const [name, p, pre] of [['m-home', 'home', ''], ['m-health', 'health', ''], ['m-sport', 'sport', ''], ['m-fin', 'finance', `UI.fin = 'budget';`], ['m-cap', 'finance', `UI.fin = 'capital';`]]) {
-        await ev(`${pre} 1`); await page(p); await pshot(`${l}/${name}`);
+        await ev(`${pre} 1`); await page(p);
+        if (!process.env.PHONE_LONG) { await pshot(`${l}/${name}`); continue; }
+        // PHONE_LONG=<тека>: вкладка на всю довжину (щоб вибрати кадр із головними функціями), у теку поза img
+        const h = await ev(`{ let d = document.scrollingElement.scrollHeight - innerHeight; for (const e of document.querySelectorAll('*')) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight - e.clientHeight > d) d = e.scrollHeight - e.clientHeight; } innerHeight + d }`);
+        await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: Math.min(h, 6000), deviceScaleFactor: 2, mobile: true}); await sleep(900); await freeze();
+        const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86}); fs.mkdirSync(path.join(process.env.PHONE_LONG, l), {recursive: true});
+        fs.writeFileSync(path.join(process.env.PHONE_LONG, l, name + '.webp'), Buffer.from(result.data, 'base64')); console.log(l + '/' + name + ' ' + h + 'px');
+        await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
       }
     }
   }
