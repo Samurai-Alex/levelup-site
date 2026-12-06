@@ -220,7 +220,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 @media (max-width:720px){.steps{grid-template-columns:1fr}}
 @media (max-width:600px){#more .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#more .f{padding:14px}#more .f svg{width:22px;height:22px}#more .f h3{font-size:14px;margin:8px 0 4px}#more .f p{font-size:12px;line-height:1.5}
 .step{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:16px}.step::before{grid-row:span 2;margin:0}.step h3{margin:6px 0 2px}
-.steps,.prices{grid-template-columns:1fr}.qc{font-size:9px;padding:12px 14px 16px}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section{padding:52px 0}.lvl{padding:36px 0}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
+.steps,.prices{grid-template-columns:1fr}.qc{font-size:9px;padding:12px 14px 16px}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section{padding:52px 0}.lvl{padding:36px 0}.ibtn{justify-content:center;row-gap:10px}.ibtn::before{content:"";flex-basis:100%;order:1}.ibtn .m{order:2}.andr .bar .btn span{display:inline}.andr .bar .logo span{display:none}.andr .bar{gap:8px}.andr .bar .btn{padding:8px 12px;gap:6px}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
 </style>
 </head>
 <body>
@@ -485,7 +485,10 @@ uk: {fProj:'Проєкт', fUse:'Корисне', fVsH:'LEVEL UP чи Habitica',
  ssH:'Windows показала синє вікно? Як запустити', ssP:'Так Windows зустрічає нові програми, у яких ще мало завантажень. Вірусу в LEVEL UP немає.',
  ss1:'Натисни <b>«Докладніше»</b>', ss2:'Потім <b>«Усе одно запустити»</b>',
  wT:'Windows захистила ваш ПК', wP:'Фільтр SmartScreen у Microsoft Defender заблокував запуск невідомої програми.', wMore:'Докладніше', wRun:'Усе одно запустити', wNo:'Не запускати',
- pLater:'Покупка відкриється після релізу', s1m:'Відкрий на компʼютері', s1dm:'Поки програма встановлюється лише на компʼютер. Надішли собі посилання кнопкою нижче.', iMeta:'Windows 10 і 11', pH:'Встигни до релізу',  pNow:'Зараз, бета', pFree:'Безкоштовно назавжди', p1:'Усі функції без обмежень, ШІ теж', p3:'Автооновлення й автокопії', p4:'Записи перейдуть у повну версію',
+ pLater:'Покупка відкриється після релізу', s1m:'Відкрий на компʼютері', s1dm:'Поки програма встановлюється лише на компʼютер. Надішли собі посилання кнопкою нижче.', iMeta:'Windows 10 і 11',
+ // Android: тексти замість ПК-шних (andr у скрипті нижче)
+ dlAS:'Завантажити', reqA:'Android 7+ · безкоштовно', iSubA:'Файл APK просто з сайту, без Google Play.', s1dA:'Натисни кнопку нижче: завантажиться файл Level-Up.apk.', s2A:'Встанови', s2dA:'Відкрий файл. Телефон попросить дозволити встановлення з цього джерела: дозволь один раз.', iMetaA:'Android 7 і новіші',
+ a8A:'Чому телефон попереджає і чи це безпечно?', a8dA:'Так Android зустрічає будь-який файл APK не з Google Play. Дозволь встановлення один раз, вірусу в LEVEL UP немає.', a3dA:'Тільки на твоєму телефоні. Облікового запису немає, розробник твоїх записів не бачить. Звіт про помилку надсилається лише з твоєї згоди і без твоїх записів.', a4A:'Є версія для компʼютера?', a4dA:'Так, для Windows 10 і 11: відкрий цей сайт на компʼютері. Телефон і компʼютер синхронізуються без реєстрації, за кодом або QR (у налаштуваннях). Версій для iPhone і Mac поки немає.', a6dA:'Завантаж новий файл із цієї сторінки й встанови поверх старого: записи залишаться.', a11dA:'Як будь-яку програму: утримуй значок LEVEL UP і вибери «Видалити». Разом із нею зникнуть і записи на телефоні.', m13dA:'Натисни мікрофон на клавіатурі телефона й надиктуй запис голосом.', tr4A:'Синхронізація з ПК', m4dA:'Без облікового запису й реклами. З комп’ютером синхронізується за кодом або QR.', p3A:'Синхронізація телефона й ПК', m5dA:'Інтернет потрібен лише для курсів валют, синхронізації та ШІ.', a2dA:'Ні. Інтернет потрібен лише для курсів валют, синхронізації з ПК і ШІ-функцій (за бажанням).', pH:'Встигни до релізу',  pNow:'Зараз, бета', pFree:'Безкоштовно назавжди', p1:'Усі функції без обмежень, ШІ теж', p3:'Автооновлення й автокопії', p4:'Записи перейдуть у повну версію',
  pSoon:'Після релізу', q1:'Ті самі функції, що в беті', q2:'Оплата прямо на цьому сайті',
  qH:'Часті питання', qMore:'Ще питання',
  a1:'Це справді безкоштовно?', a1d:'Так. Після релізу програма коштуватиме $14.99 один раз, без підписки. Тим, хто завантажив її під час бети, платити не потрібно.',
@@ -525,7 +528,9 @@ ru: {fProj:'Проект', fUse:'Полезное', fVsH:'LEVEL UP или Habiti
  ssH:'Windows показала синее окно? Как запустить', ssP:'Так Windows встречает новые программы, у которых ещё мало скачиваний. Вируса в LEVEL UP нет.',
  ss1:'Нажми <b>«Подробнее»</b>', ss2:'Затем <b>«Выполнить в любом случае»</b>',
  wT:'Система Windows защитила ваш компьютер', wP:'Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения.', wMore:'Подробнее', wRun:'Выполнить в любом случае', wNo:'Не выполнять',
- pLater:'Покупка откроется после релиза', s1m:'Открой на компьютере', s1dm:'Пока программа ставится только на компьютер. Отправь себе ссылку кнопкой ниже.', iMeta:'Windows 10 и 11', pH:'Успей до релиза',  pNow:'Сейчас, бета', pFree:'Бесплатно навсегда', p1:'Все функции без ограничений, ИИ тоже', p3:'Автообновления и автокопии', p4:'Записи перейдут в полную версию',
+ pLater:'Покупка откроется после релиза', s1m:'Открой на компьютере', s1dm:'Пока программа ставится только на компьютер. Отправь себе ссылку кнопкой ниже.', iMeta:'Windows 10 и 11',
+ dlAS:'Скачать', reqA:'Android 7+ · бесплатно', iSubA:'Файл APK прямо с сайта, без Google Play.', s1dA:'Нажми кнопку ниже: скачается файл Level-Up.apk.', s2A:'Установи', s2dA:'Открой файл. Телефон попросит разрешить установку из этого источника: разреши один раз.', iMetaA:'Android 7 и новее',
+ a8A:'Почему телефон предупреждает и это безопасно?', a8dA:'Так Android встречает любой файл APK не из Google Play. Разреши установку один раз, вируса в LEVEL UP нет.', a3dA:'Только на твоём телефоне. Аккаунта нет, разработчик твоих записей не видит. Отчёт об ошибке отправляется только с твоего согласия и без твоих записей.', a4A:'Есть версия для компьютера?', a4dA:'Да, для Windows 10 и 11: открой этот сайт на компьютере. Телефон и компьютер синхронизируются без регистрации, по коду или QR (в настройках). Версий для iPhone и Mac пока нет.', a6dA:'Скачай новый файл с этой страницы и установи поверх старого: записи останутся.', a11dA:'Как любое приложение: удержи значок LEVEL UP и выбери «Удалить». Вместе с ним удалятся и записи на телефоне.', m13dA:'Нажми микрофон на клавиатуре телефона и надиктуй запись голосом.', tr4A:'Синхронизация с ПК', m4dA:'Без аккаунта и рекламы. С компьютером синхронизируется по коду или QR.', p3A:'Синхронизация телефона и ПК', m5dA:'Интернет нужен только для курсов валют, синхронизации и ИИ.', a2dA:'Нет. Интернет нужен только для курсов валют, синхронизации с ПК и ИИ-функций (по желанию).', pH:'Успей до релиза',  pNow:'Сейчас, бета', pFree:'Бесплатно навсегда', p1:'Все функции без ограничений, ИИ тоже', p3:'Автообновления и автокопии', p4:'Записи перейдут в полную версию',
  pSoon:'После релиза', q1:'Те же функции, что в бете', q2:'Оплата прямо на этом сайте',
  qH:'Частые вопросы', qMore:'Ещё вопросы',
  a1:'Это правда бесплатно?', a1d:'Да. После релиза программа будет стоить $14.99 один раз, без подписки. Тем, кто скачал её во время беты, платить не нужно.',
@@ -565,7 +570,9 @@ en: {fProj:'Project', fUse:'Guides', fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP
  ssH:'Windows showed a blue window? How to run the app', ssP:'Windows shows this for new apps that don’t have many downloads yet. There’s no virus in LEVEL UP.',
  ss1:'Click <b>“More info”</b>', ss2:'Then <b>“Run anyway”</b>',
  wT:'Windows protected your PC', wP:'Microsoft Defender SmartScreen prevented an unrecognized app from starting.', wMore:'More info', wRun:'Run anyway', wNo:'Don’t run',
- pLater:'Purchase opens after release', s1m:'Open it on your PC', s1dm:'For now the app installs on a computer only. Send yourself the link with the button below.', iMeta:'Windows 10 and 11', pH:'Get in before release',  pNow:'Now, beta', pFree:'Free forever', p1:'Every feature, no limits, AI included', p3:'Auto-updates and auto-backups', p4:'Your records carry over to the full version',
+ pLater:'Purchase opens after release', s1m:'Open it on your PC', s1dm:'For now the app installs on a computer only. Send yourself the link with the button below.', iMeta:'Windows 10 and 11',
+ dlAS:'Download', reqA:'Android 7+ · free', iSubA:'An APK file straight from the site, no Google Play needed.', s1dA:'Tap the button below to download Level-Up.apk.', s2A:'Install', s2dA:'Open the file. Your phone will ask to allow installs from this source: allow it once.', iMetaA:'Android 7 and newer',
+ a8A:'Why does my phone warn me, and is it safe?', a8dA:'Android shows this for any APK that is not from Google Play. Allow the install once; there is no virus in LEVEL UP.', a3dA:'Only on your phone. There is no account and the developer cannot see your records. A bug report is sent only with your consent and without your records.', a4A:'Is there a computer version?', a4dA:'Yes, for Windows 10 and 11: open this site on your computer. Phone and computer sync with no sign-up, by code or QR (in settings). There is no iPhone or Mac version yet.', a6dA:'Download the new file from this page and install it over the old one: your records stay.', a11dA:'Like any app: press and hold the LEVEL UP icon and choose Uninstall. Your records on the phone go with it.', m13dA:'Tap the mic on your phone keyboard and dictate the entry.', tr4A:'Syncs with your PC', m4dA:'No account, no ads. Syncs with your PC by code or QR.', p3A:'Phone and PC sync', m5dA:'The internet is only used for exchange rates, sync and AI.', a2dA:'No. It’s only used for exchange rates, PC sync and optional AI features.', pH:'Get in before release',  pNow:'Now, beta', pFree:'Free forever', p1:'Every feature, no limits, AI included', p3:'Auto-updates and auto-backups', p4:'Your records carry over to the full version',
  pSoon:'After release', q1:'The same features as the beta', q2:'Pay right here on this site',
  qH:'Questions', qMore:'More questions',
  a1:'Is it really free?', a1d:'Yes. After release the app will cost $14.99 once, with no subscription. If you downloaded it during the beta, you don’t pay.',
@@ -636,13 +643,23 @@ document.querySelectorAll('.dl').forEach(a => a.href = CNT.dl + (a.closest('.bar
 const T = L[lang], toast = t => { const d = Object.assign(document.createElement('div'), {className: 'toast', role: 'status', textContent: t}); document.body.append(d); setTimeout(() => d.remove(), 3500); };
 // на телефоні програму не встановити — кнопки «Завантажити» надсилають посилання на компʼютер (собі в месенджер чи пошту); відкриття з ?s=share видно у воронці
 const mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent);
-// перший крок установки на телефоні — «відкрий на компʼютері», кнопка під кроками надсилає посилання
-if (mob) ['s1', 's1d'].forEach(k => document.querySelector(`#install [data-i=${k}]`).textContent = T[k + 'm']);
 if (APK) document.querySelectorAll('.apk').forEach(a => a.href = APK);
-// на Android головна кнопка — APK, вона стає першою; «Завантажити для Windows» поруч надсилає посилання на компʼютер. Підказка про iPhone — лише не на Android
+// Android: лише те, що стосується телефона. Усі «Завантажити» ведуть на APK (у шапці — стрілка й слово, а не значок робота), на першому екрані одна кнопка;
+// установка — кроки для APK без синього вікна Windows; у «А ще» і питаннях — телефонні тексти (ключі ...A в L), Ctrl+K прибрано
 const andr = mob && /Android/i.test(navigator.userAgent);
-if (andr) document.querySelectorAll('.hero .apk').forEach(a => { a.classList.add('main'); a.parentElement.prepend(a); a.nextElementSibling?.classList.remove('main'); });
-if (mob) document.querySelectorAll('.mhint').forEach(e => e.hidden = andr), document.querySelectorAll('.dl').forEach(a => {
+if (andr && APK) {
+  document.documentElement.classList.add('andr');
+  document.querySelectorAll('.hero .dl').forEach(a => a.remove());
+  document.querySelectorAll('.hero .apk').forEach(a => a.classList.add('main'));
+  const robot = document.querySelector('.hero .apk svg')?.outerHTML || '';
+  document.querySelectorAll('.dl').forEach(a => { a.href = APK; const bar = a.closest('.bar');
+    a.innerHTML = (bar ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>' : robot) + `<span>${bar ? T.dlAS : T.dlA}</span>`; });
+  ['req', 'iSub', 's1d', 's2', 's2d', 'iMeta', 'a8', 'a8d', 'a3d', 'a4', 'a4d', 'a6d', 'a11d', 'm13d', 'tr4', 'm4d', 'p3', 'm5d', 'a2d'].forEach(k => document.querySelectorAll(`[data-i=${k}]`).forEach(e => e.textContent = T[k + 'A']));
+  document.querySelectorAll('#install .ssd, [data-i=m8]').forEach(e => (e.closest('.f') || e).remove());
+}
+// iPhone: перший крок установки — «відкрий на компʼютері», кнопки «Завантажити» надсилають посилання (Android вище — вже APK)
+if (mob && !andr) ['s1', 's1d'].forEach(k => document.querySelector(`#install [data-i=${k}]`).textContent = T[k + 'm']);
+if (mob && !(andr && APK)) document.querySelectorAll('.mhint').forEach(e => e.hidden = andr), document.querySelectorAll('.dl').forEach(a => {
   const s = a.querySelector('span'); s.textContent = T[s.dataset.i === 'dlShort' ? 'dlSendS' : 'dlSend'];
   a.querySelector('svg')?.remove(); a.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>');
   // своя панель, а не лише navigator.share: у вбудованому браузері Facebook/Instagram системне «Поділитися» часто не працює
@@ -710,11 +727,12 @@ document.querySelectorAll('a[href="#privacy"]').forEach(a => a.onclick = e => { 
 if (location.hash === '#privacy') setTimeout(showPrivacy, 300);
 // актуальна версія й розмір установника
 fetch(`https://api.github.com/repos/${REPO}/releases/tags/levelup`).then(r => r.json()).then(r => {
-  const v = (r.body || '').match(/\d+\.\d+\.\d+/), a = (r.assets || []).find(x => /setup\.exe$/i.test(x.name));
-  document.getElementById('ver').textContent = (v ? 'v' + v[0] : '') + (a ? ` · ${(a.size / 1048576).toFixed(1)} MB` : '');
+  // Android: розмір і дата — файлу APK; версію в описі релізу пише програма для ПК, тож на телефоні її не показуємо
+  const ap = document.documentElement.classList.contains('andr'), v = !ap && (r.body || '').match(/\d+\.\d+\.\d+/), a = (r.assets || []).find(x => (ap ? /\.apk$/i : /setup\.exe$/i).test(x.name));
+  document.getElementById('ver').textContent = [v && 'v' + v[0], a && `${(a.size / 1048576).toFixed(1)} MB`].filter(Boolean).join(' · ');
   // «Що нового · v1.7.7, 2 дні тому» — коли залито установник (тег levelup той самий, тож дата релізу не підходить)
   const d = a && Math.round((Date.now() - Date.parse(a.updated_at)) / 864e5);
-  if (v && d >= 0) document.getElementById('nwAgo').textContent = ` · v${v[0]}, ${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
+  if ((v || ap) && d >= 0) document.getElementById('nwAgo').textContent = ` · ${v ? `v${v[0]}, ` : ''}${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
 }).catch(() => {});
 // лічильник: показуємо від 300 завантажень (мале число відлякує), «набігає» від нуля
 fetch(CNT.count).then(r => r.json()).then(({n}) => {
