@@ -2,6 +2,8 @@
 //   node tools/capture.mjs            — усе: головна, фрагменти розділів LVL 2–4, відео тем (LVL 5), відео «Закритий день» (LVL 1)
 //   node tools/capture.mjs shots|lvl|packs|game|themes|store — лише одну частину (packs — вікно «Готові набори» для сторінок наборів, store — екрани для Microsoft Store)
 //   (themes — відео тем із живими фонами, LVL 5)
+//   node tools/capture.mjs phone — екрани телефонної версії (Android) для мобільної головної: img/<мова>/m-*.webp
+//   CAPTURE_APP=<тека app> — програма з іншої теки (напр. git archive android app у тимчасову теку), щоб не чіпати робочу копію
 // Потрібні: Chrome і ffmpeg з Remotion (../level-up-promo). Програма віддається з ../HabitTrackerApp/app.
 import {spawn, execFileSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -9,7 +11,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
-const SITE = path.resolve(import.meta.dirname, '..'), APP = path.resolve(SITE, '../HabitTrackerApp/app'), IMG = path.join(SITE, 'img');
+const SITE = path.resolve(import.meta.dirname, '..'), APP = path.resolve(process.env.CAPTURE_APP || path.resolve(SITE, '../HabitTrackerApp/app')), IMG = path.join(SITE, 'img');
 const FFMPEG = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PAGES = ['home'];   // перший екран сайту
@@ -160,6 +162,23 @@ try {
     await cmd('Emulation.setDeviceMetricsOverride', {width: W, height: H, deviceScaleFactor: 1, mobile: false});
   }
   if (only === 'lvl4') for (const l of LANGS) { await setup(l); await shotLvl4(l); }
+  // телефон: програма вмикає мобільний вигляд за UA (js/mobile.js IS_PHONE) — у Chrome з Android UA той самий інтерфейс, що в застосунку
+  if (only === 'phone') {
+    const PW = 412, PH = 892;   // екран телефона в CSS-пікселях (20:9 без системних смуг)
+    await cmd('Emulation.setUserAgentOverride', {userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
+    await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
+    const pshot = async name => { await freeze(); const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86}); fs.writeFileSync(path.join(IMG, name + '.webp'), Buffer.from(result.data, 'base64')); console.log('img/' + name + '.webp'); };
+    for (const l of (process.env.CAPTURE_LANGS || LANGS.join(',')).split(',')) {
+      await setup(l);
+      await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); ${CAP_UP}
+        { const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
+        S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
+        const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } save(); 1`);
+      for (const [name, p, pre] of [['m-home', 'home', ''], ['m-health', 'health', ''], ['m-sport', 'sport', ''], ['m-fin', 'finance', `UI.fin = 'budget';`], ['m-cap', 'finance', `UI.fin = 'capital';`]]) {
+        await ev(`${pre} 1`); await page(p); await pshot(`${l}/${name}`);
+      }
+    }
+  }
   // варіанти кадру «Спорт» для макета (лише uk): підсумок + тиждень по днях + один блок програми
   if (only === 'sportvars') { const l = 'uk'; await setup(l);
     await ev(`{ const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
