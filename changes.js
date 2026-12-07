@@ -1,6 +1,27 @@
 // згенеровано tools/changes.mjs — не редагувати вручну
 window.CHANGES = [
  {
+  "v": "1.12.2",
+  "uk": [
+   "APK із сайту оновлюється сам: програма запропонує нову версію, завантажить її й поставить системним інсталятором (версія з Google Play оновлюється через Play)",
+   "«Фінанси»: у кожної операції час внесення; внесли іншого дня — «внесено 07.12, 14:32» поруч із назвою",
+   "Нижнє меню й вікна більше не лягають під системні кнопки телефона",
+   "У вікні відгуку — посилання на спільноту тестерів LEVEL UP Beta в Discord"
+  ],
+  "ru": [
+   "APK с сайта обновляется сам: программа предложит новую версию, скачает её и поставит системным установщиком (версия из Google Play обновляется через Play)",
+   "«Финансы»: у каждой операции время внесения; внесли в другой день — «внесено 07.12, 14:32» рядом с названием",
+   "Нижнее меню и окна больше не уходят под системные кнопки телефона",
+   "В окне отзыва — ссылка на сообщество тестеров LEVEL UP Beta в Discord"
+  ],
+  "en": [
+   "The APK from the website updates itself: the app offers the new version, downloads it and installs it with the system installer (the Google Play version updates through Play)",
+   "Finance: every operation shows when it was entered; entered on another day — «added 07.12, 14:32» next to the name",
+   "The bottom menu and windows no longer slide under the phone's system buttons",
+   "The feedback window links to the LEVEL UP Beta testers' community on Discord"
+  ]
+ },
+ {
   "v": "1.12.1",
   "uk": [
    "«Здоровʼя» бере кроки й сон із телефона (Health Connect, лише читання): два перемикачі в налаштуваннях «Здоровʼя»",
@@ -58,39 +79,6 @@ window.CHANGES = [
    "Habits: Today can be split into morning, afternoon and evening (a switch in Habits settings)",
    "The month summary is a card on Home, not a pop-up; export to Excel (CSV): finance, habits, sport, health",
    "Quick entry understands sleep: «sleep 7 h 30 min», «from 23:30 to 7:00»; on the phone, Health reads steps and sleep from Health Connect (read only)"
-  ]
- },
- {
-  "v": "1.11.0",
-  "uk": [
-   "Нова вкладка «Твій шлях»: програми на 30 днів — три етапи, кожні 10 днів трохи складніше; віджет на «Головній», наприкінці підсумок і медаль",
-   "Рівні відкривають можливості: другий шлях — з 5 рівня, свій шлях — з 15, більше заморозок серії",
-   "Нові мови: польська та іспанська",
-   "Звички: пауза чи архів через «⋯»; «Сьогодні» можна поділити на ранок, день і вечір (перемикач у налаштуваннях «Звичок»)",
-   "Привітання: тест «Підібрати» — 9 цілей замість 5, «Обрати самому» — усі 36 звичок, популярні першими",
-   "Синхронізація швидша: зміни приходять одразу; значок біля назви програми показує стан, по кліку — останні зміни з інших пристроїв і «Скасувати»",
-   "«Капітал»: переказ між рахунками (інша валюта — за сьогоднішнім курсом); видалення операції — одразу, з «Скасувати» на 10 секунд",
-   "Нові теми «Сталь», «Сакура» й «Кава»; розділ трейдингу прибрано — монети лишаються в «Капіталі» рядком «Крипта»"
-  ],
-  "ru": [
-   "Новая вкладка «Твой путь»: программы на 30 дней — три этапа, каждые 10 дней чуть сложнее; виджет на «Главной», в конце итог и медаль",
-   "Уровни открывают возможности: второй путь — с 5 уровня, свой путь — с 15, больше заморозок серии",
-   "Новые языки: польский и испанский",
-   "Привычки: пауза или архив через «⋯»; «Сегодня» можно разделить на утро, день и вечер (переключатель в настройках «Привычек»)",
-   "Приветствие: тест «Подобрать» — 9 целей вместо 5, «Выбрать самому» — все 36 привычек, популярные первыми",
-   "Синхронизация быстрее: изменения приходят сразу; значок у названия программы показывает состояние, по щелчку — последние изменения с других устройств и «Отменить»",
-   "«Капитал»: перевод между счетами (другая валюта — по сегодняшнему курсу); удаление операции — сразу, с «Отменить» на 10 секунд",
-   "Новые темы «Сталь», «Сакура» и «Кофе»; раздел трейдинга убран — монеты остаются в «Капитале» строкой «Крипта»"
-  ],
-  "en": [
-   "New Your path tab: 30-day programs in three stages, a little harder every 10 days; a widget on Home, a summary and a medal at the end",
-   "Levels unlock features: a second path from level 5, your own path from level 15, more streak freezes",
-   "New languages: Polish and Spanish",
-   "Habits: pause or archive from “⋯”; Today can be split into morning, afternoon and evening (a switch in Habits settings)",
-   "Welcome: the “Find my set” quiz has 9 goals instead of 5, “Pick myself” shows all 36 habits, popular first",
-   "Faster sync: changes arrive at once; an icon by the app name shows the state; tap or click it for the latest changes from other devices and Undo",
-   "Capital: transfer between accounts (another currency at today’s rate); deleting a transaction happens at once, with Undo for 10 seconds",
-   "New themes Steel, Sakura and Coffee; crypto coins now live in Capital as a “Crypto” line"
   ]
  }
 ];
