@@ -276,7 +276,10 @@ test('/ver: версії й розміри з маніфестів оновле�
     await call(req('/ver'), env);
     assert.equal(calls.length, 3);
     store.clear(); delete files[REL + 'android.json'];
+    const bad = await call(req('/ver'), env);
+    assert.equal(bad.status, 502);
+    assert.equal(bad.headers.get('cache-control'), 'public, max-age=60');
+    store.clear(); files[REL + 'android.json'] = {version: '1.12'};
     assert.equal((await call(req('/ver'), env)).status, 502);
-    assert.equal(store.size, 0);
   } finally { globalThis.fetch = f0; globalThis.caches = c0; }
 });

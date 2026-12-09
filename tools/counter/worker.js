@@ -1,5 +1,5 @@
 const REPO = 'Samurai-Alex/habit-tracker-updates', FILE = `https://github.com/${REPO}/releases/download/levelup/Level-Up-setup.exe`;
-const RELEASE = `https://api.github.com/repos/${REPO}/releases/tags/levelup`, VER_TTL = 3600;
+const RELEASE = `https://api.github.com/repos/${REPO}/releases/tags/levelup`, VER_TTL = 3600, VER_FAIL_TTL = 60;
 const ORIGIN = 'https://dl.levelup-tracker.com';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|lighthouse/i;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' };
@@ -101,15 +101,18 @@ export async function release() {
   const gh = async u => { const r = await fetch(u, { headers: { 'user-agent': 'levelup-counter', accept: 'application/json' } }); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
   const rel = await gh(RELEASE), asset = n => rel.assets.find(a => a.name === n) || {};
   const [pc, apk] = await Promise.all(['latest.json', 'android.json'].map(n => gh(asset(n).browser_download_url)));
-  const info = (v, a) => ({ v, size: a.size, at: a.updated_at });
+  const info = (v, a) => {
+    if (!/^\d+\.\d+\.\d+$/.test(v) || !Number.isFinite(a.size) || !Date.parse(a.updated_at)) throw new Error('bad manifest or asset');
+    return { v, size: a.size, at: a.updated_at };
+  };
   return { pc: info(pc.version, asset('Level-Up-setup.exe')), apk: info(apk.version, asset('Level-Up.apk')) };
 }
 async function ver(ctx) {
   const key = new Request(ORIGIN + '/ver'), hit = await caches.default.match(key);
   if (hit) return hit;
   const data = await release().catch(() => null);
-  if (!data) return Response.json(null, { status: 502, headers: CORS });
-  const r = Response.json(data, { headers: { ...CORS, 'Cache-Control': 'public, max-age=' + VER_TTL } });
+  // a failure is cached briefly too: otherwise every visit during a GitHub outage spends the API limit
+  const r = Response.json(data, { status: data ? 200 : 502, headers: { ...CORS, 'Cache-Control': 'public, max-age=' + (data ? VER_TTL : VER_FAIL_TTL) } });
   ctx.waitUntil(caches.default.put(key, r.clone()));
   return r;
 }
