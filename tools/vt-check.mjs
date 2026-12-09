@@ -45,8 +45,9 @@ if (a && age > 20) {
   if (!an.data?.id) console.log('Пересканировать не удалось:', JSON.stringify(an.error || an));
   else for (let i = 0; i < 20; i++) {
     await wait(30000);
-    const s = (await (await vt(`/analyses/${an.data.id}`)).json()).data.attributes;
-    if (s.status === 'completed') { a = {last_analysis_date: s.date, last_analysis_stats: s.stats, last_analysis_results: s.results}; break; }
+    // ответ без data (лимит запросов, сбой сети) не должен ронять скрипт — ждём следующий круг
+    let s; try { s = (await (await vt(`/analyses/${an.data.id}`)).json()).data?.attributes; } catch {}
+    if (s?.status === 'completed') { a = {last_analysis_date: s.date, last_analysis_stats: s.stats, last_analysis_results: s.results}; break; }
   }
 }
 const stats = a.last_analysis_stats;
