@@ -109,6 +109,8 @@ ${T.q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <p><a href="${HOME[l]}">${esc(U.more)}</a></p>
 </main>
 <footer><div class="wrap foot"><span class="cp">© 2026 LEVEL UP</span>${["about", "privacy", "terms", "contact"].map((p, i) => `<a href="${HOME[l]}${p}.html">${U.foot[i]}</a>`).join("")}</div></footer>
+<!-- Cloudflare Web Analytics: відвідування без cookies; токен публічний (вкладка Web Analytics у Cloudflare) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bdae1f94f8e42ca974cc4a9470ef2e1"}'></script>
 </body>
 </html>
 `;
