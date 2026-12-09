@@ -1,10 +1,37 @@
-# LEVEL UP — сайт продукту
+# LEVEL UP — website
 
-Статична сторінка для GitHub Pages (levelup-tracker.com). Скриншоти — демо-дані програми.
-Після беты: у index.html увімкнути SHOP.buy і вказати посилання на оплату.
-Коли домен підключено до DNS — додати файл CNAME з levelup-tracker.com.
+Source of [levelup-tracker.com](https://levelup-tracker.com), the site of LEVEL UP, a habit, finance and health tracker for Windows and Android.
 
-## Оновлення матеріалів
-- `node tools/capture.mjs` — нові скриншоти (6 сторінок, 6 тем) і відео `img/demo.mp4` з програми на демо-даних.
-- `node tools/changes.mjs` — блок «Що нового» з `HabitTrackerApp/app/js/updates.js` (після кожного релізу).
-- Картинка-превью для соцмереж — команда в шапці `tools/og.html`.
+A static site served by GitHub Pages. No build step for hosting: the HTML in this repo is what is served.
+
+## Languages and generated pages
+The site is in Russian (root), Ukrainian (`/uk/`) and English (`/en/`). Most pages are generated; edit the sources, then run:
+
+```
+node tools/pages.mjs
+```
+
+| Edit this | Generates |
+|---|---|
+| `index.html` (texts for all languages in the object `L`) | `uk/index.html`, `en/index.html` |
+| `tools/docs/<name>.html` (one `<article>` per language) | `<name>.html`, `uk/<name>.html`, `en/<name>.html` |
+| `tools/landing.mjs`, `tools/packs.mjs`, `tools/compare.mjs` | search landing pages in all languages |
+| `changes.js` | the list on `news.html` |
+| any of the above | `sitemap.xml` |
+
+Do not edit generated pages by hand: the next run overwrites them.
+
+## Preview locally
+Serve the repo root with any static server, for example:
+
+```
+npx http-server -p 8776 .
+```
+
+and open http://localhost:8776/.
+
+## Requirements
+Node.js for the scripts in `tools/` (checked with Node 26). Screenshot scripts also need Chrome and ffmpeg.
+
+## Contact
+support@levelup-tracker.com
