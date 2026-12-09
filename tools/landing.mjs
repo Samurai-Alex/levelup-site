@@ -93,6 +93,7 @@ ${Object.entries(P).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href=
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0}@media (max-width:600px){.logo span{display:inline;font-size:11px;white-space:nowrap}}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(faq)}</script>
+<script defer src="https://analytics.plegoo.com/s.js" data-site="020a5691f9ac"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="${HOME[l]}"><img src="/img/icon.png" alt=""><span>LEVEL UP</span></a>
