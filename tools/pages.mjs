@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {LANDING, buildLanding} from './landing.mjs';
 import {renderNews} from './news.mjs';
 import {buildDocs} from './docs.mjs';
+import {L} from './texts.mjs';
 import {SITE, ORIGIN as URL0, HOME as PAGES, LOCALE, DOC_NAMES, DOC_T, FOOT_DOCS, docUrl, esc, syncAnalytics, OG_IMAGE, dirVer, THEME_VIDEO, swap} from './site.mjs';
 
 const og = OG_IMAGE();
@@ -14,14 +15,11 @@ const src = [
 ].reduce((s, [re, to]) => swap(s, re, to), syncAnalytics(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8')));
 const test = path.join(SITE, 'test.html'), testSrc = fs.readFileSync(test, 'utf8'), testOut = syncAnalytics(testSrc);
 if (testOut !== testSrc) fs.writeFileSync(test, testOut);
-const lit = src.match(/\nconst L = (\{[\s\S]*?\}\});\n/);
-if (!lit) throw new Error('не знайшов const L = {...}; в index.html');
-const L = new Function(`return ${lit[1]}`)();
 
 const keys = Object.keys(L.ru);
 for (const l of Object.keys(PAGES)) { const miss = keys.filter(k => !(k in L[l])).concat(Object.keys(L[l]).filter(k => !(k in L.ru))); if (miss.length) throw new Error(`${l}: розходяться ключі ${miss.join(', ')}`); }
-const used = [...src.matchAll(/data-i="([^"]+)"/g)].map(m => m[1]).filter(k => !(k in L.ru));
-if (used.length) throw new Error('немає в L: ' + [...new Set(used)].join(', '));
+const used = [...src.matchAll(/data-(?:i|alt)="([^"]+)"/g), ...src.matchAll(/\bT\.(\w+)/g)].map(m => m[1]).filter(k => !(k in L.ru));
+if (used.length) throw new Error('немає в tools/texts.mjs: ' + [...new Set(used)].join(', '));
 
 const ldJson = (l, p, T) => JSON.stringify([
   {'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'LEVEL UP', alternateName: 'LEVEL UP Tracker', operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: 'LifestyleApplication', description: T.mD, url: URL0 + p, inLanguage: l, image: og, offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}},
@@ -29,25 +27,33 @@ const ldJson = (l, p, T) => JSON.stringify([
 ]).replace(/</g, '\\u003c');
 const alt = Object.entries(PAGES).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${URL0}${p}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${URL0}/en/">`;
 for (const [l, p] of Object.entries(PAGES)) {
-  const T = L[l];
-  let s = src
-    .replace(/(<(\w+)\b[^>]*\bdata-i="([^"]+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, tag, k, close) => open + (/\bdata-html\b/.test(open) ? T[k] : esc(T[k])) + close)
-    .replace(/(<img\b[^>]*?\balt=")[^"]*("[^>]*\bdata-alt="([^"]+)")/g, (m, a, b, k) => a + esc(T[k]) + b)
-    .replace(/<html lang="[^"]*">/, `<html lang="${l}">`)
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(T.mT)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*/, (m, a) => a + esc(T.mD))
-    .replace(/(<meta property="og:title" content=")[^"]*/, (m, a) => a + esc(T.oT))
-    .replace(/(<meta property="og:description" content=")[^"]*/, (m, a) => a + esc(T.oD))
-    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL0}${p}`)
-    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL0}${p}`)
-    .replace(/\n<meta property="og:locale"[^\n]*/g, '').replace(/\n<link rel="alternate" hreflang[^\n]*/g, '')
-    .replace(/(<link rel="canonical"[^\n]*)/, `$1\n${alt}\n<meta property="og:locale" content="${LOCALE[l]}">`)
-    .replace(/(["`(])\/img\/(ru|uk|en)\//g, `$1/img/${l}/`)
-    .replace(/\n<script type="application\/ld\+json">[^\n]*/g, '')
-    .replace(/(<meta property="og:locale"[^\n]*)/, (m, a) => `${a}\n<script type="application/ld+json">${ldJson(l, p, T)}</script>`)   // a function: "$14.99" in the texts would be read as group $1 in a replacement string
-    .replace(/href="\/(?:uk\/|en\/)?([a-z-]+)\.html"/g, (m, f) => { const id = Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : DOC_NAMES.includes(f) ? `href="${docUrl(l, f)}"` : m; })
-    .replace(/<ul data-docs>[\s\S]*?<\/ul>/, () => `<ul data-docs>${FOOT_DOCS.map(d => `<li><a href="${docUrl(l, d)}">${DOC_T[l][d]}</a></li>`).join('')}</ul>`)
-    .replace(/(<a [^>]*data-l="(\w+)"[^>]*?)( class="on")?>/g, (m, a, dl) => a + (dl === l ? ' class="on"' : '') + '>');
+  const T = L[l], n = Object.keys(PAGES).length;
+  const text = (m, open, tag, k, inner, close) => {
+    if (new RegExp(`<${tag}\\b`).test(inner)) throw new Error(`data-i="${k}": a nested <${tag}> would be cut in half`);
+    return open + (/\bdata-html\b/.test(open) ? T[k] : esc(T[k])) + close;
+  };
+  // swap() counts the hits of every pattern, so a reworded tag fails the build instead of being skipped silently
+  const s = [
+    [/(<(\w+)\b[^>]*\bdata-i="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, text, '+'],
+    [/(<img\b[^>]*?\balt=")[^"]*("[^>]*\bdata-alt="([^"]+)")/g, (m, a, b, k) => a + esc(T[k]) + b, '+'],
+    [/^const T = .*$/m, () => `const T = ${JSON.stringify(T).replace(/</g, '\\u003c')};   // written by tools/pages.mjs from tools/texts.mjs`],
+    [/<html lang="[^"]*">/, `<html lang="${l}">`],
+    [/<title>[^<]*<\/title>/, () => `<title>${esc(T.mT)}</title>`],
+    [/(<meta name="description" content=")[^"]*/, (m, a) => a + esc(T.mD)],
+    [/(<meta property="og:title" content=")[^"]*/, (m, a) => a + esc(T.oT)],
+    [/(<meta property="og:description" content=")[^"]*/, (m, a) => a + esc(T.oD)],
+    [/(<meta property="og:url" content=")[^"]*/, `$1${URL0}${p}`],
+    [/(<link rel="canonical" href=")[^"]*/, `$1${URL0}${p}`],
+    [/\n<meta property="og:locale"[^\n]*/g, ''],
+    [/\n<link rel="alternate" hreflang[^\n]*/g, '', n + 1],
+    [/(<link rel="canonical"[^\n]*)/, `$1\n${alt}\n<meta property="og:locale" content="${LOCALE[l]}">`],
+    [/(["`(])\/img\/(ru|uk|en)\//g, `$1/img/${l}/`, '+'],
+    [/\n<script type="application\/ld\+json">[^\n]*/g, ''],
+    [/(<meta property="og:locale"[^\n]*)/, (m, a) => `${a}\n<script type="application/ld+json">${ldJson(l, p, T)}</script>`],   // a function: "$14.99" in the texts would be read as group $1 in a replacement string
+    [/href="\/(?:uk\/|en\/)?([a-z-]+)\.html"/g, (m, f) => { const id = Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : DOC_NAMES.includes(f) ? `href="${docUrl(l, f)}"` : m; }, '+'],
+    [/<ul data-docs>[\s\S]*?<\/ul>/, () => `<ul data-docs>${FOOT_DOCS.map(d => `<li><a href="${docUrl(l, d)}">${DOC_T[l][d]}</a></li>`).join('')}</ul>`],
+    [/(<a [^>]*data-l="(\w+)"[^>]*?)( class="on")?>/g, (m, a, dl) => a + (dl === l ? ' class="on"' : '') + '>', n],
+  ].reduce((s, [re, to, k]) => swap(s, re, to, k), src);
   if (/data-i="[^"]+"[^>]*><\/(h1|h2|p|span|li|summary)>/.test(s)) throw new Error(l + ': лишився порожній текст');
   const out = path.join(SITE, p, 'index.html');
   fs.mkdirSync(path.dirname(out), {recursive: true});

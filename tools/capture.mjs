@@ -13,7 +13,6 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PAGES = ['home'];
 export const THEMES = ['levelup', 'steel', 'nebula', 'champagne', 'gold'];
 const THEME_BG = Object.fromEntries(THEMES.map(th => [th, ['levelup', th === 'levelup' ? '' : 'acc']]));
-// Same numbers as TH_SEC and TH_FADE in index.html (theme button highlight).
 const {sec: THEME_SEC, fade: THEME_FADE} = THEME_VIDEO;
 const FFMPEG_FULL = 'ffmpeg';   // system ffmpeg (winget install Gyan.FFmpeg): Remotion's ffmpeg has no xfade
 const W = 1440, H = 900, only = process.argv[2];
