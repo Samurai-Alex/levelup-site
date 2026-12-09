@@ -43,7 +43,7 @@ const CAP_UP = `{ const P = S.fin.cap.places[0], k = Object.keys(P.hist).sort().
 const RATES = `{ const r = {USD: 41.6, EUR: 48.3, RUB: 0.52, PLN: 11.4, GBP: 55.2}; for (let i = 0; i < 400; i++) S.fin.rates[shiftDays(keyOf(new Date()), -i)] = {...r}; }`;
 const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`__seed(13); setLang('${l}'); S = demoState(); S.fin.rates = S.fin.rates || {}; ${RATES} ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';
   { const p0 = pickSofia; pickSofia = () => { let h; for (let i = 0; i < 80; i++) { h = p0(); const tx = h.replace(/<[^>]+>/g, '').replace(/LEVEL UP/g, ''); if ((PHRASES()[sofiaLast] || [])[2] !== 'any' && (LANG === 'en' || !/[A-Za-z]{3,}/.test(tx))) break; } return h; }; }
-  mbNavCard = () => '';   // картка «Відкрито: розділ» над «Сьогодні» — разова підказка, у відео ні до чого
+  mbNavCard = () => '';   // one-off hint card, irrelevant in the video
   save(); hideModal(); UI.welcome = false; YD = buildYear(S.year); render({nav: true}); 1`); await sleep(1500); };
 
 const record = () => {
@@ -72,7 +72,7 @@ try {
 
   if (!only || only === 'game') for (const l of LANGS) {
     await setup(l);
-    await ev(`{ const tk = keyOf(new Date()); S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; else delete S.checks[tk][h.id]; }); } UI.tdKeep = {}; [0, 1, 2, 5, 6, 7].forEach(i => UI.tdKeep[S.habits[i].id] = 1); window.tdKeepOff = () => {}; mbTdGo = () => {};   // на телефоні відмічені згортаються в «Зроблено N» своїм таймером (mobile.js) — у відео список лишається
+    await ev(`{ const tk = keyOf(new Date()); S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; else delete S.checks[tk][h.id]; }); } UI.tdKeep = {}; [0, 1, 2, 5, 6, 7].forEach(i => UI.tdKeep[S.habits[i].id] = 1); window.tdKeepOff = () => {}; mbTdGo = () => {};   // on phones ticked habits collapse into Done N on their own timer (mobile.js); keep them in the list
       S.rw = {...(S.rw || {}), live: 'levelup'}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive']); }
       S.cardStyle = 'glass';
       { const xi = xpInfo(); S.xpKeep = (+S.xpKeep || 0) + 50 + 59 - xi.xp; }
