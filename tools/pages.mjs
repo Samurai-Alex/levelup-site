@@ -18,7 +18,14 @@ if (testOut !== testSrc) fs.writeFileSync(test, testOut);
 
 const keys = Object.keys(L.ru);
 for (const l of Object.keys(PAGES)) { const miss = keys.filter(k => !(k in L[l])).concat(Object.keys(L[l]).filter(k => !(k in L.ru))); if (miss.length) throw new Error(`${l}: розходяться ключі ${miss.join(', ')}`); }
-const used = [...src.matchAll(/data-(?:i|alt)="([^"]+)"/g), ...src.matchAll(/\bT\.(\w+)/g)].map(m => m[1]).filter(k => !(k in L.ru));
+// a text with an Android (kA) or other-phone (km) variant needs the variant beside it; the head script's html class picks one via CSS
+const tags = [...src.matchAll(/<\w+\b[^>]*\bdata-i="(\w+)"[^>]*>/g)].map(m => ({k: m[1], cls: m[0].match(/class="([^"]*)"/)?.[1].split(' ') || []}));
+for (const {k, cls} of tags) for (const [x, c] of [['A', 'an'], ['m', 'mo']]) {
+  if (L.ru[k + x] == null) continue;
+  const pair = tags.filter(t => t.k === k + x && t.cls.includes('if-' + c)).length, base = tags.filter(t => t.k === k).length;
+  if (!cls.includes('no-' + c) || pair !== base) throw new Error(`data-i="${k}": needs class no-${c} and a sibling data-i="${k + x}" class if-${c}`);
+}
+const used =[...src.matchAll(/data-(?:i|alt)="([^"]+)"/g), ...src.matchAll(/\bT\.(\w+)/g)].map(m => m[1]).filter(k => !(k in L.ru));
 if (used.length) throw new Error('немає в tools/texts.mjs: ' + [...new Set(used)].join(', '));
 
 const ldJson = (l, p, T) => JSON.stringify([
