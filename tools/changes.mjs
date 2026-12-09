@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {renderNews} from './news.mjs';
+import {SITE} from './site.mjs';
 
-const SITE = path.resolve(import.meta.dirname, '..');
 const src = fs.readFileSync(process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(SITE, '../HabitTrackerApp/app/js/updates.js'), 'utf8');
 const m = src.match(/const CHANGES = (\{[\s\S]*?\n\});/);
 if (!m) throw new Error('CHANGES not found in updates.js');

@@ -15,8 +15,8 @@ Service docs (deploy, counter, services, secrets locations, traps): private `../
 - Comments: only short English 'why' lines where code is easy to break; no Russian, no retelling the code.
 
 ## Sources and generated files
-- `index.html` — home page and Russian version; texts in JS object `L` (uk/ru/en, plus `mT`/`mD`/`oT`/`oD` for title, description, social). Paths from the root (`/img/…`). First visit to `/` picks the browser language; the choice is kept in `localStorage.lang`.
-- Doc pages (`about`, `terms`, `privacy`, `contact`, `news`, `delete-data`): edit `tools/docs/<name>.html` (three `<article data-l data-desc>`). Shared `docs.css`, `docs.js` — bump `?v=` in the sources when you change them.
+- `index.html` — home page and Russian version; markup only; texts in `tools/texts.mjs` (object `L`: uk/ru/en, plus `mT`/`mD`/`oT`/`oD` for title, description, social), the build writes them into the markup and the current language into `const T`. Paths from the root (`/img/…`). First visit to `/` picks the browser language; the choice is kept in `localStorage.lang`.
+- Doc pages (`about`, `terms`, `privacy`, `contact`, `news`, `delete-data`): edit `tools/docs/<name>.html` (three `<article data-l data-desc>`). Shared `docs.css`, `docs.js`; their `?v=`, analytics tags, header and footer are written by the build (`tools/site.mjs` holds languages, addresses, document titles, analytics).
 - Search landing pages: texts in `tools/landing.mjs`, `tools/packs.mjs`, `tools/compare.mjs`.
 - **After any edit of these sources run `node tools/pages.mjs`.** Never hand-edit `uk/`, `en/`, generated doc or landing pages, `sitemap.xml`.
 - `img/<lang>/` — app screenshots and videos on demo data in each language's currency; `changes.js` — "What's new" list; `bg.js` — live background; `llms.txt` — facts for AI search engines, update together with site facts.
