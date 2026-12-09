@@ -23,18 +23,18 @@ try { version = (await (await fetch(`https://github.com/${REPO}/releases/downloa
 const old = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
 const st = old.hash === hash ? old : {hash, version, firstSeen: new Date().toISOString(), complained: {}};
 
-let r = await vt(`/files/${hash}`);
-if (r.status === 404) {
+const card = async () => { try { return (await (await vt(`/files/${hash}`)).json()).data?.attributes; } catch {} };
+let a = await card();
+if (!a) {
   const bin = await (await fetch(asset.browser_download_url)).arrayBuffer();
   const fd = new FormData(); fd.append('file', new Blob([bin]), FILE);
   const up = await vt('/files', {method: 'POST', body: fd});
   console.log('Загружен на VT:', up.status);
-  await wait(90000);
-  r = await vt(`/files/${hash}`);
+  // a fresh upload takes minutes to analyse; the card has no date until then
+  for (let i = 0; i < 20 && !a?.last_analysis_date; i++) { await wait(30000); a = await card(); }
 }
-let a = (await r.json()).data?.attributes;
-const age = a ? (Date.now() / 1000 - a.last_analysis_date) / 3600 : 0;
-if (a && age > 20) {
+if (!a?.last_analysis_date) { console.log('Файл ещё в очереди на VirusTotal, повтори проверку позже'); process.exit(0); }
+if ((Date.now() / 1000 - a.last_analysis_date) / 3600 > 20) {
   // older than a day: rescan to see detections removed after false-positive reports
   // (the file card updates with a delay, so the verdict comes from the analysis itself)
   const an = await (await vt(`/files/${hash}/analyse`, {method: 'POST'})).json();

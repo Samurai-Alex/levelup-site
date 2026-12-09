@@ -70,7 +70,7 @@ details p{margin:8px 0 0;color:var(--sub)}
 .copied{margin:10px 0 0;text-align:center;font-size:14px;color:var(--acc);min-height:1.5em}.copied:empty{display:none}
 .again{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--muted)}
 
-.deskq h2{margin-bottom:6px}
+.deskq h2{margin-bottom:6px}.prog{display:contents}
 @media (min-width:900px){
  .wrap{max-width:1120px;padding:0 32px}
  .side{display:grid;grid-template-columns:1fr 300px;gap:0 36px;align-items:center;margin:24px 0 34px}
@@ -157,27 +157,32 @@ const ua = navigator.userAgent, dev = new URLSearchParams(location.search).get('
 const QR = '<svg class="qr" role="img" aria-label="QR" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#000" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM18 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z"/></svg>';
 const app = document.getElementById('app');
 const save = () => S.set('lvTest', JSON.stringify(done));
-function render() {
-  const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
-  const n = done.length, next = [0, 1, 2].find(i => !done.includes(i));
-  let h = '';
-  if (inApp) h += `<section class="card warn"><h2>${t.inapp[0]}</h2><p>${t.inapp[1]}</p><a class="btn p" href="intent://levelup-tracker.com/test#Intent;scheme=https;package=com.android.chrome;end">${t.inapp[2]}${ARROW}</a><p class="hint">${t.inapp[3]}</p></section>`;
-  else if (isIOS) h += `<section class="card warn"><h2>${t.ios[0]}</h2><p>${t.ios[1]}</p></section>`;
-  h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><p>${t.lead}</p><p class="free">${t.free}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
-  h += `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
-  const fin = n === 3, shareBtn = cls => `<button class="btn ${cls} sh" type="button" data-share>${t.shareB}${SHARE}</button>`;
-  if (fin) h += `<section class="card fin"><div class="lbl"><span>${t.finL}</span><span class="chk">${CHECK}XP 3/3</span></div><h2>${t.finH}</h2><p>${t.finP}</p><div class="sh">${shareBtn('p')}<p class="copied" aria-live="polite"></p></div></section>`;
+const shareBtn = (t, cls) => `<button class="btn ${cls} sh" type="button" data-share>${t.shareB}${SHARE}</button>`;
+function progress(t) {   // XP bar, finish card and steps: redrawn alone when a step is done
+  const n = done.length, next = [0, 1, 2].find(i => !done.includes(i)), fin = n === 3;
+  let h = `<div class="xp"><div class="lbl"><span>${t.progress}</span><span>XP ${n}/3</span></div><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div>`;
+  if (fin) h += `<section class="card fin"><div class="lbl"><span>${t.finL}</span><span class="chk">${CHECK}XP 3/3</span></div><h2>${t.finH}</h2><p>${t.finP}</p><div class="sh">${shareBtn(t, 'p')}<p class="copied" aria-live="polite"></p></div></section>`;
   h += '<div class="steps">';
   t.steps.forEach((s, i) => { const d = done.includes(i), lbl = `<div class="lbl"><span>${t.quest} ${i + 1}/3</span>${d ? `<span class="chk">${CHECK}${t.done}</span>` : '<span>+1 XP</span>'}</div>`;
     h += i === next
       ? `<section class="card q cur">${lbl}<h2>${s.h}</h2><p>${s.p}</p><a class="btn p" href="${s.u}" target="_blank" rel="noopener" data-i="${i}">${s.b}${ARROW}</a></section>`
       : `<section class="card q row${d ? ' done' : ' later'}">${lbl}<h2>${s.h}</h2>${d ? `<a class="again" href="${s.u}" target="_blank" rel="noopener">${t.again}</a>` : ''}</section>`; });
+  return h + '</div>';
+}
+function render() {
+  const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  let h = '';
+  if (inApp) h += `<section class="card warn"><h2>${t.inapp[0]}</h2><p>${t.inapp[1]}</p><a class="btn p" href="intent://levelup-tracker.com/test#Intent;scheme=https;package=com.android.chrome;end">${t.inapp[2]}${ARROW}</a><p class="hint">${t.inapp[3]}</p></section>`;
+  else if (isIOS) h += `<section class="card warn"><h2>${t.ios[0]}</h2><p>${t.ios[1]}</p></section>`;
+  h += `<div class="side"><p class="kick">${t.kick}</p><h1>${t.h1}</h1><div class="intro"><p>${t.lead}</p><p class="free">${t.free}</p></div>${desktop ? `<section class="card deskq"><h2>${t.desk[0]}</h2><p>${t.desk[1]}</p>${QR}</section>` : ''}</div><div class="main">`;
+  h += `<div class="prog">${progress(t)}</div>`;
+  const fin = done.length === 3;
   const dc = DISCORD ? `<section class="card dc"><div class="lbl"><span>${t.dc[0]}</span></div><h2>LEVEL UP Beta</h2><p>${t.dc[1]}</p><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">${t.dc[2]}${ARROW}</a></section>` : '';
-  h += `</div><div class="info${fin ? ' one' : ''}">`;
+  h += `<div class="info${fin ? ' one' : ''}">`;
   if (fin) h += dc;
   if (!fin) h += `<div class="col"><section class="card"><div class="lbl"><span>${t.rulesH}</span></div><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul></section>`
-    + `<section class="card"><div class="lbl"><span>${t.shareH}</span></div><p>${t.shareP}</p>${shareBtn('')}<p class="copied" aria-live="polite"></p></section>${dc}</div>`;
+    + `<section class="card"><div class="lbl"><span>${t.shareH}</span></div><p>${t.shareP}</p>${shareBtn(t, '')}<p class="copied" aria-live="polite"></p></section>${dc}</div>`;
   h += `<section class="card"><div class="lbl"><span>${t.faqH}</span></div>${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   h += '</div></div>';
   h += `<p class="foot">${t.thanks}<br>${t.ask}<a href="mailto:support@levelup-tracker.com">support@levelup-tracker.com</a></p>`;
@@ -193,7 +198,9 @@ async function share(btn) {
 }
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-share]'); if (b) { share(b); return; }
-  const a = e.target.closest('a[data-i]'); if (a) { const i = +a.dataset.i; if (!done.includes(i)) done.push(i); setTimeout(() => { save(); render(); }, 300); }
+  const a = e.target.closest('a[data-i]'); if (a && !done.includes(+a.dataset.i)) { done.push(+a.dataset.i); save();
+    // next task, not now: the clicked link must still be in the page when the browser follows it
+    setTimeout(() => done.length === 3 ? render() : app.querySelector('.prog').innerHTML = progress(T[lang])); }
 });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; S.set('lang', lang); render(); });
 render();
