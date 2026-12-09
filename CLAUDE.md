@@ -1,38 +1,36 @@
-# levelup-tracker.com — сайт LEVEL UP
+# levelup-tracker.com — LEVEL UP website
 
-## Правила работы
-- Отвечать пользователю **по-русски**.
-- Неясно — сначала уточнить. **Любое изменение на сайте:** сначала рассуждать как опытный дизайнер-разработчик сайтов (что продаёт, что мешает скачиванию, телефон, SEO), честно сказать своё мнение, затем **2–3 варианта** с рекомендацией; делать после выбора.
-- Тексты сайта — на трёх языках: украинский, русский, английский.
-- Стиль: тёмный фон, зелёный акцент #1fb846, мягкий белый текст #ededed, вторичный #8f948f (молочный #eadcc6 владельцу не понравился), пиксельный заголовок и метки (Press Start 2P), основной шрифт Manrope. Без эмодзи в интерфейсе.
-- В подвале всегда ссылки на документы. Фраза «Информация на сайте не является публичной офертой» — только в «Условиях использования» (`terms.html`), из подвала убрана по просьбе владельца.
-- LEVEL UP станет платной: место под цены и кнопку покупки — объект `SHOP` в `index.html` (`buy: true`, ссылка, цена).
-- Не коммитить секреты. Владелец в документах — просто «LEVEL UP», почта — support@levelup-tracker.com.
+Instructions for an assistant working in this repo. This repo is public: write nothing here that should not be seen by everyone.
+Service docs (deploy, counter, services, secrets locations, traps): private `../HabitTrackerApp/docs/site/` — read `README.md` there before publishing, deploying the counter or touching tracking.
 
-## Стек
-- Статический сайт без сборки на **GitHub Pages** (репозиторий `Samurai-Alex/levelup-site`, ветка `main`), Jekyll по умолчанию (`_config.yml` скрывает `CLAUDE.md`, `README.md`, `tools/`).
-- Домен в **Cloudflare** (записи DNS only), подтверждён в GitHub, HTTPS включён (Let's Encrypt от GitHub).
-- Почта support@levelup-tracker.com — Cloudflare Email Routing → Gmail пользователя.
+## Working rules
+- Answer the owner in Russian.
+- Unclear → ask first. Any visible change: first reason as an experienced site designer-developer (what sells, what blocks downloads, phone, SEO), give an honest opinion, then 2–3 options with a recommendation; act after the owner picks.
+- Site texts in three languages: Ukrainian, Russian, English.
+- Style: dark background, green accent #1fb846, soft white text #ededed, secondary #8f948f (owner rejected milky #eadcc6), pixel headings and labels (Press Start 2P), body font Manrope. No emoji in the UI.
+- Footer always links the documents. The phrase "information on the site is not a public offer" only in `terms.html` (removed from the footer at the owner's request).
+- Prices and the buy button: object `SHOP` in `index.html`; changed only by the owner's decision.
+- Never commit secrets. In documents the owner is just "LEVEL UP", contact support@levelup-tracker.com.
+- Public pages describe only what the program really does; features marked as private-build only in the app are never mentioned.
 
-## Файлы
-- `index.html` — главная и русская версия (`/`); тексты в JS-объекте `L` (uk/ru/en, плюс `mT`/`mD`/`oT`/`oD` — title, description, соцсети). `uk/index.html` и `en/index.html` — копии с текстами своего языка, руками не править: их, тексты в HTML, hreflang и `sitemap.xml` собирает `node tools/pages.mjs`. Пути в странице — от корня (`/img/…`). Первый визит на `/` — по языку браузера, выбор в переключателе запоминается (`localStorage.lang`).
-- Документы (`about`, `terms`, `privacy`, `contact`, `news`) — отдельная страница на язык: `/about.html` (ru), `/uk/about.html`, `/en/about.html`. Тексты править в источниках `tools/docs/<имя>.html` (три `<article data-l data-desc>`), страницы собирает `node tools/pages.mjs` (`tools/docs.mjs`); сами `about.html` и `uk/`, `en/` руками не править. Общие `docs.css` и `docs.js` (шапка, подвал, переключатель языка — ссылки на ту же страницу; при правке поднять `?v=` в источниках).
-- `img/<язык>/` (ru, uk, en) — снимки программы на демо-данных в валюте языка: `home` (первый экран), `game.mp4`/`game.jpg` (LVL 1, «Закрытый день»), `lvl2`–`lvl4` (разделы LVL), `themes.mp4`/`themes.jpg` (LVL 5: темы по очереди на живом фоне «Level Up», стеклянные карточки, кнопки тем подсвечиваются по времени видео); `img/og.png`. `changes.js` — список изменений для страницы `news.html` («Что нового»; на главной только ссылка с версией и давностью).
-- Главная: первый экран (заголовок, кнопки, плашки), пять разделов LVL (квест-карточка + снимок в зелёной рамке), «А ещё», установка (синее окно Windows — под спойлером), «Кто делает», цены, отзывы, вопросы, финальный призыв. Отзывы: форма всегда открыта в выделенной карточке, ссылка «Отзывы» в меню (решение владельца: свёрнутую форму друзья не находили); при трёх и больше опубликованных отзывах над формой появляется список.
-- `bg.js` — живой фон «Level Up» как в программе (тихий: меньше и бледнее, без волн; пауза в скрытой вкладке, нет при выключенных анимациях); карточки главной — «стекло» поверх него.
-- Страницы под поисковые запросы — 14 на язык: трекер привычек, учёт расходов, 10 готовых наборов привычек (`tools/packs.mjs`), сравнения с Habitica и Notion (`tools/compare.mjs`) (`/trekker-privychek.html`, `/uk/…`, `/en/…`), тексты в `tools/landing.mjs`, собирает `node tools/pages.mjs` (он же кладёт разметку для Google — SoftwareApplication и FAQ — в главную). Только то, что программа реально умеет; функции «лише АНТАРЕС» не упоминать.
-- `CNAME`, `robots.txt`, `sitemap.xml` (с `lastmod` из дат коммитов — собирает `node tools/pages.mjs`), `llms.txt` (справка о программе для ИИ-поисковиков; менять вместе с фактами на сайте).
+## Sources and generated files
+- `index.html` — home page and Russian version; texts in JS object `L` (uk/ru/en, plus `mT`/`mD`/`oT`/`oD` for title, description, social). Paths from the root (`/img/…`). First visit to `/` picks the browser language; the choice is kept in `localStorage.lang`.
+- Doc pages (`about`, `terms`, `privacy`, `contact`, `news`, `delete-data`): edit `tools/docs/<name>.html` (three `<article data-l data-desc>`). Shared `docs.css`, `docs.js` — bump `?v=` in the sources when you change them.
+- Search landing pages: texts in `tools/landing.mjs`, `tools/packs.mjs`, `tools/compare.mjs`.
+- **After any edit of these sources run `node tools/pages.mjs`.** Never hand-edit `uk/`, `en/`, generated doc or landing pages, `sitemap.xml`.
+- `img/<lang>/` — app screenshots and videos on demo data in each language's currency; `changes.js` — "What's new" list; `bg.js` — live background; `llms.txt` — facts for AI search engines, update together with site facts.
 
-## Команды
-- Переснять скриншоты и видео: `node tools/capture.mjs` (Chrome headless, берёт программу из `../HabitTrackerApp/app`; для видео тем нужен системный ffmpeg — `winget install Gyan.FFmpeg`). После съёмки **каждый снимок проверять глазами дизайнера-перфекциониста**: ровные колонки виджетов, видны оба состояния (отмечено / не отмечено), нет обрезанного текста, чужого языка или валюты, всплывающих окон, «минусов» в деньгах; нашёл — поправить демо в скрипте и переснять. Скрипт снимает воскресенье в середине месяца с заданными курсами валют; на время снимка `render()` программы на паузе (иначе 1.11 перерисовывает страницу и возвращает убранные блоки).
-- **После любой правки `index.html`:** `node tools/pages.mjs` (иначе /uk/ и /en/ отстанут).
-- Счётчик скачиваний и воронка (dl.levelup-tracker.com, `tools/counter`): после правки `worker.js` — `node tools/counter/setup.mjs` (запускает владелец: читает токен бота из `%USERPROFILE%\.tauri\feedback.json`), тесты — `node --test tools/counter`. Отчёт в Telegram по понедельникам. Ссылки, которые публикуешь, — с меткой `?s=tg`, `?s=yt` и т.п.
-  - **Счётчик разворачивать только из `main`** (скрипт сам откажет на другой ветке или с незакоммиченными правками в `tools/counter`). Выкат заменяет весь код: развёрнутая боковая ветка затирается следующим выкатом из `main` (так 30.11.2026 пропали `/total` и `/pending` бота). Существенные правки счётчика — сразу слить в `main`, затем выкатывать; мелкие — сливать по команде владельца. Счётчиком пользуется и бот `../levelup-bot` (`/stats`, `/total`, `/pending`).
-- «Что нового» после релиза программы: `node tools/changes.mjs`.
-- После публикации заметных правок: `node tools/indexnow.mjs` (сообщает Bing/Яндексу адреса из sitemap; ключ — файл `b31a….txt` в корне, не удалять).
-- Картинка для соцсетей: команда в шапке `tools/og.html`.
-- Локальный просмотр: сервер этой папки на `http://localhost:8776/`.
-- Публикация: коммит, затем
-  `git -c credential.helper= -c "credential.helper=!'C:/Program Files/GitHub CLI/gh.exe' auth git-credential" push origin main`
-  (обычный `git push` зависает на окне входа). Сайт обновляется примерно за минуту.
-- Если push отклонён: GitHub сам добавляет коммиты с `CNAME` при смене домена — `git fetch`, затем `git rebase origin/main`.
+## Home page layout
+Hero (title, buttons, badges), five LVL sections (quest card + screenshot in a green frame), "And also", install (Windows warning under a spoiler), "Who makes it", prices, reviews (form always open in a highlighted card, "Reviews" in the menu; the list shows above the form from three published reviews), FAQ, final call.
+
+## Screenshots
+`node tools/capture.mjs`. Check every image like a perfectionist designer: aligned widget columns, both states (done / not done) visible, no cut text, no other language or currency, no popups, no negative money. Found something — fix the demo in the script and reshoot.
+
+## Local preview
+Serve this folder on http://localhost:8776/ (`.claude/launch.json`, name `site`).
+
+## Publishing
+Commit in a branch, restore tag before larger changes. Push only on the owner's word, with
+`git -c credential.helper= -c "credential.helper=!'C:/Program Files/GitHub CLI/gh.exe' auth git-credential" push origin main`
+(plain `git push` hangs on a sign-in window). If rejected: `git fetch`, `git rebase origin/main` (GitHub adds its own `CNAME` commits).
+Counter deploy (`tools/counter`) only from `main`, by the owner; tests: `node --test --test-concurrency=6 tools/counter`. Details in the private runbook.
