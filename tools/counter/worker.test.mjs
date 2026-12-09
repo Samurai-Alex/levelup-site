@@ -106,8 +106,8 @@ test('звіт за весь час: окремий заголовок, скач
   assert.match(t, /Скачали: 5\n    с кнопок сайта 3 — это 0% посетителей, остальное — по прямой ссылке/);
   assert.match(t, /Страны: UA 800 · PL 50/);
   assert.match(t, /💻 ПРОГРАММА\n  Установок всего: 2\n  Пользовались за последние 7 дней: 1 · сегодня: 1\n  Открыли один день и бросили: 1 из 2/);
-  assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Опубликовано: 7\n  ⏳ Ждут проверки: 2\n    #8: https:\/\/dl\.levelup-tracker\.com\/rv\?id=8&t=[0-9a-f]{32}\n    #9: https:\/\/dl\.levelup-tracker\.com\/rv\?id=9&t=f{32}/);
-  assert.match(db.prepare('SELECT tok FROM rv WHERE id = 8').get().tok, /^[0-9a-f]{32}$/);
+  assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Опубликовано: 7\n  ⏳ Ждут проверки: 2$/m);
+  assert.doesNotMatch(t, /\/rv\?/);
   assert.doesNotMatch(t, /неделе|Сегодня:/);
 });
 
@@ -140,7 +140,7 @@ test('звіт: за тиждень порожньо, але сьогодні б
   rv(db, D(2), 0); for (let i = 0; i < 4; i++) rv(db, D(30), 1);
   const t = await report(env, 7, false);
   assert.match(t, /\nСегодня: посещения 3 · скачали 1 · отзывы 1\n/);
-  assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Пришло: 1\n  ⏳ Ждут проверки: 1\n    #1: /);
+  assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Пришло: 1\n  ⏳ Ждут проверки: 1$/m);
   assert.match(t, /За неделю посещений не было, только сегодня\./);
 });
 test('звіт: без відвідувань за тиждень, але зі скачуваннями', async () => {
@@ -231,6 +231,21 @@ test('/rv: видалення кнопкою; старе посилання з �
   assert.match(await (await call(req('/rv?id=1&ok=0&key=k'), env)).text(), /устарела/);
   assert.match(await (await call(form({id: 1, t, ok: 0}), env)).text(), /удалён/);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 0);
+});
+test('/rv: бот модерує за id з ключем у заголовку й отримує простий текст; ключ у адресі не діє', async () => {
+  const {db, env} = setup();
+  rv(db, D(0), 0); rv(db, D(0), 0, 'd'.repeat(32));
+  const bot = (o, key = 'k') => new Request('https://dl.x/rv', {method: 'POST', headers: {'x-key': key}, body: new URLSearchParams(o)});
+  assert.match(await (await call(req('/rv?key=k', {method: 'POST', body: new URLSearchParams({id: 1, ok: 1})}), env)).text(), /устарела/);
+  assert.match(await (await call(bot({id: 1, ok: 1}, 'bad'), env)).text(), /устарела/);
+  assert.equal(db.prepare('SELECT ok FROM rv WHERE id = 1').get().ok, 0);
+  const r = await call(bot({id: 1, ok: 1}), env);
+  assert.match(r.headers.get('content-type'), /^text\/plain/);
+  assert.equal(await r.text(), 'Отзыв #1 опубликован.');
+  assert.equal(await (await call(bot({id: 1, ok: 0}), env)).text(), 'Отзыв #1 уже проверен или удалён.');
+  assert.equal(db.prepare('SELECT ok FROM rv WHERE id = 1').get().ok, 1);
+  assert.equal(await (await call(bot({id: 2, ok: 0}), env)).text(), 'Отзыв #2 удалён.');
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 1);
 });
 
 test('звіт: «Первые шаги» — лише установки з дня, коли почали слати кроки; де найбільше втрачаємо', async () => {

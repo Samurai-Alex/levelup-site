@@ -23,8 +23,9 @@ const KYIV = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' });
 export const day = (d = new Date()) => KYIV.format(d);
 
 const same = (a, b) => { if (a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; };
+const keyed = (req, env) => !!env.REPORT_KEY && same(req.headers.get('x-key') || '', env.REPORT_KEY);
 // header for scripts; ?key= stays for opening the report in a browser
-const authed = (req, url, env) => !!env.REPORT_KEY && same(req.headers.get('x-key') || url.searchParams.get('key') || '', env.REPORT_KEY);
+const authed = (req, url, env) => keyed(req, env) || !!env.REPORT_KEY && same(url.searchParams.get('key') || '', env.REPORT_KEY);
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const token = () => hex(crypto.getRandomValues(new Uint8Array(16)));
 
@@ -129,7 +130,7 @@ export async function review(req, env, url, human) {
   const pending = (await env.DB.prepare('SELECT COUNT(*) n FROM rv WHERE ok = 0').first()).n;
   if (pending >= MAX_PENDING || await hits(env, req, 'rv') > MAX_RV_DAY) return Response.json({ ok: false }, { status: 429, ...H });
   const r = await env.DB.prepare('INSERT INTO rv (at, lang, name, stars, text, ok, tok) VALUES (?1, ?2, ?3, ?4, ?5, 0, ?6) RETURNING id, tok').bind(day(), lang, name, stars, text, token()).first();
-  // the review is saved: a Telegram failure must not make the visitor resend it; the weekly report lists every pending review
+  // the review is saved: a Telegram failure must not make the visitor resend it; the bot's /pending lists every pending review
   await deliver(env, `Новый отзыв #${r.id} (${lang}) · ${stars5(stars)}\n${name}:\n${text}\n\nПроверить: ${rvLink(url.origin, r)}`).catch(() => {});
   return Response.json({ ok: true }, H);
 }
@@ -139,19 +140,23 @@ const rvLink = (origin, r) => `${origin}/rv?id=${r.id}&t=${r.tok}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const page = body => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Отзыв</title><body style="font:16px system-ui;max-width:600px;margin:40px auto;padding:0 16px">${body}`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 // GET only shows the review: link previews in Telegram and mail open links, so publishing and deleting need a POST from the buttons.
+// The bot's /pending buttons act by id with the x-key header only (a leaked ?key= link must not moderate) and get plain text for a Telegram toast.
 export async function moderate(req, env, url) {
   const post = req.method === 'POST', f = post ? await req.formData().catch(() => null) : url.searchParams;
+  const bot = post && keyed(req, env), say = bot ? s => new Response(s, { headers: TEXT }) : page;
   const id = +(f && f.get('id')), t = String((f && f.get('t')) || '');
-  const r = id && t && await env.DB.prepare('SELECT id, name, stars, text, tok FROM rv WHERE id = ?1 AND ok = 0').bind(id).first();
-  if (!r || !r.tok || !same(t, r.tok)) return page('Ссылка устарела: отзыв уже проверен или удалён.');
+  const r = id && (bot || t) && await env.DB.prepare('SELECT id, name, stars, text, tok FROM rv WHERE id = ?1 AND ok = 0').bind(id).first();
+  const gone = bot ? `Отзыв #${id} уже проверен или удалён.` : 'Ссылка устарела: отзыв уже проверен или удалён.';
+  if (!r || !bot && !(r.tok && same(t, r.tok))) return say(gone);
   if (!post) return page(`<p><b>${esc(r.name)}</b> · ${stars5(r.stars)}</p><p style="white-space:pre-wrap">${esc(r.text)}</p>
 <form method="post"><input type="hidden" name="id" value="${r.id}"><input type="hidden" name="t" value="${esc(t)}"><button name="ok" value="1">Опубликовать</button> <button name="ok" value="0">Удалить</button></form>`);
   const ok = f.get('ok');
   // ok = 0 and the token again: a second click on the same link must not undo the first
   const sql = ok === '1' ? 'UPDATE rv SET ok = 1, tok = NULL' : ok === '0' ? 'DELETE FROM rv' : '';
-  if (!sql) return page('Не выбрано действие.');
-  if (!(await env.DB.prepare(sql + ' WHERE id = ?1 AND ok = 0 AND tok = ?2').bind(id, r.tok).run()).meta.changes) return page('Ссылка устарела: отзыв уже проверен или удалён.');
-  return page(`Отзыв #${id} ${ok === '1' ? 'опубликован' : 'удалён'}.`);
+  if (!sql) return say('Не выбрано действие.');
+  const q = bot ? env.DB.prepare(sql + ' WHERE id = ?1 AND ok = 0').bind(id) : env.DB.prepare(sql + ' WHERE id = ?1 AND ok = 0 AND tok = ?2').bind(id, r.tok);
+  if (!(await q.run()).meta.changes) return say(gone);
+  return say(`Отзыв #${id} ${ok === '1' ? 'опубликован' : 'удалён'}.`);
 }
 
 const srcName = k => k === 'direct' ? 'прямые заходы' : k.startsWith('src_') ? 'метка ' + k.slice(4) : k.slice(4);
@@ -241,10 +246,7 @@ export async function report(env, days = 7, send = true) {
   }
 
   if (rv.n || rv.w || (ALL && rv.o)) {
-    // pending reviews get a link here too: their Telegram notice may have failed
-    const wait = (await q('SELECT id, tok FROM rv WHERE ok = 0 ORDER BY id LIMIT ?1', TOP).all()).results;
-    for (const r of wait) if (!r.tok) { r.tok = token(); await q('UPDATE rv SET tok = ?1 WHERE id = ?2', r.tok, r.id).run(); }
-    sec('⭐ ОТЗЫВЫ НА САЙТЕ', [ALL ? `Опубликовано: ${rv.o || 0}` : `Пришло: ${rv.n || 0}`, rv.w && `⏳ Ждут проверки: ${rv.w}`, ...wait.map(r => `  #${r.id}: ${rvLink(ORIGIN, r)}`)]);
+    sec('⭐ ОТЗЫВЫ НА САЙТЕ', [ALL ? `Опубликовано: ${rv.o || 0}` : `Пришло: ${rv.n || 0}`, rv.w && `⏳ Ждут проверки: ${rv.w}`]);
   }
   const text = out.join('\n');
   if (send) await deliver(env, text);
