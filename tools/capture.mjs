@@ -5,17 +5,17 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import {SITE, LANGS, THEME_VIDEO} from './site.mjs';
 
-const SITE = path.resolve(import.meta.dirname, '..'), APP = path.resolve(process.env.CAPTURE_APP || path.resolve(SITE, '../HabitTrackerApp/app')), IMG = path.join(SITE, 'img');
+const APP = path.resolve(process.env.CAPTURE_APP || path.resolve(SITE, '../HabitTrackerApp/app')), IMG = path.join(SITE, 'img');
 const FFMPEG = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PAGES = ['home'];
 export const THEMES = ['levelup', 'steel', 'nebula', 'champagne', 'gold'];
 const THEME_BG = Object.fromEntries(THEMES.map(th => [th, ['levelup', th === 'levelup' ? '' : 'acc']]));
 // Same numbers as TH_SEC and TH_FADE in index.html (theme button highlight).
-const THEME_SEC = 2.4, THEME_FADE = 0.6;
+const {sec: THEME_SEC, fade: THEME_FADE} = THEME_VIDEO;
 const FFMPEG_FULL = 'ffmpeg';   // system ffmpeg (winget install Gyan.FFmpeg): Remotion's ffmpeg has no xfade
-const LANGS = ['ru', 'uk', 'en'];
 const W = 1440, H = 900, only = process.argv[2];
 // tools/packs.mjs pack ids -> HP_SETS keys in the app
 const PACK_APP = {student: 'student', freelancer: 'free', sport: 'sport', cushion: 'cushion', morning: 'ritual', sleep: 'sleepWell', weight: 'slim', quit: 'quit', calm: 'calm', focus: 'focus'};

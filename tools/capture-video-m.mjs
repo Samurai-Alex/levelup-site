@@ -5,16 +5,16 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import {SITE, LANGS as ALL_LANGS, THEME_VIDEO} from './site.mjs';
 
-const SITE = path.resolve(import.meta.dirname, '..');
 const APP = path.resolve(process.argv[2]), OUT = path.resolve(process.argv[3] || path.join(SITE, 'img')), only = process.argv[4] === 'all' ? '' : process.argv[4] || '';
-const LANGS = (process.argv[5] || 'ru,uk,en').split(',');
+const LANGS = process.argv[5]?.split(',') || ALL_LANGS;
 const FF = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const FFMPEG_FULL = 'ffmpeg';   // system ffmpeg: xfade is needed
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const THEMES = ['levelup', 'steel', 'nebula', 'champagne', 'gold'];
 const THEME_BG = Object.fromEntries(THEMES.map(th => [th, ['levelup', th === 'levelup' ? '' : 'acc']]));
-const THEME_SEC = 2.4, THEME_FADE = 0.6;
+const {sec: THEME_SEC, fade: THEME_FADE} = THEME_VIDEO;
 const W = +(process.env.PW || 412), H = +(process.env.PH || 892), DPR = +(process.env.DPR || 1.75);
 const OW = +(process.env.OW || 720), OH = +(process.env.OH || 1560);
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';

@@ -2,8 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {buildDocs} from './docs.mjs';
-
-const esc = s => String(s).replace(/[<>&]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;'}[c]));
+import {esc} from './site.mjs';
 
 export function renderNews(site) {
   const ctx = {window: {}};

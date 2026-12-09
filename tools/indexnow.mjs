@@ -2,8 +2,9 @@
 // The key is a public <key>.txt in the site root (the protocol requires it, not a secret).
 import fs from 'node:fs';
 import path from 'node:path';
+import {SITE, ORIGIN} from './site.mjs';
 
-const SITE = path.resolve(import.meta.dirname, '..'), HOST = 'levelup-tracker.com';
+const HOST = new URL(ORIGIN).host;
 const key = fs.readdirSync(SITE).map(f => f.match(/^([0-9a-f]{32})\.txt$/)?.[1]).find(Boolean);
 if (!key) throw new Error('немає файлу ключа <32 hex>.txt у корені сайту');
 const args = process.argv.slice(2);

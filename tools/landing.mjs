@@ -2,17 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {PACKS_LIVE, PACK_URLS, PACK_TEXT} from './packs.mjs';
 import {VS_URLS, VS_TEXT} from './compare.mjs';
+import {ORIGIN, HOME, esc, ANALYTICS, OG_IMAGE, fileVer, docHeader, docFooter} from './site.mjs';
 
-const URL0 = 'https://levelup-tracker.com';
-const HOME = {ru: '/', uk: '/uk/', en: '/en/'};
 export const LANDING = {
   habits: {ru: '/trekker-privychek.html', uk: '/uk/trekker-zvychok.html', en: '/en/habit-tracker.html'},
   money: {ru: '/uchet-rashodov.html', uk: '/uk/oblik-vytrat.html', en: '/en/expense-tracker.html'},
 };
 const UI = {
-  ru: {dl: 'Скачать бесплатно', meta: 'Windows 10 / 11 · без аккаунта · бесплатно в бете', faq: 'Вопросы', more: 'Все возможности LEVEL UP', alt: 'Окно программы LEVEL UP', foot: ['О проекте', 'Конфиденциальность', 'Условия использования', 'Контакты']},
-  uk: {dl: 'Завантажити безкоштовно', meta: 'Windows 10 / 11 · без облікового запису · безкоштовно в беті', faq: 'Питання', more: 'Усі можливості LEVEL UP', alt: 'Вікно програми LEVEL UP', foot: ['Про проєкт', 'Конфіденційність', 'Умови використання', 'Контакти']},
-  en: {dl: 'Download for free', meta: 'Windows 10 / 11 · no account · free during the beta', faq: 'Questions', more: 'Everything LEVEL UP can do', alt: 'The LEVEL UP app window', foot: ['About', 'Privacy', 'Terms of use', 'Contacts']},
+  ru: {dl: 'Скачать бесплатно', meta: 'Windows 10 / 11 · без аккаунта · бесплатно в бете', faq: 'Вопросы', more: 'Все возможности LEVEL UP', alt: 'Окно программы LEVEL UP'},
+  uk: {dl: 'Завантажити безкоштовно', meta: 'Windows 10 / 11 · без облікового запису · безкоштовно в беті', faq: 'Питання', more: 'Усі можливості LEVEL UP', alt: 'Вікно програми LEVEL UP'},
+  en: {dl: 'Download for free', meta: 'Windows 10 / 11 · no account · free during the beta', faq: 'Questions', more: 'Everything LEVEL UP can do', alt: 'The LEVEL UP app window'},
 };
 const C = {
   habits: {
@@ -62,14 +61,14 @@ const C = {
 if (PACKS_LIVE) { Object.assign(LANDING, PACK_URLS); Object.assign(C, PACK_TEXT); }
 Object.assign(LANDING, VS_URLS); Object.assign(C, VS_TEXT);
 
-const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export function buildLanding(site) {
+  const css = `/docs.css?v=${fileVer('docs.css')}`, og = OG_IMAGE();
   for (const [id, P] of Object.entries(LANDING)) for (const l of Object.keys(P)) {
     const T = C[id][l], U = UI[l], home = HOME[l] + '?s=seo';
     const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => { if (!LANDING[k]) throw new Error(`${id}: немає сторінки {${k}}`); return LANDING[k][l]; });
     const table = rows => `<div class="tw"><table>${rows.map((r, i) => `<tr>${r.map((x, j) => i && j ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>`;
     const ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'LEVEL UP', alternateName: 'LEVEL UP Tracker', operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: id === 'money' ? 'FinanceApplication' : 'LifestyleApplication',
-      description: T.d, url: URL0 + P[l], inLanguage: l, image: URL0 + '/img/og.png', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}};
+      description: T.d, url: ORIGIN + P[l], inLanguage: l, image: ORIGIN + '/img/og.png', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}};
     const faq = {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: T.q.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))};
     const html = `<!doctype html>
 <html lang="${l}">
@@ -78,24 +77,22 @@ export function buildLanding(site) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(T.t)}</title>
 <meta name="description" content="${esc(T.d)}">
-<link rel="canonical" href="${URL0}${P[l]}">
-${Object.entries(P).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href="${URL0}${p}">`).join('\n')}
-<meta property="og:title" content="${esc(T.h1)} — LEVEL UP"><meta property="og:description" content="${esc(T.d)}"><meta property="og:image" content="${URL0}/img/og.png?v=3"><meta property="og:url" content="${URL0}${P[l]}">
+<link rel="canonical" href="${ORIGIN}${P[l]}">
+${Object.entries(P).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href="${ORIGIN}${p}">`).join('\n')}
+<meta property="og:title" content="${esc(T.h1)} — LEVEL UP"><meta property="og:description" content="${esc(T.d)}"><meta property="og:image" content="${og}"><meta property="og:url" content="${ORIGIN}${P[l]}">
 <link rel="icon" href="/img/icon.png">
-<link rel="stylesheet" href="/docs.css">
-<style>.lang a{text-decoration:none;font-size:11px;padding:3px 8px;border-radius:7px;color:var(--muted)}.lang a.on{background:var(--acc);color:#04130a;font-weight:700}
-.lead{font-size:17px;color:var(--text)}.shot{display:block;width:100%;height:auto;margin:28px 0 8px;border:1px solid rgba(31,184,70,.45);border-radius:14px}
+<link rel="stylesheet" href="${css}">
+<style>.lead{font-size:17px;color:var(--text)}.shot{display:block;width:100%;height:auto;margin:28px 0 8px;border:1px solid rgba(31,184,70,.45);border-radius:14px}
 .cta{margin:36px 0 0;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
 .cta a.b{display:inline-block;background:var(--acc);color:#04130a;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:12px}.cta p{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .tw{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}tr:first-child th{color:var(--acc);font-size:13px}td{color:var(--muted)}td:nth-of-type(1){color:var(--text)}@media (max-width:600px){table{min-width:0;font-size:12.5px;line-height:1.45}th,td{padding:8px 5px}tr:first-child th{font-size:12px}}
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0}@media (max-width:600px){.logo span{display:inline;font-size:11px;white-space:nowrap}}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(faq)}</script>
-<script defer src="https://analytics.plegoo.com/s.js" data-site="020a5691f9ac"></script>
+${ANALYTICS.head}
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="${HOME[l]}"><img src="/img/icon.png" alt=""><span>LEVEL UP</span></a>
-  <div class="lang">${['uk', 'ru', 'en'].map(k => `<a href="${P[k]}" hreflang="${k}"${k === l ? ' class="on"' : ''}>${k === 'uk' ? 'UA' : k.toUpperCase()}</a>`).join('')}</div></div></header>
+${docHeader(l, k => P[k])}
 <main class="wrap">
 <h1>${esc(T.h1)}</h1>
 <p class="lead">${esc(T.lead)}</p>
@@ -106,8 +103,8 @@ ${T.q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <div class="cta"><a class="b" href="${home}">${esc(U.dl)}</a><p>${esc(U.meta)}</p></div>
 <p><a href="${HOME[l]}">${esc(U.more)}</a></p>
 </main>
-<footer><div class="wrap foot"><span class="cp">© 2026 LEVEL UP</span>${["about", "privacy", "terms", "contact"].map((p, i) => `<a href="${HOME[l]}${p}.html">${U.foot[i]}</a>`).join("")}</div></footer>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bdae1f94f8e42ca974cc4a9470ef2e1"}'></script>
+${docFooter(l)}
+${ANALYTICS.body}
 </body>
 </html>
 `;
