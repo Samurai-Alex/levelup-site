@@ -45,7 +45,7 @@ test('schema: ручна таблиця c без PRIMARY KEY (як у живій
 
 test('schema: старі таблиці без c — дописується лише c, інші дані цілі', async () => {
   const db = new DatabaseSync(':memory:');
-  SCHEMA.filter(s => !/\bc\b \(/.test(s) && !s.includes('FROM c')).forEach(sql => db.exec(sql));
+  SCHEMA.filter(s => !/^(CREATE TABLE IF NOT EXISTS|INSERT INTO) c /.test(s)).forEach(sql => db.exec(sql));
   db.exec("INSERT INTO ev (day, k, n) VALUES ('2026-12-01', 'view_uk', 5)");
   SCHEMA.forEach(sql => db.exec(sql));
   assert.equal(db.prepare('SELECT n FROM ev').get().n, 5);
