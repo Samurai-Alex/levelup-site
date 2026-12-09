@@ -58,10 +58,13 @@ buildDocs(SITE);
 
 // after buildLanding, so the dates see fresh files
 const today = new Date().toISOString().slice(0, 10);
-const git = a => execFileSync('git', ['-C', SITE, ...a], {encoding: 'utf8'}).trim();
+const git = a => execFileSync('git', ['-C', SITE, ...a], {encoding: 'utf8', maxBuffer: 64 << 20});
+// two git calls for all pages: the last commit date of each file, today for files changed since
+const committed = new Map(), dirty = new Set(git(['status', '--porcelain', '--no-renames']).split('\n').map(l => l.slice(3)));
+let date;
+for (const l of git(['log', '--format=%cs', '--name-only']).split('\n')) if (/^\d{4}-\d\d-\d\d$/.test(l)) date = l; else if (l && !committed.has(l)) committed.set(l, date);
 const lm = u => { const f = u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1);
-  let d = today; try { if (!git(['status', '--porcelain', '--', f])) d = git(['log', '-1', '--format=%cs', '--', f]) || today; } catch { }
-  return `<lastmod>${d}</lastmod>`; };
+  return `<lastmod>${dirty.has(f) ? today : committed.get(f) || today}</lastmod>`; };
 const links = Object.entries(PAGES).map(([l, p]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${URL0}${p}"/>`).join('\n');
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
