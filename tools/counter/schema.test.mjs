@@ -1,12 +1,9 @@
-// node --test tools/counter — schema.mjs + worker.js на справжньому SQLite (node:sqlite), а не на заглушці:
-// нова порожня база після SCHEMA має витримати всі запити лічильника (так знайшли, що таблицю c ніхто не створював).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import w, {report} from './worker.js';
 import {SCHEMA} from './schema.mjs';
 
-// мінімальна копія API D1: prepare → bind → run / all / first, batch
 const d1 = db => {
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a),
