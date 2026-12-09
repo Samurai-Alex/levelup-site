@@ -27,23 +27,32 @@ const authed = (req, url, env) => !!env.REPORT_KEY && same(req.headers.get('x-ke
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const token = () => hex(crypto.getRandomValues(new Uint8Array(16)));
 
-// How many times this visitor did k today. The IP is kept only as a hash salted with the day, so it cannot be recovered or linked across days.
+// One IPv6 user owns a whole /64, so only that prefix identifies the visitor.
+export const visitor = ip => {
+  if (!ip.includes(':')) return ip;
+  const [a, b = ''] = ip.toLowerCase().split('::'), head = a ? a.split(':') : [], tail = b ? b.split(':') : [];
+  return [...head, ...Array(8 - head.length - tail.length).fill('0'), ...tail].slice(0, 4).map(g => g.replace(/^0+(?=.)/, '')).join(':');
+};
+// How many times this visitor did k today. The IP is kept only as a hash salted with the secret key and the day, so it cannot be recovered or linked across days.
+// Without the key the salt would be public, so nothing is counted.
 async function hits(env, req, k) {
-  const h = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.REPORT_KEY || ''}|${day()}|${req.headers.get('cf-connecting-ip') || ''}`))).slice(0, 16);
-  return (await env.DB.prepare('INSERT INTO seen (day, h, k, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, h, k) DO UPDATE SET n = n + 1 RETURNING n').bind(day(), h, k).first()).n;
+  if (!env.REPORT_KEY) return Infinity;
+  const d = day(), h = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.REPORT_KEY}|${d}|${visitor(req.headers.get('cf-connecting-ip') || '')}`))).slice(0, 16);
+  return (await env.DB.prepare('INSERT INTO seen (day, h, k, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, h, k) DO UPDATE SET n = n + 1 RETURNING n').bind(d, h, k).first()).n;
 }
-const add = (env, ks) => env.DB.batch(ks.map(k => env.DB.prepare('INSERT INTO ev (day, k, n) VALUES (?1, ?2, 1) ON CONFLICT (day, k) DO UPDATE SET n = n + 1').bind(day(), k)));
+const add = (env, ks) => { const d = day(); return env.DB.batch(ks.map(k => env.DB.prepare('INSERT INTO ev (day, k, n) VALUES (?1, ?2, 1) ON CONFLICT (day, k) DO UPDATE SET n = n + 1').bind(d, k))); };
 const addOnce = async (env, req, ks) => { const fresh = []; for (const k of ks) if (await hits(env, req, k) === 1) fresh.push(k); if (fresh.length) await add(env, fresh); };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), human = !BOT.test(req.headers.get('user-agent') || '');
     if (url.pathname === '/dl') {
-      // HEAD and bots are not counted, so link checkers do not inflate the number
-      if (req.method === 'GET' && human) {
+      // HEAD and bots are not counted, so link checkers do not inflate the number.
+      // Counting runs after the redirect: a database error must never break the download.
+      if (req.method === 'GET' && human) ctx.waitUntil((async () => {
         if (await hits(env, req, 'dl') === 1) await env.DB.prepare('UPDATE c SET n = n + 1 WHERE id = 1').run();
         await addOnce(env, req, ['dl_' + url.searchParams.get('from'), 'dlv_' + url.searchParams.get('v')].filter(x => EV.test(x)));
-      }
+      })().catch(() => {}));
       return Response.redirect(FILE, 302);
     }
     if (url.pathname === '/count') return Response.json({ n: (await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()).n }, { headers: CORS });
@@ -114,9 +123,10 @@ export async function moderate(req, env, url) {
   if (!post) return page(`<p><b>${esc(r.name)}</b> · ${stars5(r.stars)}</p><p style="white-space:pre-wrap">${esc(r.text)}</p>
 <form method="post"><input type="hidden" name="id" value="${r.id}"><input type="hidden" name="t" value="${esc(t)}"><button name="ok" value="1">Опубликовать</button> <button name="ok" value="0">Удалить</button></form>`);
   const ok = f.get('ok');
-  if (ok === '1') await env.DB.prepare('UPDATE rv SET ok = 1, tok = NULL WHERE id = ?1').bind(id).run();
-  else if (ok === '0') await env.DB.prepare('DELETE FROM rv WHERE id = ?1').bind(id).run();
-  else return page('Не выбрано действие.');
+  // ok = 0 and the token again: a second click on the same link must not undo the first
+  const sql = ok === '1' ? 'UPDATE rv SET ok = 1, tok = NULL' : ok === '0' ? 'DELETE FROM rv' : '';
+  if (!sql) return page('Не выбрано действие.');
+  if (!(await env.DB.prepare(sql + ' WHERE id = ?1 AND ok = 0 AND tok = ?2').bind(id, r.tok).run()).meta.changes) return page('Ссылка устарела: отзыв уже проверен или удалён.');
   return page(`Отзыв #${id} ${ok === '1' ? 'опубликован' : 'удалён'}.`);
 }
 

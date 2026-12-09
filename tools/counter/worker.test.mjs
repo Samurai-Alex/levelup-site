@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import w, {report, day, EV, BUTTONS, STAGES} from './worker.js';
-import {d1, fresh} from './testdb.mjs';
+import w, {report, day, visitor, EV, BUTTONS, STAGES} from './worker.js';
+import {d1, fresh, call} from './testdb.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0)';
 const req = (path, {ip = '1.1.1.1', ua = UA, ...o} = {}) => new Request('https://dl.x' + path, {...o, headers: {'user-agent': ua, 'cf-connecting-ip': ip}});
@@ -22,37 +22,55 @@ test('день рахується за Києвом', () => {
 test('/e: лише відомі події + країна при перегляді', async () => {
   const {db, env} = setup(), r = req('/e?k=view_uk,lvl3,evil_key,ref_google,src_tg,view_uk');
   r.cf = {country: 'UA'};
-  assert.equal((await w.fetch(r, env)).status, 204);
+  assert.equal((await call(r, env)).status, 204);
   assert.deepEqual(evKeys(db), ['view_uk', 'lvl3', 'ref_google', 'src_tg', 'cc_UA']);
 });
 
 test('/e: боти не рахуються', async () => {
   const {db, env} = setup();
-  await w.fetch(req('/e?k=view_ru', {ua: 'Googlebot'}), env);
+  await call(req('/e?k=view_ru', {ua: 'Googlebot'}), env);
   assert.deepEqual(evKeys(db), []);
 });
 
 test('/e: той самий відвідувач за день рахується один раз, інший — окремо', async () => {
   const {db, env} = setup();
-  for (const ip of ['1.1.1.1', '1.1.1.1', '2.2.2.2']) await w.fetch(req('/e?k=view_ru', {ip}), env);
+  for (const ip of ['1.1.1.1', '1.1.1.1', '2.2.2.2']) await call(req('/e?k=view_ru', {ip}), env);
   assert.equal(db.prepare("SELECT n FROM ev WHERE k = 'view_ru'").get().n, 2);
   assert.ok(db.prepare('SELECT h FROM seen').all().every(r => !r.h.includes('1.1.1.1')));
 });
 
+test('IPv6: один відвідувач — уся мережа /64', () => {
+  assert.equal(visitor('1.2.3.4'), '1.2.3.4');
+  assert.equal(visitor('2001:db8:0:5::1'), '2001:db8:0:5');
+  assert.equal(visitor('2001:DB8:0000:0005:aaaa::'), visitor('2001:db8:0:5:ffff:1:2:3'));
+  assert.equal(visitor('::1'), '0:0:0:0');
+});
+
+test('без ключа нічого не рахується', async () => {
+  const {db, env} = setup();
+  await call(req('/e?k=view_ru'), {...env, REPORT_KEY: undefined});
+  assert.deepEqual(evKeys(db), []);
+});
+
+test('/dl: помилка бази не ламає завантаження', async () => {
+  const env = {REPORT_KEY: 'k', DB: {prepare() { throw new Error('D1 down'); }}};
+  assert.equal((await call(req('/dl?from=hero'), env)).status, 302);
+});
+
 test('/dl?from=hero&v=src_tg рахує кнопку й джерело, повтор того ж відвідувача — ні', async () => {
   const {db, env} = setup();
-  const r = await w.fetch(req('/dl?from=hero&v=src_tg'), env);
+  const r = await call(req('/dl?from=hero&v=src_tg'), env);
   assert.equal(r.status, 302);
-  await w.fetch(req('/dl?from=hero&v=src_tg'), env);
+  await call(req('/dl?from=hero&v=src_tg'), env);
   assert.deepEqual(evKeys(db), ['dl_hero', 'dlv_src_tg']);
   assert.equal(db.prepare('SELECT n FROM ev WHERE k = ?').get('dl_hero').n, 1);
-  assert.deepEqual(await (await w.fetch(req('/count'), env)).json(), {n: 1});
+  assert.deepEqual(await (await call(req('/count'), env)).json(), {n: 1});
 });
 
 test('scheduled: стирає хеші минулих днів', async () => {
   const {db, env} = setup();
   db.prepare("INSERT INTO seen VALUES ('2000-01-01', 'x', 'dl', 1)").run();
-  await w.fetch(req('/dl?from=hero&v=direct'), env);
+  await call(req('/dl?from=hero&v=direct'), env);
   await w.scheduled({}, env);
   assert.deepEqual(db.prepare('SELECT day FROM seen').all().map(r => r.day), [D(0), D(0), D(0)]);
 });
@@ -105,12 +123,12 @@ test('звіт за весь час: версії за останнім днем
 test('/pending: лише з ключем (у заголовку або в адресі), віддає відгуки на перевірці', async () => {
   const {db, env} = setup();
   rv(db, '2026-11-28', 0); rv(db, '2026-11-29', 1);
-  assert.equal((await w.fetch(req('/pending?key=bad'), env)).status, 404);
-  assert.equal((await w.fetch(req('/pending'), {...env, REPORT_KEY: undefined})).status, 404);
-  const list = await (await w.fetch(req('/pending?key=k'), env)).json();
+  assert.equal((await call(req('/pending?key=bad'), env)).status, 404);
+  assert.equal((await call(req('/pending'), {...env, REPORT_KEY: undefined})).status, 404);
+  const list = await (await call(req('/pending?key=k'), env)).json();
   assert.deepEqual(list.map(r => r.id), [1]);
   const h = new Request('https://dl.x/pending', {headers: {'x-key': 'k'}});
-  assert.equal((await (await w.fetch(h, env)).json()).length, 1);
+  assert.equal((await (await call(h, env)).json()).length, 1);
 });
 
 test('звіт без відвідувань і скачувань — «не было»', async () => {
@@ -143,13 +161,13 @@ test('звіт: розділ «Программа» — активні, нові
 test('/a: пише день лише з правильним номером і версією', async () => {
   const {db, env} = setup();
   for (const q of ['id=abc123def456ghi789jkl012&v=1.9.0', 'id=short&v=1.9.0', 'id=abc123def456ghi789jkl012&v=x', "id=abc123def456ghi789jkl012'--&v=1.9.0"])
-    assert.equal((await w.fetch(req('/a?' + q), env)).status, 204);
+    assert.equal((await call(req('/a?' + q), env)).status, 204);
   assert.deepEqual(db.prepare('SELECT id, v FROM act').all().map(r => ({...r})), [{id: 'abc123def456ghi789jkl012', v: '1.9.0'}]);
 });
 test('/a?s=: перші кроки пишуться лише відомі й лише з правильним номером', async () => {
   const {db, env} = setup();
-  await w.fetch(req('/a?id=abcdefghijklmnop12&v=1.12.0&s=onb,habit,evil,habit'), env);
-  await w.fetch(req('/a?id=bad&v=1.12.0&s=done'), env);
+  await call(req('/a?id=abcdefghijklmnop12&v=1.12.0&s=onb,habit,evil,habit'), env);
+  await call(req('/a?id=bad&v=1.12.0&s=done'), env);
   assert.deepEqual(db.prepare('SELECT e FROM st ORDER BY rowid').all().map(r => r.e), ['onb', 'habit']);
 });
 
@@ -163,7 +181,7 @@ const post = (body, ip) => req('/review', {ip, method: 'POST', body: new URLSear
 const good = {name: 'Ян', stars: '5', text: 'Хорошая программа'};
 test('POST /review: зберігає й надсилає адміну посилання без ключа', async () => {
   const {db, env} = setup(), tenv = {...env, BOT_TOKEN: 't', ADMIN_CHAT: '1'};
-  const sent = await tg(async () => assert.equal((await w.fetch(post({name: ' Оля<b> ', stars: '4', text: 'Нормально работает, нравятся уровни', lang: 'uk'}), tenv)).status, 200));
+  const sent = await tg(async () => assert.equal((await call(post({name: ' Оля<b> ', stars: '4', text: 'Нормально работает, нравятся уровни', lang: 'uk'}), tenv)).status, 200));
   const r = db.prepare('SELECT * FROM rv').get();
   assert.deepEqual([r.lang, r.name, r.stars, r.text, r.ok], ['uk', 'Оляb', 4, 'Нормально работает, нравятся уровни', 0]);
   assert.match(sent[0], /Новый отзыв #1 \(uk\) · ★★★★☆\nОляb:/);
@@ -172,23 +190,23 @@ test('POST /review: зберігає й надсилає адміну посил
 });
 test('POST /review: Telegram не відповів — відгук усе одно прийнято, без помилки для людини', async () => {
   const {db, env} = setup();
-  await tg(async () => assert.equal((await w.fetch(post(good), {...env, BOT_TOKEN: 't', ADMIN_CHAT: '1'})).status, 200), false);
+  await tg(async () => assert.equal((await call(post(good), {...env, BOT_TOKEN: 't', ADMIN_CHAT: '1'})).status, 200), false);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 1);
 });
 test('POST /review: пастка, короткий текст і чужі зірки не проходять', async () => {
   const {db, env} = setup();
-  assert.equal((await w.fetch(post({name: 'Bot', stars: '5', text: 'buy cheap pills now', web: 'x'}), env)).status, 200);
-  assert.equal((await w.fetch(post({name: 'Ян', stars: '5', text: 'ok'}), env)).status, 400);
-  assert.equal((await w.fetch(post({name: 'Ян', stars: '9', text: 'Хорошая программа'}), env)).status, 400);
+  assert.equal((await call(post({name: 'Bot', stars: '5', text: 'buy cheap pills now', web: 'x'}), env)).status, 200);
+  assert.equal((await call(post({name: 'Ян', stars: '5', text: 'ok'}), env)).status, 400);
+  assert.equal((await call(post({name: 'Ян', stars: '9', text: 'Хорошая программа'}), env)).status, 400);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 0);
 });
 test('POST /review: не більше трьох на день з одного адреса й не більше 50 у черзі', async () => {
   const {db, env} = setup();
-  for (let i = 0; i < 3; i++) assert.equal((await w.fetch(post(good, '5.5.5.5'), env)).status, 200);
-  assert.equal((await w.fetch(post(good, '5.5.5.5'), env)).status, 429);
-  assert.equal((await w.fetch(post(good, '6.6.6.6'), env)).status, 200);
+  for (let i = 0; i < 3; i++) assert.equal((await call(post(good, '5.5.5.5'), env)).status, 200);
+  assert.equal((await call(post(good, '5.5.5.5'), env)).status, 429);
+  assert.equal((await call(post(good, '6.6.6.6'), env)).status, 200);
   for (let i = 0; i < 46; i++) rv(db, D(0), 0);
-  assert.equal((await w.fetch(post(good, '7.7.7.7'), env)).status, 429);
+  assert.equal((await call(post(good, '7.7.7.7'), env)).status, 429);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 50);
 });
 
@@ -196,22 +214,22 @@ const form = (o, ip) => req('/rv', {ip, method: 'POST', body: new URLSearchParam
 test('/rv: відкриття посилання нічого не змінює, кнопка — публікує один раз', async () => {
   const {db, env} = setup(), t = 'a'.repeat(32);
   rv(db, D(0), 0, t);
-  const page = await (await w.fetch(req(`/rv?id=1&t=${t}`), env)).text();
+  const page = await (await call(req(`/rv?id=1&t=${t}`), env)).text();
   assert.match(page, /Отличная программа[\s\S]*<form method="post">[\s\S]*Опубликовать[\s\S]*Удалить/);
   assert.equal(db.prepare('SELECT ok FROM rv').get().ok, 0);
-  assert.match(await (await w.fetch(form({id: 1, t: 'b'.repeat(32), ok: 1}), env)).text(), /устарела/);
-  assert.match(await (await w.fetch(form({id: 1, t, ok: 2}), env)).text(), /Не выбрано/);
+  assert.match(await (await call(form({id: 1, t: 'b'.repeat(32), ok: 1}), env)).text(), /устарела/);
+  assert.match(await (await call(form({id: 1, t, ok: 2}), env)).text(), /Не выбрано/);
   assert.equal(db.prepare('SELECT ok FROM rv').get().ok, 0);
-  assert.match(await (await w.fetch(form({id: 1, t, ok: 1}), env)).text(), /опубликован/);
+  assert.match(await (await call(form({id: 1, t, ok: 1}), env)).text(), /опубликован/);
   assert.deepEqual({...db.prepare('SELECT ok, tok FROM rv').get()}, {ok: 1, tok: null});
-  assert.match(await (await w.fetch(form({id: 1, t, ok: 0}), env)).text(), /устарела/);
+  assert.match(await (await call(form({id: 1, t, ok: 0}), env)).text(), /устарела/);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 1);
 });
 test('/rv: видалення кнопкою; старе посилання з ключем більше не діє', async () => {
   const {db, env} = setup(), t = 'c'.repeat(32);
   rv(db, D(0), 0, t);
-  assert.match(await (await w.fetch(req('/rv?id=1&ok=0&key=k'), env)).text(), /устарела/);
-  assert.match(await (await w.fetch(form({id: 1, t, ok: 0}), env)).text(), /удалён/);
+  assert.match(await (await call(req('/rv?id=1&ok=0&key=k'), env)).text(), /устарела/);
+  assert.match(await (await call(form({id: 1, t, ok: 0}), env)).text(), /удалён/);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM rv').get().n, 0);
 });
 

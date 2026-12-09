@@ -8,7 +8,7 @@ import {SCHEMA, COLUMNS, DUPLICATE} from './schema.mjs';
 const DIR = import.meta.dirname, CFG = path.join(os.homedir(), '.tauri', 'feedback.json'), DB = 'levelup-counter';
 // Deploy replaces all counter code: from a side branch it wipes changes made on main.
 // So: main only, with no uncommitted changes in tools/counter.
-const git = a => spawnSync('git', a, {cwd: DIR, encoding: 'utf8'}).stdout.trim();
+const git = a => { const r = spawnSync('git', a, {cwd: DIR, encoding: 'utf8'}); if (r.status !== 0) throw new Error('git не запустився: ' + (r.error?.message || r.stderr)); return r.stdout.trim(); };
 if (git(['branch', '--show-current']) !== 'main') throw new Error('лічильник розгортається лише з гілки main — спершу злийте правки в main');
 if (git(['status', '--porcelain', '--', '.'])) throw new Error('у tools/counter є незбережені зміни — спершу закомітьте їх у main');
 const cfg = JSON.parse(fs.readFileSync(CFG, 'utf8'));
@@ -26,9 +26,9 @@ const run = (args, input) => {
 
 const sqlFile = path.join(os.tmpdir(), 'levelup-counter-schema.sql');
 fs.writeFileSync(sqlFile, SCHEMA.map(s => s + ';').join('\n'));
-try { run(['d1', 'execute', DB, '--remote', '--file', sqlFile]); } finally { fs.rmSync(sqlFile, {force: true}); }
+try { run(['d1', 'execute', DB, '--remote', '-y', '--file', sqlFile]); } finally { fs.rmSync(sqlFile, {force: true}); }
 for (const sql of COLUMNS) {
-  const r = wrangler(['d1', 'execute', DB, '--remote', '--command', sql]);
+  const r = wrangler(['d1', 'execute', DB, '--remote', '-y', '--command', sql]);
   if (r.status !== 0 && !DUPLICATE.test(r.stderr + r.stdout)) throw new Error(`wrangler d1: ${(r.stderr || r.stdout).slice(-600)}`);
 }
 console.log('D1: схема актуальна');

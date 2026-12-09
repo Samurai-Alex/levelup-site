@@ -1,14 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import w from './worker.js';
 import {SCHEMA} from './schema.mjs';
-import {d1, fresh, migrate} from './testdb.mjs';
+import {d1, fresh, migrate, call} from './testdb.mjs';
 
-const get = (env, path, ip = '1.1.1.1') => w.fetch(new Request('https://dl.x' + path, {headers: {'user-agent': 'Mozilla/5.0 (Windows NT 10.0)', 'cf-connecting-ip': ip}}), env);
+const get = (env, path, ip = '1.1.1.1') => call(new Request('https://dl.x' + path, {headers: {'user-agent': 'Mozilla/5.0 (Windows NT 10.0)', 'cf-connecting-ip': ip}}), env);
 
 test('schema: нова база одразу рахує скачування (таблиця c з рядком id = 1)', async () => {
-  const env = {DB: d1(fresh())};
+  const env = {DB: d1(fresh()), REPORT_KEY: 'k'};
   assert.equal((await get(env, '/dl?from=hero&v=direct', '1.1.1.1')).status, 302);
   assert.equal((await get(env, '/dl?from=hero&v=direct', '2.2.2.2')).status, 302);
   assert.deepEqual(await (await get(env, '/count')).json(), {n: 2});
