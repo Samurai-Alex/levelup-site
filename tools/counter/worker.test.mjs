@@ -259,3 +259,24 @@ test('сторінка шле лише події, які знає лічиль�
   assert.deepEqual(secs, STAGES.map(([k]) => k));
   for (const [, k] of html.matchAll(/ev\.add\('(\w+)'\)/g)) assert.match(k, EV);
 });
+
+test('/ver: версії й розміри з маніфестів оновлення, кеш на годину, збій GitHub — 502', async () => {
+  const REL = 'https://github.com/x/releases/download/levelup/', files = {
+    'https://api.github.com/repos/Samurai-Alex/habit-tracker-updates/releases/tags/levelup': {assets: [
+      {name: 'latest.json', browser_download_url: REL + 'latest.json'}, {name: 'android.json', browser_download_url: REL + 'android.json'},
+      {name: 'Level-Up-setup.exe', size: 6232438, updated_at: '2026-12-08T11:32:56Z'}, {name: 'Level-Up.apk', size: 10892701, updated_at: '2026-12-08T12:12:11Z'}]},
+    [REL + 'latest.json']: {version: '1.12.5'}, [REL + 'android.json']: {version: '1.12.6'}};
+  const store = new Map(), calls = [], f0 = globalThis.fetch, c0 = globalThis.caches;
+  globalThis.caches = {default: {match: async k => store.get(k.url)?.clone(), put: async (k, r) => { store.set(k.url, r); }}};
+  globalThis.fetch = async u => { calls.push(u); return files[u] ? Response.json(files[u]) : new Response('', {status: 404}); };
+  try {
+    const {env} = setup(), r = await call(req('/ver'), env);
+    assert.equal(r.headers.get('cache-control'), 'public, max-age=3600');
+    assert.deepEqual(await r.json(), {pc: {v: '1.12.5', size: 6232438, at: '2026-12-08T11:32:56Z'}, apk: {v: '1.12.6', size: 10892701, at: '2026-12-08T12:12:11Z'}});
+    await call(req('/ver'), env);
+    assert.equal(calls.length, 3);
+    store.clear(); delete files[REL + 'android.json'];
+    assert.equal((await call(req('/ver'), env)).status, 502);
+    assert.equal(store.size, 0);
+  } finally { globalThis.fetch = f0; globalThis.caches = c0; }
+});

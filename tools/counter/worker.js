@@ -1,4 +1,5 @@
-const FILE = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/download/levelup/Level-Up-setup.exe';
+const REPO = 'Samurai-Alex/habit-tracker-updates', FILE = `https://github.com/${REPO}/releases/download/levelup/Level-Up-setup.exe`;
+const RELEASE = `https://api.github.com/repos/${REPO}/releases/tags/levelup`, VER_TTL = 3600;
 const ORIGIN = 'https://dl.levelup-tracker.com';
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|lighthouse/i;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' };
@@ -55,6 +56,7 @@ export default {
       })().catch(() => {}));
       return Response.redirect(FILE, 302);
     }
+    if (url.pathname === '/ver') return ver(ctx);
     if (url.pathname === '/count') return Response.json({ n: (await env.DB.prepare('SELECT n FROM c WHERE id = 1').first()).n }, { headers: CORS });
     if (url.pathname === '/report' && authed(req, url, env)) return new Response(await report(env, url.searchParams.get('all') === '1' ? 0 : 7, url.searchParams.get('send') !== '0'), { headers: TEXT });
     if (url.pathname === '/e') {
@@ -92,6 +94,25 @@ export default {
     await report(env);
   },
 };
+
+// Versions and sizes for the site, read from the update manifests: the levelup tag is reused, so the release itself has no reliable version or date.
+// Cached for an hour, so visitors never hit the GitHub API limit.
+export async function release() {
+  const gh = async u => { const r = await fetch(u, { headers: { 'user-agent': 'levelup-counter', accept: 'application/json' } }); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
+  const rel = await gh(RELEASE), asset = n => rel.assets.find(a => a.name === n) || {};
+  const [pc, apk] = await Promise.all(['latest.json', 'android.json'].map(n => gh(asset(n).browser_download_url)));
+  const info = (v, a) => ({ v, size: a.size, at: a.updated_at });
+  return { pc: info(pc.version, asset('Level-Up-setup.exe')), apk: info(apk.version, asset('Level-Up.apk')) };
+}
+async function ver(ctx) {
+  const key = new Request(ORIGIN + '/ver'), hit = await caches.default.match(key);
+  if (hit) return hit;
+  const data = await release().catch(() => null);
+  if (!data) return Response.json(null, { status: 502, headers: CORS });
+  const r = Response.json(data, { headers: { ...CORS, 'Cache-Control': 'public, max-age=' + VER_TTL } });
+  ctx.waitUntil(caches.default.put(key, r.clone()));
+  return r;
+}
 
 // urlencoded form: no CORS preflight
 // Honeypot: hidden field web, humans leave it empty.

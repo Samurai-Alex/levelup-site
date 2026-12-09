@@ -230,7 +230,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
     <a class="btn apk" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.77 0-3.43.39-4.92 1.06L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span data-i="dlA">Завантажити для Android</span></a>
   </div>
   <p class="mhint" data-i="mobHint" hidden>Версії для iPhone поки немає. Надішли посилання собі й відкрий на компʼютері.</p>
-  <div class="meta"><span data-i="req">Windows 10 / 11 · Android 7+ · безкоштовно</span> · <span id="ver">1.6</span></div>
+  <div class="meta"><span data-i="req">Windows 10 / 11 · Android 7+ · безкоштовно</span><span id="ver"></span></div>
   <div class="dlc" id="dlc" hidden><span data-i="dlCount">Завантажень</span><b>0</b></div>
   <ul class="trust">
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6M3 3l18 18"/></svg><span data-i="tr1">Без облікового запису</span></li>
@@ -440,12 +440,10 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 
 <dialog id="lb" aria-label="Screenshot"><div class="lbx"></div><button aria-label="Close">×</button></dialog>
 <script>
-// Installer link and version come from the GitHub release the app updates from.
-const REPO = 'Samurai-Alex/habit-tracker-updates', DL = `https://github.com/${REPO}/releases/download/levelup/Level-Up-setup.exe`;
-// Downloads go through the counter (tools/counter): /dl counts and redirects to the same installer.
+// Downloads go through the counter (tools/counter): /dl counts and redirects to the installer of the GitHub release the app updates from.
 // Separate from the Google Play build; replace the file with every phone release.
-const APK = `https://github.com/${REPO}/releases/download/levelup/Level-Up.apk`;
-const CNT = {e: 'https://dl.levelup-tracker.com/e?k=', dl: 'https://dl.levelup-tracker.com/dl?from=', reviews: 'https://dl.levelup-tracker.com/reviews', review: 'https://dl.levelup-tracker.com/review', count: 'https://dl.levelup-tracker.com/count'};
+const APK = 'https://github.com/Samurai-Alex/habit-tracker-updates/releases/download/levelup/Level-Up.apk';
+const CNT = Object.fromEntries(Object.entries({e: 'e?k=', dl: 'dl?from=', reviews: 'reviews', review: 'review', count: 'count', ver: 'ver'}).map(([k, p]) => [k, 'https://dl.levelup-tracker.com/' + p]));
 const SHOP = {buy: false, url: '', price: ''};
 const L = {
 uk: {fProj:'Проєкт', fUse:'Корисне', fVsH:'LEVEL UP чи Habitica', fVsN:'LEVEL UP чи Notion', rvAsk:'Постав оцінку й напиши пару рядків. Це допоможе іншим вирішити.', stMore:'Ще 6 наборів', stK:'Готові набори', stH:'Почни з набору під свою ціль', stP:'Набір обирається одним натисканням, зайве можна зняти.', st1:'Студент', st1d:'Англійська · 5 нових слів · Читання 20 хв · +4', st2:'Фрилансер', st2d:'Спланувати день · Записати думки · Прогулянка надворі · +3', st3:'Спорт і форма', st3d:'Тренування · Пробіжка · Прогулянка надворі · +4', st4:'Фінансова подушка', st4d:'Облік витрат · Без імпульсивних покупок · Відкласти гроші', st5:'Ранковий ритуал', st5d:'Ранній підйом · Пити воду · Зарядка · +3', st6:'Здоровий сон', st6d:'Лягти до 23:00 · Сон 8 годин · Без телефону перед сном · +3', st7:'Схуднення', st7d:'Без цукру · Пити воду · 10 000 кроків · +4', st8:'Без шкідливих звичок', st8d:'Не палити · Без алкоголю · Без енергетиків · +2', st9:'Спокій і баланс', st9d:'Медитація 10 хв · Записати думки · 3 вдячності · +3', st10:'Продуктивність', st10d:'Спланувати день · Глибока робота 1 год · Соцмережі до 30 хв · +2', nFeat:'Можливості', nInst:'Як встановити', nPrice:'Ціни', nFaq:'Питання', inK:'3 кроки', faqK:'FAQ', dlShort:'Завантажити', dlCount:'Завантажень', beta:'Бета: безкоштовно', a11d:'Як будь-яку іншу: Параметри Windows → Програми → LEVEL UP → Видалити. Автокопії у твоїй папці (наприклад, в OneDrive) залишаються.', a11:'Як видалити програму?', a10d:'Поки ні. Але почати швидко: готові звички додаються за хвилину, а витрати записуються однією фразою («кава 80») або, з ШІ, за фото чека.', a10:'Чи можна перенести дані з Excel або іншого трекера?', a9d:'Вони залишаються в тебе й перейдуть у повну версію як є.', a9:'Що буде з моїми записами після бети?', a8d:'Windows так зустрічає будь-яку нову програму без платного цифрового підпису. Це не означає, що в ній вірус.', a8:'Чому Windows попереджає і чи це безпечно?', q4:'Без підписки й продовжень', mobHint:'Версії для iPhone поки немає. Надішли посилання собі й відкрий на компʼютері.', kick:'Трекер звичок і бюджету', altHome:'Головний екран LEVEL UP: звички на сьогодні, спорт, капітал, доходи й витрати, рівень гравця', altL2:'Розділ «Здоровʼя» в LEVEL UP: сон, вода, кава, настрій і звʼязки між ними', altL2b:'Розділ «Спорт» у LEVEL UP: тренування, кроки й кілометри за тиждень', altL3:'Бюджет у LEVEL UP: доходи й витрати за категоріями та ліміти на місяць', altL3b:'Капітал у LEVEL UP: усі гроші й зростання по місяцях', altL4:'Швидкий ввід у LEVEL UP: одна фраза розкладається на витрату, тренування й звичку',
@@ -697,13 +695,11 @@ document.querySelectorAll('.qc').forEach(q => qo.observe(q));
 function showPrivacy() { const d = document.getElementById('privacy'); d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'center'}); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); }
 document.querySelectorAll('a[href="#privacy"]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#privacy'); showPrivacy(); });
 if (location.hash === '#privacy') setTimeout(showPrivacy, 300);
-fetch(`https://api.github.com/repos/${REPO}/releases/tags/levelup`).then(r => r.json()).then(r => {
-  // Android: size and date of the APK; the release notes carry the PC version, so it is hidden on phones
-  const ap = document.documentElement.classList.contains('andr'), v = !ap && (r.body || '').match(/\d+\.\d+\.\d+/), a = (r.assets || []).find(x => (ap ? /\.apk$/i : /setup\.exe$/i).test(x.name));
-  document.getElementById('ver').textContent = [v && 'v' + v[0], a && `${(a.size / 1048576).toFixed(1)} MB`].filter(Boolean).join(' · ');
-  // installer upload date: the levelup tag is reused, so the release date is wrong
-  const d = a && Math.round((Date.now() - Date.parse(a.updated_at)) / 864e5);
-  if ((v || ap) && d >= 0) document.getElementById('nwAgo').textContent = ` · ${v ? `v${v[0]}, ` : ''}${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
+// the counter reads versions from the update manifests; a phone gets the APK's
+fetch(CNT.ver).then(r => r.json()).then(({pc, apk}) => {
+  const x = document.documentElement.classList.contains('andr') ? apk : pc, d = Math.round((Date.now() - Date.parse(x.at)) / 864e5);
+  document.getElementById('ver').textContent = ` · v${x.v} · ${(x.size / 2 ** 20).toFixed(1)} MB`;
+  if (d >= 0) document.getElementById('nwAgo').textContent = ` · v${x.v}, ${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
 }).catch(() => {});
 // shown from 300 downloads: a small number puts people off
 fetch(CNT.count).then(r => r.json()).then(({n}) => {
