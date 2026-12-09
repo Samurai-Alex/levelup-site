@@ -34,6 +34,15 @@ test('schema: повторний запуск не скидає число й н
   assert.deepEqual(db.prepare('SELECT id, n FROM c').all().map(r => ({...r})), [{id: 1, n: 41}]);
 });
 
+test('schema: ручна таблиця c без PRIMARY KEY (як у живій базі) — число не скидається, рядок не дублюється', async () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE c (id INTEGER, n INTEGER)');
+  db.exec('INSERT INTO c VALUES (1, 41)');
+  SCHEMA.forEach(sql => db.exec(sql));
+  SCHEMA.forEach(sql => db.exec(sql));
+  assert.deepEqual(db.prepare('SELECT id, n FROM c').all().map(r => ({...r})), [{id: 1, n: 41}]);
+});
+
 test('schema: старі таблиці без c — дописується лише c, інші дані цілі', async () => {
   const db = new DatabaseSync(':memory:');
   SCHEMA.filter(s => !/\bc\b \(/.test(s) && !s.includes('FROM c')).forEach(sql => db.exec(sql));
