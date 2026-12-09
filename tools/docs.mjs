@@ -1,11 +1,7 @@
-// Документи (про проєкт, умови, конфіденційність, контакти, «Що нового») — окрема сторінка на кожну мову,
-// щоб пошуковик бачив українську й англійську версії: /about.html (ru), /uk/about.html, /en/about.html.
-// Джерела — tools/docs/<назва>.html: голова російською і три статті <article data-l="…" data-desc="опис для пошуку">.
-// Правити тексти там, потім `node tools/pages.mjs` (його викликають і news.mjs / changes.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const DOC_NAMES = ['about', 'terms', 'privacy', 'contact', 'news', 'delete-data'];   // delete-data — для Google Play: як видалити дані
+export const DOC_NAMES = ['about', 'terms', 'privacy', 'contact', 'news', 'delete-data'];
 const URL0 = 'https://levelup-tracker.com', HOME = {ru: '/', uk: '/uk/', en: '/en/'}, LOCALE = {ru: 'ru_RU', uk: 'uk_UA', en: 'en_US'};
 export const docUrl = (l, d) => HOME[l] + d + '.html';
 const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -19,7 +15,6 @@ export function buildDocs(site, names = DOC_NAMES) {
     for (const l of Object.keys(HOME)) {
       const h1 = (arts[l].all.match(/<h1>([^<]*)<\/h1>/) || [])[1];
       if (!h1) throw new Error(`${d}.html (${l}): немає <h1>`);
-      // ru — заголовок із джерела, інші мови — «<h1> — LEVEL UP»
       const title = l === 'ru' ? src.match(/<title>([^<]*)<\/title>/)[1] : `${h1} — LEVEL UP`, desc = arts[l].desc, url = URL0 + docUrl(l, d);
       const head = [`<link rel="canonical" href="${url}">`,
         ...Object.keys(HOME).map(k => `<link rel="alternate" hreflang="${k}" href="${URL0 + docUrl(k, d)}">`),
@@ -35,7 +30,7 @@ export function buildDocs(site, names = DOC_NAMES) {
         .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
         .replace(/(<meta name="description" content=")[^"]*/, (m, a) => a + esc(desc))
         .replace(/<link rel="canonical"[^\n]*/, () => head)
-        .replace(/(href|src)="(img\/|docs\.)/g, '$1="/$2')   // шляхи від кореня: сторінка лежить і в /uk/, /en/
+        .replace(/(href|src)="(img\/|docs\.)/g, '$1="/$2')   // root paths: the page also lives in /uk/ and /en/
         .replace(/href="\.\/"/g, `href="${HOME[l]}"`)
         .replace(/href="(\w+)\.html"/g, (m, f) => DOC_NAMES.includes(f) ? `href="${docUrl(l, f)}"` : m)
         .replace(/\n{3,}/g, '\n\n');

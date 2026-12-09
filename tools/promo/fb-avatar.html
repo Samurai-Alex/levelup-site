@@ -1,6 +1,5 @@
 <!doctype html>
-<!-- Аватар профілю Facebook у стилі програми (1080×1080, Facebook обрізає колом). Портрет — level-up-promo/public/avatar/face.png, його сірий фон прибирається заливкою від країв:
-     "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=1080,1080 --virtual-time-budget=3000 --screenshot="%CD%/tools/promo/img/fb-avatar.png" "file:///%CD%/tools/promo/fb-avatar.html"   (з кореня сайту) -->
+<!-- Facebook avatar (crops to a circle); portrait from level-up-promo/public/avatar/face.png. Render from the site root: "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=1080,1080 --virtual-time-budget=3000 --screenshot="%CD%/tools/promo/img/fb-avatar.png" "file:///%CD%/tools/promo/fb-avatar.html" -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:P;src:url(../../fonts/press-start-2p-latin-400-normal.woff2)}
@@ -10,7 +9,6 @@ canvas{position:absolute;left:0;top:0}
 <canvas id="c" width="1080" height="1080"></canvas>
 <script>
 const c = document.getElementById('c'), x = c.getContext('2d');
-// фон: тёмный, сетка и зелёное свечение за головой — как в программе и на фоне профиля
 x.fillStyle = '#050605'; x.fillRect(0, 0, 1080, 1080);
 x.strokeStyle = 'rgba(31,184,70,.07)'; x.lineWidth = 1;
 for (let i = 0; i <= 1080; i += 40) { x.beginPath(); x.moveTo(i + .5, 0); x.lineTo(i + .5, 1080); x.moveTo(0, i + .5); x.lineTo(1080, i + .5); x.stroke(); }
@@ -22,11 +20,11 @@ im.onload = () => {
   const t = document.createElement('canvas'); t.width = t.height = 1024;
   const tx = t.getContext('2d'); tx.drawImage(im, 0, 0);
   const d = tx.getImageData(0, 0, 1024, 1024), p = d.data, W = 1024;
-  // заливка от краёв: убираем всё, что связано с краем и близко по цвету к соседу (фон — плавный градиент)
+  // flood fill from the edges: remove what touches the edge and is close in color to its neighbour (the background is a soft gradient)
   const seen = new Uint8Array(W * W), st = [];
   for (let i = 0; i < W; i++) st.push(i, (W - 1) * W + i, i * W, i * W + W - 1);
   const near = (a, b) => Math.abs(p[a*4]-p[b*4]) + Math.abs(p[a*4+1]-p[b*4+1]) + Math.abs(p[a*4+2]-p[b*4+2]) < 18;
-  const bgLike = a => p[a*4] > 35 && p[a*4] < 110 && p[a*4+2] > p[a*4] + 6; // синевато-серый фон
+  const bgLike = a => p[a*4] > 35 && p[a*4] < 110 && p[a*4+2] > p[a*4] + 6;
   st.forEach(i => seen[i] = 1);
   while (st.length) {
     const i = st.pop(); p[i*4+3] = 0;

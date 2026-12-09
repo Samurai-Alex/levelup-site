@@ -1,9 +1,6 @@
-// Живий фон «Level Up» як у програмі (HabitTrackerApp/app/js/bgfx.js, levelup): кристали досвіду, частина з «+XP», і пил піднімаються вгору.
-// На сайті тихіший: без хвиль, менше й блідіше; на телефоні ще вдвічі менше. Стартує після завантаження сторінки,
-// на паузі, коли вкладка схована; кому в системі вимкнено анімації — фону немає.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const PAL = [['#ffffff', 4, 1], ['#1fb846', 3, 1], ['#4cc9f0', 2, 1.08], ['#a970ff', 1.5, 1.18], ['#ffcf5a', 1.2, 1.3]];   // колір, вага, яскравість — як BG_LV у програмі
+  const PAL = [['#ffffff', 4, 1], ['#1fb846', 3, 1], ['#4cc9f0', 2, 1.08], ['#a970ff', 1.5, 1.18], ['#ffcf5a', 1.2, 1.3]];   // must match BG_LV in the app (app/js/bgfx.js)
   const DIM = .5, phone = matchMedia('(max-width: 700px)').matches, DEN = phone ? .2 : .4;
   const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), rgba = (c, a) => `rgba(${rgb(c)},${a})`;
   const tint = (c, k) => '#' + rgb(c).map(v => Math.round(v + (255 - v) * k).toString(16).padStart(2, '0')).join('');
@@ -14,7 +11,7 @@
     cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none';
     document.body.prepend(cv);
     const g = cv.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2), fs = Math.round(11 * k), sum = PAL.reduce((s, x) => s + x[1], 0);
-    // кристал і «+XP» малюються один раз — кадр лише копіює їх
+    // crystal and +XP are drawn once; each frame only copies them
     const look = PAL.map(([c, , r]) => { const S = 64, gem = off(S, S), a = gem.getContext('2d'), m = S / 2, gw = S * .2, gh = S * .3;
       const glow = a.createRadialGradient(m, m, 0, m, m, m); glow.addColorStop(0, rgba(c, .45)); glow.addColorStop(.35, rgba(c, .12)); glow.addColorStop(1, rgba(c, 0));
       a.fillStyle = glow; a.fillRect(0, 0, S, S);
@@ -31,7 +28,7 @@
     const size = () => { w = cv.width = Math.round(innerWidth * k); h = cv.height = Math.round(innerHeight * k);
       m = Array.from({length: Math.round(50 * DEN)}, () => mk(true)); d = Array.from({length: Math.round(140 * DEN)}, () => ({x: Math.random() * w, y: Math.random() * h, r: .6 + Math.random() * 1.1, v: 3 + Math.random() * 8, ph: Math.random() * 6.28, ci: pick()})); };
     size();
-    let rw; addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(() => { if (Math.abs(innerWidth * k - w) > 2) size(); }, 200); });   // на телефоні висота «стрибає» від панелі адреси — перебудова лише при зміні ширини
+    let rw; addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(() => { if (Math.abs(innerWidth * k - w) > 2) size(); }, 200); });   // on phones the height jumps with the address bar: rebuild only when the width changes
     let last = 0, raf = 0;
     const frame = t => { const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; g.clearRect(0, 0, w, h);
       for (const p of d) { p.y -= p.v * k * dt; p.ph += dt * 2; if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
@@ -45,7 +42,7 @@
     const run = () => { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(frame); };
     document.addEventListener('visibilitychange', run); run();
   }
-  // після завантаження сторінки й у вільну хвилину — фон не заважає першому екрану
+  // after load and in idle time, so the background does not slow the first screen
   const go = () => (window.requestIdleCallback || setTimeout)(start, {timeout: 1500});
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();

@@ -1,8 +1,5 @@
-// Портретні відео для мобільної головної сайту: game / themes у телефонному інтерфейсі програми (IS_PHONE за Android UA).
-//   node tools/capture-video-m.mjs <папка app> [папка виходу, типово img] [game|themes|all] [ru,uk,en]
-//   Програма — з git archive <гілка> app у тимчасову папку (робочу копію HabitTrackerApp не чіпаємо). Екран 412×892 CSS при DPR 1.75 → 720×1560.
-//   Вихід: img/<мова>/game-m.mp4|jpg, themes-m.mp4|jpg
-// Сценарій той самий, що в levelup-site/tools/capture.mjs (game — три галочки й новий рівень; themes — 5 тем по колу з напливом).
+// node tools/capture-video-m.mjs <app dir> [out dir, default img] [game|themes|all] [ru,uk,en]
+// Same scenario as tools/capture.mjs.
 import {spawn, execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -12,13 +9,12 @@ import path from 'node:path';
 const SITE = path.resolve(import.meta.dirname, '..');
 const APP = path.resolve(process.argv[2]), OUT = path.resolve(process.argv[3] || path.join(SITE, 'img')), only = process.argv[4] === 'all' ? '' : process.argv[4] || '';
 const LANGS = (process.argv[5] || 'ru,uk,en').split(',');
-const FF = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');   // ffmpeg з Remotion
-const FFMPEG_FULL = 'ffmpeg';   // системний: потрібен xfade
+const FF = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
+const FFMPEG_FULL = 'ffmpeg';   // system ffmpeg: xfade is needed
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const THEMES = ['levelup', 'steel', 'nebula', 'champagne', 'gold'];
 const THEME_BG = Object.fromEntries(THEMES.map(th => [th, ['levelup', th === 'levelup' ? '' : 'acc']]));
 const THEME_SEC = 2.4, THEME_FADE = 0.6;
-// екран телефона (CSS-пікселі) і щільність; вихідний розмір відео — OW×OH
 const W = +(process.env.PW || 412), H = +(process.env.PH || 892), DPR = +(process.env.DPR || 1.75);
 const OW = +(process.env.OW || 720), OH = +(process.env.OH || 1560);
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
@@ -57,7 +53,7 @@ const record = () => {
     stop: async () => { await cmd('Page.stopScreencast'); delete on['Page.screencastFrame'];
       fs.writeFileSync(path.join(dir, 'list.txt'), frames.map((x, i) => `file '${x.f.replace(/\\/g, '/')}'\nduration ${((frames[i + 1]?.t ?? x.t + 0.04) - x.t).toFixed(3)}`).join('\n') + `\nfile '${frames.at(-1).f.replace(/\\/g, '/')}'\n`); }};
 };
-// -aspect OW:OH — квадратний піксель: 721×1561 → 720×1560 інакше дає SAR 1339:1338, і браузер бачить ширину 721 (у ffmpeg Remotion немає фільтра setsar)
+// -aspect OW:OH keeps square pixels: 721x1561 -> 720x1560 otherwise gives SAR 1339:1338 and browsers see width 721 (Remotion's ffmpeg has no setsar)
 const SCALE = `scale=${OW}:${OH}:flags=lanczos`;
 
 try {
@@ -82,7 +78,7 @@ try {
       { const xi = xpInfo(); S.xpKeep = (+S.xpKeep || 0) + 50 + 59 - xi.xp; }
       save(); document.documentElement.classList.remove('noxp'); UI.page = 'home'; render({nav: true}); window.scrollTo(0, 0); 1`);
     await sleep(3500);
-    // невідмічена звичка в «Сьогодні»: якщо нижче екрана — прокручуємо, щоб і вона, і шкала рівня були видні
+    // if the unchecked habit is below the screen, scroll so it and the level bar are both visible
     const target = () => ev(`(() => { const b = [...document.querySelectorAll('#page .tdw [data-act="toggle"]')].find(x => !x.classList.contains('on')); if (!b) return null; const r = b.getBoundingClientRect(); return [r.left + Math.min(20, r.width / 2), r.top + r.height / 2]; })()`);
     const rec = record(); await rec.start(); await sleep(1200);
     const t0 = rec.frames.at(-1)?.t ?? 0;

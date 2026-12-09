@@ -1,6 +1,3 @@
-// Сторінки порівняння «LEVEL UP чи Habitica / Notion» — під запити «аналог Habitica», «трекер звичок у Notion».
-// Чесно: що вміє кожна і кому що краще. Про LEVEL UP — лише те, що програма справді вміє (без функцій «лише АНТАРЕС»).
-// Про конкурентів — лише загальновідоме (листопад 2026); змінилося в них — поправити тут.
 export const VS_URLS = {
   habitica: {ru: '/levelup-ili-habitica.html', uk: '/uk/levelup-chy-habitica.html', en: '/en/levelup-vs-habitica.html'},
   notion: {ru: '/levelup-ili-notion.html', uk: '/uk/levelup-chy-notion.html', en: '/en/levelup-vs-notion.html'},

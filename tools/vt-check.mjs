@@ -1,7 +1,4 @@
-// Проверка установщика LEVEL UP на VirusTotal (раз в день и после каждого релиза).
-// node tools/vt-check.mjs  — берёт текущий установщик из релиза GitHub, при необходимости загружает его на VT
-// или просит пересканировать (если последний скан старше суток), печатает итог и пишет .claude/vt-state.json.
-// Ключ — пользовательская переменная Windows VT_API_KEY; в вывод и файлы не попадает.
+// The key is the Windows user variable VT_API_KEY; it never goes to output or files.
 import {execSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,7 +25,6 @@ const st = old.hash === hash ? old : {hash, version, firstSeen: new Date().toISO
 
 let r = await vt(`/files/${hash}`);
 if (r.status === 404) {
-  // На VT файла нет — загружаем сами
   const bin = await (await fetch(asset.browser_download_url)).arrayBuffer();
   const fd = new FormData(); fd.append('file', new Blob([bin]), FILE);
   const up = await vt('/files', {method: 'POST', body: fd});
@@ -39,13 +35,13 @@ if (r.status === 404) {
 let a = (await r.json()).data?.attributes;
 const age = a ? (Date.now() / 1000 - a.last_analysis_date) / 3600 : 0;
 if (a && age > 20) {
-  // Скан старше суток — пересканировать, чтобы увидеть снятые жалобами срабатывания
-  // (карточка файла обновляется с задержкой, поэтому итог берём из самого анализа)
+  // older than a day: rescan to see detections removed after false-positive reports
+  // (the file card updates with a delay, so the verdict comes from the analysis itself)
   const an = await (await vt(`/files/${hash}/analyse`, {method: 'POST'})).json();
   if (!an.data?.id) console.log('Пересканировать не удалось:', JSON.stringify(an.error || an));
   else for (let i = 0; i < 20; i++) {
     await wait(30000);
-    // ответ без data (лимит запросов, сбой сети) не должен ронять скрипт — ждём следующий круг
+    // a reply without data (rate limit, network) must not crash the script: retry next round
     let s; try { s = (await (await vt(`/analyses/${an.data.id}`)).json()).data?.attributes; } catch {}
     if (s?.status === 'completed') { a = {last_analysis_date: s.date, last_analysis_stats: s.stats, last_analysis_results: s.results}; break; }
   }

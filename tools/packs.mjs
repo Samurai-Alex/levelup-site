@@ -1,6 +1,4 @@
-// Сторінки під готові набори звичок (LEVEL UP 1.7.9+): 10 наборів × 3 мови. Склад — як у програмі (app/js, коміт abb2d9f).
-// Набори вийшли в 1.7.9 — сторінки зібрані й у sitemap. Новий набір: додати сюди й запустити node tools/pages.mjs.
-export const PACKS_LIVE = true;   // увімкнено з релізом 1.7.9 (14.11.2026)
+export const PACKS_LIVE = true;
 
 export const PACK_URLS = {
   student: {ru: '/privychki-dlya-studenta.html', uk: '/uk/zvychky-dlya-studenta.html', en: '/en/habits-for-students.html'},
@@ -15,7 +13,7 @@ export const PACK_URLS = {
   focus: {ru: '/privychki-dlya-produktivnosti.html', uk: '/uk/zvychky-dlya-produktyvnosti.html', en: '/en/productivity-habits.html'},
 };
 
-// name — як набір підписаний у програмі; h — звички; w — віджети на Головній
+// name as labelled in the app; h habits; w Home widgets
 export const P = {
   student: {
     ru: {name: 'Студент', h: ['Английский', '5 новых слов', 'Чтение 20 мин', 'Спланировать день', 'Сон 8 часов', 'Пить воду', 'Без телефона перед сном'], w: ['Таймер фокуса', 'Английский', 'Планы на сегодня', 'Лимиты бюджета'],
@@ -73,7 +71,6 @@ export const P = {
       lead: 'A ready set in LEVEL UP: track expenses, no impulse buys and save money: the three habits an emergency fund is made of. Plus widgets for capital, savings goals and budget limits.',
       why: 'An emergency fund is usually 3–6 months of expenses. To build it, you need to know where money goes, avoid emotional spending and save regularly. A savings goal shows how much is left, and <a href="{money}">expense tracking</a> shows where the money leaks.'},
   },
-  // нові набори (запит власника 14.11.2026), склад і віджети — як у програмі (коміт 2149786)
   morning: {
     ru: {name: 'Утренний ритуал', h: ['Ранний подъём', 'Пить воду', 'Зарядка', 'Без телефона первый час', 'Медитация 10 мин', 'Спланировать день'], w: ['Планы на сегодня','Здоровье','Прогресс'],
       t: 'Утренний ритуал — готовый набор привычек | LEVEL UP', h1: 'Утренний ритуал',
@@ -160,10 +157,9 @@ export const P = {
   },
 };
 
-// опис для пошуку ≤160 знаків (довший Google обріже): стільки звичок, скільки влазить; з малої літери, крім English і I’m
+// search description up to 160 chars (Google cuts longer ones)
 const low = s => /^(English|I’m)\b/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
 const fit = (a, h, b) => { let n = h.length, s; do s = a + h.slice(0, n).map(low).join(', ') + b; while (s.length > 160 && --n > 1); return s; };
-// «З чого почати» — своя порада для кожного набору (щоб сторінки не були однаковими); лише те, що програма вміє
 const START = {
  "student": {
   "ru": "Семь привычек сразу почти никто не тянет. Начни с трёх: 5 новых слов, чтение и сон. Остальные включи через пару недель, когда первые станут привычными. В сессию план дня важнее всего, его не снимай.",
@@ -236,7 +232,7 @@ const L = {
 };
 
 const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-// тексти у форматі C з landing.mjs: {img, ru: {t, d, h1, lead, s, q}, …}; рядки в s — HTML (проходять через fill)
+// same C format as landing.mjs: {img, ru: {t, d, h1, lead, s, q}, ...}; strings in s are HTML (they go through fill)
 export const PACK_TEXT = Object.fromEntries(Object.entries(P).map(([id, by]) => [id, {img: `set-${id}.webp`, ...Object.fromEntries(Object.entries(by).map(([l, T]) => {
   const U = L[l], other = Object.keys(P).filter(k => k !== id).map(k => `<a href="${PACK_URLS[k][l]}">${esc(P[k][l].name)}</a>`).join(' · ');
   return [l, {t: T.t, d: U.d(T.name, T.h), h1: T.h1, lead: T.lead,

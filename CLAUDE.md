@@ -12,6 +12,7 @@ Service docs (deploy, counter, services, secrets locations, traps): private `../
 - Prices and the buy button: object `SHOP` in `index.html`; changed only by the owner's decision.
 - Never commit secrets. In documents the owner is just "LEVEL UP", contact support@levelup-tracker.com.
 - Public pages describe only what the program really does; features that exist only in the private build of the app are never mentioned.
+- Comments: only short English 'why' lines where code is easy to break; no Russian, no retelling the code.
 
 ## Sources and generated files
 - `index.html` — home page and Russian version; texts in JS object `L` (uk/ru/en, plus `mT`/`mD`/`oT`/`oD` for title, description, social). Paths from the root (`/img/…`). First visit to `/` picks the browser language; the choice is kept in `localStorage.lang`.

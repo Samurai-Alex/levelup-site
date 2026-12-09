@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://levelup-tracker.com/en/">
 <meta property="og:type" content="website">
-<script>(() => { const P = {ru: '/', uk: '/uk/', en: '/en/'}, here = document.documentElement.lang; let l; try { l = localStorage.getItem('lang'); } catch (e) { /* приватне вікно */ }
+<script>(() => { const P = {ru: '/', uk: '/uk/', en: '/en/'}, here = document.documentElement.lang; let l; try { l = localStorage.getItem('lang'); } catch (e) { /* private mode: localStorage may throw */ }
   if (!P[l]) { if (here !== 'ru' || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return; const n = (navigator.language || 'en').slice(0, 2); l = n === 'uk' ? 'uk' : n === 'ru' || n === 'be' ? 'ru' : 'en'; }
   if (l !== here) location.replace(P[l] + location.search + location.hash); })();</script>
 <style>
@@ -43,11 +43,9 @@ img{max-width:100%;height:auto;display:block}
 .px{font-family:var(--pixel);font-weight:400;letter-spacing:0}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font:700 14px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px);background:#182018}
-/* «скло» поверх живого фону (bg.js), як скляні картки в програмі: м'який відсвіт у кутку, ніби на скло падає світло */
 .f,.qc,.step,.ss,.price,.dev,details{background-image:radial-gradient(120% 90% at 0 0,rgba(237,237,237,.07),transparent 55%)}
-/* розділи спливають знизу, коли до них доходиш (клас .rv ставить скрипт; без анімацій — одразу видно) */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-/* картки піднімаються при наведенні (після .rv — щоб не перебивалося) */
+/* after .rv so it is not overridden */
 @media (hover:hover){.f,.step,.price,.qc{transition:opacity .7s ease,transform .3s ease,border-color .3s}.f:hover,.step:hover,.price:hover,.qc:hover{transform:translateY(-4px);border-color:rgba(31,184,70,.4)}}
 @media (prefers-reduced-motion:reduce){.btn.main::after{animation:none;display:none}.rv{opacity:1;transform:none;transition:none}}
 .f,.qc,.step,.ss,.price,.dev,details,.dlc{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -57,10 +55,8 @@ img{max-width:100%;height:auto;display:block}
 .btn.main:hover{background:#2fc955}
 .btn svg{width:18px;height:18px;flex:none}
 .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--acc-d);color:var(--acc);font-size:12px;font-weight:700}
-/* шапка */
 header{position:sticky;top:0;z-index:5;pointer-events:none}
 .bar{display:flex;align-items:center;gap:22px;height:58px}
-/* шапка-капсула: окрема від краю, скляна */
 header .bar{position:relative;overflow:hidden;pointer-events:auto;max-width:1140px;width:calc(100% - 24px);margin:10px auto 0;padding:0 18px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:rgba(10,13,10,.62);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 14px 40px -18px rgba(0,0,0,.8)}
 header .xpb{position:absolute;left:0;right:0;bottom:0;background:transparent}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--pixel);font-size:13px}
@@ -72,15 +68,14 @@ header .xpb{position:absolute;left:0;right:0;bottom:0;background:transparent}
 .lang a{all:unset;cursor:pointer;font-size:12px;padding:3px 8px;border-radius:7px;color:var(--muted);transition:background .3s,color .3s}.lang a:hover{color:var(--text)}.lang a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .lang a.on{background:var(--acc);color:#04130a;font-weight:700}
 .bar .btn{padding:8px 16px;font-size:14px}
-/* перший екран */
 .hero{padding:28px 20px 8px;text-align:center}
 .hero h1{font-family:var(--pixel);font-weight:400;font-size:clamp(20px,2.9vw,32px);line-height:1.45;margin:22px auto 14px;max-width:900px}
 .hero h1 b{color:var(--acc);font-weight:400}.hero h1 b::before{content:"\A";white-space:pre}
-/* русская фраза длиннее: на телефоне шрифт по ширине экрана, чтобы осталось две строки, а не четыре */
+/* the Russian headline is longer: scale it with the viewport to keep two lines */
 @media (max-width:600px){html[lang=ru] .hero h1{font-size:min(20px,calc((100vw - 44px) / 19.5))}}
 .hero p.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto 30px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media (max-width:520px){.hero .cta .btn{width:100%;max-width:330px;justify-content:center}}   /* на телефоні дві кнопки першого екрана — однакової ширини, одна під одною */
+@media (max-width:520px){.hero .cta .btn{width:100%;max-width:330px;justify-content:center}}
 .meta{margin-top:12px;color:var(--text);opacity:.72;font-size:12px}
 .hero h1{text-wrap:balance;margin-top:0}.kick{font:400 11px var(--pixel);color:var(--acc);text-transform:uppercase;margin:0 0 16px}.mhint{margin:14px auto 0;max-width:340px;color:var(--text);opacity:.8;font-size:14px}.hero p.lead{margin-bottom:20px}#lvl1{padding-top:36px}#lvl1 .lvw{align-items:start}
 .dlc{display:inline-flex;align-items:center;gap:14px;margin-top:20px;padding:10px 18px;border:1px solid var(--acc-d);border-radius:10px;background:var(--card)}
@@ -88,8 +83,7 @@ header .xpb{position:absolute;left:0;right:0;bottom:0;background:transparent}
 .dlc span{font:700 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .dlc b{font:400 18px var(--pixel);color:var(--acc);text-shadow:0 0 14px rgba(31,184,70,.35);font-variant-numeric:tabular-nums}
 .shot{margin:48px auto 0;border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px -30px rgba(31,184,70,.25)}
-/* секції */
-section{padding:52px 0}.lvl{padding:72px 0}   /* разделы LVL — как было (144 px между уровнями), остальные разделы плотнее */
+section{padding:52px 0}.lvl{padding:72px 0}
 .kicker{font-family:var(--pixel);font-size:11px;color:var(--acc);margin-bottom:14px;text-transform:uppercase}
 h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
 .sub{color:var(--muted);margin:0 0 34px;max-width:640px}
@@ -101,12 +95,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .st{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#sets .mrd{margin-top:18px}.st .f{display:block;text-decoration:none;padding:22px;transition:border-color .2s,transform .2s}.st .f:hover,.st .f:focus-visible{border-color:rgba(31,184,70,.55);transform:translateY(-2px)}.st .f h3{font-size:16px;margin:10px 0 4px}.st .f p{font-size:14px;line-height:1.5}
 @media (max-width:700px){#sets .st{grid-template-columns:1fr;gap:10px}.st .f{display:flex;align-items:center;gap:10px;padding:13px 14px}.st .f svg{width:22px;height:22px;flex:none}.st .f h3{margin:0;font-size:14px;line-height:1.3}.st .f p{display:none}}
-/* рівні: картка-квест, текст і знімок у зеленій рамці; парні — знімок ліворуч */
 .xpb{height:3px;background:var(--card2)}.xpb i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 10px var(--acc);transition:width .2s}
 .lvw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .rev .lvt{order:2}
-@media (min-width:901px){.rev .lvw{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}   /* знімок завжди в широкій колонці: усі кадри LVL одного розміру, картки рівнів однієї ширини */
-.wide .lvw{grid-template-columns:1fr;gap:30px}.wide .lvt{max-width:720px}   /* широкий низький знімок (швидкий ввід) — на всю ширину під текстом */
+@media (min-width:901px){.rev .lvw{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.wide .lvw{grid-template-columns:1fr;gap:30px}.wide .lvt{max-width:720px}
 .qc{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 16px;margin-bottom:22px;font:400 11px/1.6 var(--pixel);color:var(--muted)}
 .qc b{color:var(--acc);font-weight:400}.qx{color:var(--text);white-space:nowrap}
 .qc i{position:absolute;left:16px;right:16px;bottom:8px;height:4px;border-radius:2px;background:var(--card2);overflow:hidden}
@@ -118,16 +111,14 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .lvb li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:5px;border:2px solid var(--acc);border-top:0;border-right:0;transform:rotate(-45deg)}
 .lvm{display:grid;gap:16px}
 .frame{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(31,184,70,.45);box-shadow:0 0 0 4px rgba(31,184,70,.06),0 24px 70px -24px rgba(31,184,70,.35);background:#000}
-/* LVL 2 і 3: перемикач як у програмі («Сьогодні / Тиждень / Рік» у «Звичках», .hb-seg) */
 .seg{display:inline-flex;justify-self:start;gap:2px;padding:3px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
 .seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font-size:14px;color:var(--muted);transition:background .3s,color .3s}
 .seg button:hover{color:var(--text)}.seg button.on{background:var(--acc);color:#04130a;font-weight:700}
 .seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-/* LVL 2: «Здоровье» и «Спорт» в одном кадре, сменяют друг друга плавно */
-.lvm .frame{width:100%;height:auto;aspect-ratio:1140/824;object-fit:contain}   /* усі кадри LVL (відео й знімки) одного розміру */
+.lvm .frame{width:100%;height:auto;aspect-ratio:1140/824;object-fit:contain}
 .sw{display:grid}.sw>img{grid-area:1/1;align-self:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease}.sw>img.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.sw>img{transition:none}}
-/* Android: кадри з телефона в рамці телефона (знімки 824×1330 — tools/capture.mjs phone, відео — tools/capture-video-m.mjs); низ кадру гасне */
+/* phone shots are 824x1330 (tools/capture.mjs phone), videos from tools/capture-video-m.mjs */
 .pf{justify-self:center;width:min(78vw,300px);padding:7px 7px 0;border-radius:34px 34px 0 0;background:#050705;border:1px solid rgba(31,184,70,.5);border-bottom:0}
 .pf .cut{overflow:hidden;border-radius:27px 27px 0 0;aspect-ratio:824/1330;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 .lvm .pf .frame{aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
@@ -135,7 +126,6 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .fin{text-align:center;border-top:1px solid var(--line)}
 .fin h2{font-size:clamp(16px,2.4vw,24px);line-height:1.6;max-width:760px;margin:0 auto 14px;text-wrap:balance}.fin h2 b{color:var(--acc);font-weight:400}
 .fin .sub{margin:0 auto 18px;max-width:560px}.fin .fin-tr{margin:0 0 28px}
-/* встановлення */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
 .step::before{counter-increment:s;content:counter(s);font-family:var(--pixel);font-size:14px;color:#04120a;background:var(--acc);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
@@ -150,8 +140,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .win .r span{border:1px solid #fff;padding:5px 16px;font-size:12px}
 .win .r span.hl{outline:2px dashed #ffd84d;outline-offset:3px}
 .win .arr{color:#ffd84d;font-weight:700;margin:8px 0 0}
-/* ціни */
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin-inline:auto}#pricing .kicker,#pricing h2{text-align:center}   /* ціни по центру сторінки разом із заголовком */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin-inline:auto}#pricing .kicker,#pricing h2{text-align:center}
 .price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
 .price .pill{align-self:flex-start}.price .btn{margin-top:auto;align-self:flex-start}.price .btn.off{opacity:.5;cursor:default;pointer-events:none}
 .price.now{border-color:var(--acc)}
@@ -163,17 +152,13 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .price.now .n{font-size:20px;line-height:1.35}
 .price.soon .pill{background:var(--card2);color:var(--muted)}.price.soon .n{color:var(--muted)}
 .price .d{margin:0;color:var(--text);font-size:14px}
-/* установка: кнопка під кроками */
-.ibtn{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}.ibtn .m{color:var(--muted);font-size:12px}.ibtn .nwl{margin-left:-12px}.ibtn .nwl::before{content:"· "}   /* «Windows 10 і 11 · Що нового · v…» одним рядком */
-/* хто робить — «картка персонажа» */
+.ibtn{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}.ibtn .m{color:var(--muted);font-size:12px}.ibtn .nwl{margin-left:-12px}.ibtn .nwl::before{content:"· "}
 .dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(820px,calc(100% - 40px));margin:40px auto 0;text-align:left}
 .dev p{color:var(--muted);margin:0 0 12px}
 .dev .more{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:700;display:inline-block;margin-bottom:18px}
 .dev .more[hidden]{display:none}
 @media (max-width:720px){.dev{padding:22px}}
-/* питання */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-/* відгуки: картки як у FAQ, форма — скляна картка; зірки зелені */
 .rwc,.rwf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .rwc p{margin:8px 0 10px;white-space:pre-line}.rwc small,.rwe{color:var(--muted);font-size:12px}.rws{color:var(--acc);letter-spacing:2px}.rws i{font-style:normal;color:var(--line)}
 .rwf{display:grid;gap:12px;margin-top:22px}.rwf h3{margin:0;font-size:16px}.rwf .btn{justify-self:start}
@@ -195,9 +180,7 @@ summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-cont
 summary::after{content:"+";color:var(--acc);font-family:var(--pixel);font-size:12px;line-height:1;align-self:center;flex:none;display:inline-block;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 .qm{background:none;border:0;padding:0;margin:4px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.qm>summary{justify-content:center;gap:12px;width:max-content;margin:0 auto 12px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.qm>summary:hover{border-color:rgba(31,184,70,.5)}
-/* «ще»-спойлери — компактні кнопки по центру, а не смуги на всю ширину (аудит 01.12.2026); «Синє вікно?» — зліва, під кнопкою завантаження */
 .ssd{background:none;background-image:none;border:0;padding:0;margin:22px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.ssd>summary{justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 auto;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.ssd>summary:hover{border-color:rgba(31,184,70,.5)}.ssd[open]>summary{margin-bottom:4px}#install .ssd>summary{margin-left:0}#more .mrd,#more .mrd summary{padding:0}#more .mrd>summary{padding:10px 20px}@media (max-width:600px){.ssd>summary{border-radius:14px}}
-/* підказка під кадром: знімок відкривається крупно */
 .zh{justify-self:end;display:inline-flex;align-items:center;gap:7px;margin-top:-6px;color:var(--muted);font:500 13px var(--sans)}.zh svg{width:16px;height:16px;color:var(--acc)}
 details p{color:var(--muted);margin:10px 0 0;font-size:14px}
 details.flash{animation:flash 1.6s ease-out}
@@ -216,7 +199,7 @@ details.flash{animation:flash 1.6s ease-out}
 #lb .lbx img{width:100%;height:auto}
 #lb button{all:unset;cursor:pointer;position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#04120a;font-size:22px;line-height:34px;text-align:center}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:12px}
-footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;align-items:start}   /* логотип зліва, колонки посилань — праворуч, остання по правому краю */
+footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;align-items:start}
 .fbrand{display:grid;gap:14px;justify-items:start}.fh{font-family:var(--pixel);font-size:9px;color:var(--text);margin-bottom:14px;text-transform:uppercase}
 .fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fcol a{color:var(--muted)}.fcol a:hover{color:var(--text)}
 @media (max-width:600px){footer .wrap{grid-template-columns:1fr 1fr;gap:28px 20px}.fbrand{grid-column:1/-1}}
@@ -257,7 +240,6 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
   </ul>
 </div>
 
-<!-- п'ять «рівнів» програми: картка-квест + знімок у зеленій рамці, сторони чергуються -->
 <div id="features">
 <section class="lvl" id="lvl1"><div class="wrap lvw">
   <div class="lvt">
@@ -458,13 +440,12 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 
 <dialog id="lb" aria-label="Screenshot"><div class="lbx"></div><button aria-label="Close">×</button></dialog>
 <script>
-// Посилання на установник і версія — з GitHub-релізу, звідки програма й оновлюється.
+// Installer link and version come from the GitHub release the app updates from.
 const REPO = 'Samurai-Alex/habit-tracker-updates', DL = `https://github.com/${REPO}/releases/download/levelup/Level-Up-setup.exe`;
-// Лічильник завантажень — Cloudflare Worker (tools/counter): /dl рахує натискання й віддає той самий установник.
-// APK для Android (com.leveluptracker.app, окрема від Google Play збірка): файл у релізі levelup поруч з установником, оновлювати з кожним телефонним випуском
+// Downloads go through the counter (tools/counter): /dl counts and redirects to the same installer.
+// Separate from the Google Play build; replace the file with every phone release.
 const APK = `https://github.com/${REPO}/releases/download/levelup/Level-Up.apk`;
 const CNT = {e: 'https://dl.levelup-tracker.com/e?k=', dl: 'https://dl.levelup-tracker.com/dl?from=', reviews: 'https://dl.levelup-tracker.com/reviews', review: 'https://dl.levelup-tracker.com/review', count: 'https://dl.levelup-tracker.com/count'};
-// Після беты: увімкнути платну картку — buy:true і посилання на оплату.
 const SHOP = {buy: false, url: '', price: ''};
 const L = {
 uk: {fProj:'Проєкт', fUse:'Корисне', fVsH:'LEVEL UP чи Habitica', fVsN:'LEVEL UP чи Notion', rvAsk:'Постав оцінку й напиши пару рядків. Це допоможе іншим вирішити.', stMore:'Ще 6 наборів', stK:'Готові набори', stH:'Почни з набору під свою ціль', stP:'Набір обирається одним натисканням, зайве можна зняти.', st1:'Студент', st1d:'Англійська · 5 нових слів · Читання 20 хв · +4', st2:'Фрилансер', st2d:'Спланувати день · Записати думки · Прогулянка надворі · +3', st3:'Спорт і форма', st3d:'Тренування · Пробіжка · Прогулянка надворі · +4', st4:'Фінансова подушка', st4d:'Облік витрат · Без імпульсивних покупок · Відкласти гроші', st5:'Ранковий ритуал', st5d:'Ранній підйом · Пити воду · Зарядка · +3', st6:'Здоровий сон', st6d:'Лягти до 23:00 · Сон 8 годин · Без телефону перед сном · +3', st7:'Схуднення', st7d:'Без цукру · Пити воду · 10 000 кроків · +4', st8:'Без шкідливих звичок', st8d:'Не палити · Без алкоголю · Без енергетиків · +2', st9:'Спокій і баланс', st9d:'Медитація 10 хв · Записати думки · 3 вдячності · +3', st10:'Продуктивність', st10d:'Спланувати день · Глибока робота 1 год · Соцмережі до 30 хв · +2', nFeat:'Можливості', nInst:'Як встановити', nPrice:'Ціни', nFaq:'Питання', inK:'3 кроки', faqK:'FAQ', dlShort:'Завантажити', dlCount:'Завантажень', beta:'Бета: безкоштовно', a11d:'Як будь-яку іншу: Параметри Windows → Програми → LEVEL UP → Видалити. Автокопії у твоїй папці (наприклад, в OneDrive) залишаються.', a11:'Як видалити програму?', a10d:'Поки ні. Але почати швидко: готові звички додаються за хвилину, а витрати записуються однією фразою («кава 80») або, з ШІ, за фото чека.', a10:'Чи можна перенести дані з Excel або іншого трекера?', a9d:'Вони залишаються в тебе й перейдуть у повну версію як є.', a9:'Що буде з моїми записами після бети?', a8d:'Windows так зустрічає будь-яку нову програму без платного цифрового підпису. Це не означає, що в ній вірус.', a8:'Чому Windows попереджає і чи це безпечно?', q4:'Без підписки й продовжень', mobHint:'Версії для iPhone поки немає. Надішли посилання собі й відкрий на компʼютері.', kick:'Трекер звичок і бюджету', altHome:'Головний екран LEVEL UP: звички на сьогодні, спорт, капітал, доходи й витрати, рівень гравця', altL2:'Розділ «Здоровʼя» в LEVEL UP: сон, вода, кава, настрій і звʼязки між ними', altL2b:'Розділ «Спорт» у LEVEL UP: тренування, кроки й кілометри за тиждень', altL3:'Бюджет у LEVEL UP: доходи й витрати за категоріями та ліміти на місяць', altL3b:'Капітал у LEVEL UP: усі гроші й зростання по місяцях', altL4:'Швидкий ввід у LEVEL UP: одна фраза розкладається на витрату, тренування й звичку',
@@ -492,7 +473,6 @@ uk: {fProj:'Проєкт', fUse:'Корисне', fVsH:'LEVEL UP чи Habitica',
  ss1:'Натисни <b>«Докладніше»</b>', ss2:'Потім <b>«Усе одно запустити»</b>',
  wT:'Windows захистила ваш ПК', wP:'Фільтр SmartScreen у Microsoft Defender заблокував запуск невідомої програми.', wMore:'Докладніше', wRun:'Усе одно запустити', wNo:'Не запускати',
  pLater:'Покупка відкриється після релізу', s1m:'Відкрий на компʼютері', s1dm:'Поки програма встановлюється лише на компʼютер. Надішли собі посилання кнопкою нижче.', iMeta:'Windows 10 і 11',
- // Android: тексти замість ПК-шних (andr у скрипті нижче)
  dlAS:'Завантажити', reqA:'Android 7+ · безкоштовно', iSubA:'Файл APK просто з сайту, без Google Play.', s1dA:'Натисни кнопку нижче: завантажиться файл Level-Up.apk.', s2A:'Встанови', s2dA:'Відкрий файл. Телефон попросить дозволити встановлення з цього джерела: дозволь один раз.', iMetaA:'Android 7 і новіші',
  a8A:'Чому телефон попереджає і чи це безпечно?', a8dA:'Так Android зустрічає будь-який файл APK не з Google Play. Дозволь встановлення один раз, вірусу в LEVEL UP немає.', a3dA:'Тільки на твоєму телефоні. Облікового запису немає, розробник твоїх записів не бачить. Звіт про помилку надсилається лише з твоєї згоди і без твоїх записів.', a4A:'Є версія для компʼютера?', a4dA:'Так, для Windows 10 і 11: відкрий цей сайт на компʼютері. Телефон і компʼютер синхронізуються без реєстрації, за кодом або QR (у налаштуваннях). Версій для iPhone і Mac поки немає.', a6dA:'Завантаж новий файл із цієї сторінки й встанови поверх старого: записи залишаться.', a11dA:'Як будь-яку програму: утримуй значок LEVEL UP і вибери «Видалити». Разом із нею зникнуть і записи на телефоні.', m13dA:'Натисни мікрофон на клавіатурі телефона й надиктуй запис голосом.', tr4A:'Синхронізація з ПК', m4dA:'Без облікового запису й реклами. З комп’ютером синхронізується за кодом або QR.', p3A:'Синхронізація телефона й ПК', m5dA:'Інтернет потрібен лише для курсів валют, синхронізації та ШІ.', a2dA:'Ні. Інтернет потрібен лише для курсів валют, синхронізації з ПК і ШІ-функцій (за бажанням).', pH:'Встигни до релізу',  pNow:'Зараз, бета', pFree:'Безкоштовно назавжди', p1:'Усі функції без обмежень, ШІ теж', p3:'Автооновлення й автокопії', p4:'Записи перейдуть у повну версію',
  pSoon:'Після релізу', q1:'Ті самі функції, що в беті', q2:'Оплата прямо на цьому сайті',
@@ -594,11 +574,8 @@ en: {fProj:'Project', fUse:'Guides', fVsH:'LEVEL UP vs Habitica', fVsN:'LEVEL UP
  ab1:'For a long time I thought something was wrong with me. My friends ran in the mornings, kept budgets, read a book a week, and I dropped everything after a few days. I must have downloaded a dozen habit trackers, and they were all the same: a list, checkboxes, reminders. Ticking boxes is boring, and within a week I’d just stop opening them.',
  ab2:'Yet in games I had willpower for hundreds of hours. Once I stayed up till morning to get a rare achievement and thought: if I tried this hard in real life, I’d have everything I want by now. Turns out your brain just needs the reward now, not in six months.',
  ab3:'So I built an app where the reward comes right away: a run earns XP, money saved raises your level, a streak of days unlocks a title. After a month the charts show how much has changed. I made it for myself first, and now other people use LEVEL UP too.'}};
-// мова сторінки — з її адреси: / російською, /uk/ і /en/ (збирає tools/pages.mjs; тексти вже в HTML)
 const lang = document.documentElement.lang;
-// скриншоти програми — мовою сайту (img/<мова>/, знімає tools/capture.mjs)
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // без анімацій для тих, хто їх вимкнув у системі
-// Android: у розділах LVL — кадри з телефона (m-*.webp, game-m, themes-m) у рамці телефона; збільшення знімка тут ні до чого
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PH = /Android/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent), VM = PH ? '-m' : '', VV = PH ? 20261206 : 20261202,
   PM = {lvl2: 'm-health', lvl2b: 'm-sport', lvl3: 'm-fin', lvl3b: 'm-cap', lvl4: 'm-home'};
 if (PH) document.querySelectorAll('.lvm > .frame, .lvm > .sw').forEach(f => {
@@ -607,19 +584,15 @@ if (PH) document.querySelectorAll('.lvm > .frame, .lvm > .sw').forEach(f => {
   f.closest('.lvm').querySelector('.zh')?.remove(); });
 function langImgs() {
   document.querySelectorAll('img[data-f]').forEach(i => i.src = `/img/${lang}/${PH ? PM[i.dataset.f] : i.dataset.f}.webp?v=${VV}`);
-  // «Закритий день» (LVL 1) — відео мовою сайту; заставка — кадр, де «+XP» летить до шкали
   gv.poster = `/img/${lang}/game${VM}.jpg?v=${VV}`; if (still) gv.removeAttribute('autoplay'); if (gv.dataset.on) gvLoad();
-  // «Під себе» (LVL 5): теми по черзі з живими фонами — вантажиться, лише коли розділ близько
   thv.poster = `/img/${lang}/themes${VM}.jpg?v=${VV}`; if (thv.dataset.on) thLoad();
 }
-// відео LVL 1 вантажиться, лише коли розділ близько (на телефоні він нижче першого екрана — не тягнемо 1 МБ одразу)
 const gv = document.getElementById('game');
 function gvLoad() { const src = `/img/${lang}/game${VM}.mp4?v=${VV}`; if (!gv.src.endsWith(src)) gv.src = src; }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gv.dataset.on = 1; gvLoad(); o.disconnect(); } }, {rootMargin: '200px'}).observe(gv);
-const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // секунд на тему й на наплив між темами — як THEME_SEC і THEME_FADE у tools/capture.mjs
+const thv = document.getElementById('thv'), TH_SEC = 2.4, TH_FADE = .6;   // must match THEME_SEC and THEME_FADE in tools/capture.mjs
 function thLoad() { const src = `/img/${lang}/themes${VM}.mp4?v=${VV}`; if (thv.src.endsWith(src)) return; const t = thv.currentTime; thv.src = src; thv.currentTime = t; if (!still) thv.play().catch(() => {}); }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { thv.dataset.on = 1; thLoad(); o.disconnect(); } }, {rootMargin: '300px'}).observe(thv);
-// підпис теми під відео: назва й рядок «яка вона»; гасне й проявляється разом із напливом між темами у відео
 const thc = document.getElementById('thc'), TH_C = ['#1fb846', '#7c8aa5', '#9d8cf2', '#c8b27d', '#e8b923'], TH_N = () => ['LEVEL UP', T.thSteel, T.thNebula, T.thChamp, T.thGold];
 let thI = -1;
 function thCap() { const u = (thv.currentTime + TH_FADE / 2) % TH_SEC, i = Math.floor((thv.currentTime + TH_FADE / 2) / TH_SEC) % TH_C.length;
@@ -628,37 +601,30 @@ function thCap() { const u = (thv.currentTime + TH_FADE / 2) % TH_SEC, i = Math.
   if (i !== thI) { thI = i; thc.style.setProperty('--c', TH_C[i]); thc.querySelector('b').textContent = TH_N()[i]; thc.querySelector('small').textContent = T['thD' + i]; } }
 const thLoop = () => { thCap(); if (!thv.paused) requestAnimationFrame(thLoop); };
 thv.onplay = thLoop; thv.onseeked = thCap;
-// вибір у перемикачі запам'ятовується — наступного разу «/» одразу відкриє цю мову
-document.querySelectorAll('.lang a').forEach(a => { a.classList.toggle('on', a.dataset.l === lang); a.onclick = e => { e.preventDefault(); try { localStorage.setItem('lang', a.dataset.l); } catch (x) { /* */ } location.href = a.getAttribute('href') + location.hash; }; });
+document.querySelectorAll('.lang a').forEach(a => { a.classList.toggle('on', a.dataset.l === lang); a.onclick = e => { e.preventDefault(); try { localStorage.setItem('lang', a.dataset.l); } catch (x) { } location.href = a.getAttribute('href') + location.hash; }; });
 langImgs();
-// воронка (tools/counter): візит, пристрій, звідки прийшли, до яких розділів догорнули — без cookies, пачкою при виході зі сторінки.
-// Один візит = одна вкладка (sessionStorage): перезавантаження й перемикання мови не рахуються вдруге.
+// One visit = one tab (sessionStorage): reloads and language switches are not counted again.
 const ses = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
 const ev = new Set(), evSent = new Set(JSON.parse(ses('lu_ev') || '[]')), evOn = location.hostname === 'levelup-tracker.com';
 const evFlush = () => { const k = [...ev].filter(x => !evSent.has(x)); if (!k.length || !evOn) return; k.forEach(x => evSent.add(x)); ses('lu_ev', JSON.stringify([...evSent])); navigator.sendBeacon(CNT.e + k.join(',')); };
 let via = ses('lu_via');
-{ // мітка посилання ?s=tg — Telegram і застосунки часто не передають джерело; з адреси прибираємо
+{ // ?s=tg etc.: Telegram and apps often send no referrer; the tag is removed from the URL
   const sp = new URLSearchParams(location.search), tag = (sp.get('s') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
   if (sp.has('s')) { sp.delete('s'); history.replaceState(null, '', location.pathname + (sp.size ? '?' + sp : '') + location.hash); }
-  if (!via) {   // новий візит
-    // сайт-джерело одним словом: www.google.com.ua → google, t.me → tme
+  if (!via) {
     let ref = '';
     try { const h = new URL(document.referrer).hostname.replace(/^www\./, ''), p = h.split('.');
-      if (h && h !== location.hostname) { let n = p.length > 2 && /^(com|co|org|net|gov|edu)$/.test(p.at(-2)) ? p.at(-3) : p.at(-2) || p[0]; if (n.length < 3) n = p.slice(-2).join(''); ref = n.replace(/[^a-z0-9]/g, '').slice(0, 20); } } catch (e) { /* прямий захід */ }
+      if (h && h !== location.hostname) { let n = p.length > 2 && /^(com|co|org|net|gov|edu)$/.test(p.at(-2)) ? p.at(-3) : p.at(-2) || p[0]; if (n.length < 3) n = p.slice(-2).join(''); ref = n.replace(/[^a-z0-9]/g, '').slice(0, 20); } } catch (e) { }
     via = tag ? 'src_' + tag : ref ? 'ref_' + ref : 'direct'; ses('lu_via', via);
     ev.add('view_' + lang).add(via);
     if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) ev.add('mob');
     if (/Windows/i.test(navigator.userAgent)) ev.add('win');
     evFlush();
   } }
-// кнопка «Завантажити» — лічильник знає, з якої натиснули (шапка, перший екран, ціни, фінальний заклик) і звідки людина прийшла
 document.querySelectorAll('.dl').forEach(a => a.href = CNT.dl + (a.closest('.bar') ? 'head' : a.closest('.fin') ? 'fin' : a.closest('#pricing') ? 'price' : a.closest('#install') ? 'inst' : 'hero') + '&v=' + (via || 'direct'));
 const T = L[lang], toast = t => { const d = Object.assign(document.createElement('div'), {className: 'toast', role: 'status', textContent: t}); document.body.append(d); setTimeout(() => d.remove(), 3500); };
-// на телефоні програму не встановити — кнопки «Завантажити» надсилають посилання на компʼютер (собі в месенджер чи пошту); відкриття з ?s=share видно у воронці
 const mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent);
 if (APK) document.querySelectorAll('.apk').forEach(a => a.href = APK);
-// Android: лише те, що стосується телефона. Усі «Завантажити» ведуть на APK (у шапці — стрілка й слово, а не значок робота), на першому екрані одна кнопка;
-// установка — кроки для APK без синього вікна Windows; у «А ще» і питаннях — телефонні тексти (ключі ...A в L), Ctrl+K прибрано
 const andr = mob && /Android/i.test(navigator.userAgent);
 if (andr && APK) {
   document.documentElement.classList.add('andr');
@@ -670,12 +636,11 @@ if (andr && APK) {
   ['req', 'iSub', 's1d', 's2', 's2d', 'iMeta', 'a8', 'a8d', 'a3d', 'a4', 'a4d', 'a6d', 'a11d', 'm13d', 'tr4', 'm4d', 'p3', 'm5d', 'a2d'].forEach(k => document.querySelectorAll(`[data-i=${k}]`).forEach(e => e.textContent = T[k + 'A']));
   document.querySelectorAll('#install .ssd, [data-i=m8]').forEach(e => (e.closest('.f') || e).remove());
 }
-// iPhone: перший крок установки — «відкрий на компʼютері», кнопки «Завантажити» надсилають посилання (Android вище — вже APK)
 if (mob && !andr) ['s1', 's1d'].forEach(k => document.querySelector(`#install [data-i=${k}]`).textContent = T[k + 'm']);
 if (mob && !(andr && APK)) document.querySelectorAll('.mhint').forEach(e => e.hidden = andr), document.querySelectorAll('.dl').forEach(a => {
   const s = a.querySelector('span'); s.textContent = T[s.dataset.i === 'dlShort' ? 'dlSendS' : 'dlSend'];
   a.querySelector('svg')?.remove(); a.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>');
-  // своя панель, а не лише navigator.share: у вбудованому браузері Facebook/Instagram системне «Поділитися» часто не працює
+  // own panel, not only navigator.share: the system share often fails in Facebook/Instagram in-app browsers
   a.onclick = e => { e.preventDefault(); ev.add('share'); const url = 'https://levelup-tracker.com' + {ru: '/', uk: '/uk/', en: '/en/'}[lang] + '?s=share', u = encodeURIComponent(url), t = encodeURIComponent(T.shareT);
     const sh = Object.assign(document.createElement('div'), {className: 'sh', innerHTML: `<div role="dialog" aria-modal="true"><p>${T.shH}</p><nav><a href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener">Telegram</a><a href="viber://forward?text=${t}%20${u}">Viber</a><a href="mailto:?subject=LEVEL%20UP&body=${t}%20${u}">${T.shMail}</a><a href="#" data-c>${T.shCopy}</a>${navigator.share ? `<a href="#" data-m>${T.shMore}</a>` : ''}</nav></div>`});
     sh.onclick = e => { const b = e.target.closest('a');
@@ -684,7 +649,6 @@ if (mob && !(andr && APK)) document.querySelectorAll('.mhint').forEach(e => e.hi
       if (b || e.target === sh) sh.remove(); };
     document.body.append(sh); };
 });
-// відгуки (tools/counter): опубліковані — з лічильника, коли розділ близько; нові йдуть розробнику на перевірку
 document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = T[e.dataset.ph]);
 document.querySelectorAll('[data-al]').forEach(e => e.setAttribute('aria-label', T[e.dataset.al]));
 const rvSec = document.getElementById('reviews'), rvTop = document.getElementById('rvTop'), rvList = document.getElementById('rvList'), rvF = document.getElementById('rvForm'), rvSt = [...rvF.querySelectorAll('.stars button')], rvMsg = document.getElementById('rvMsg');
@@ -694,7 +658,7 @@ new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disco
   fetch(CNT.reviews).then(r => r.json()).then(list => { if (list.length < 3) return; rvTop.hidden = false; document.querySelector("#rvBox .kicker").hidden = true; rvSec.classList.remove('solo'); rvList.replaceChildren(...list.map(x => { const c = document.createElement('div'); c.className = 'rwc';
     c.innerHTML = `<div class="rws">${'★'.repeat(x.stars)}<i>${'★'.repeat(5 - x.stars)}</i></div><p></p><small></small>`;
     c.querySelector('p').textContent = x.text; c.querySelector('small').textContent = x.name + ' · ' + new Date(x.at).toLocaleDateString(lang, {month: 'long', year: 'numeric'}); return c; })); }).catch(() => {});
-}, {rootMargin: '400px'}).observe(document.getElementById('pricing'));   // секція відгуків до 3 відгуків схована — стежимо за «Цінами» над нею
+}, {rootMargin: '400px'}).observe(document.getElementById('pricing'));   // hidden until there are 3 reviews, so watch the pricing section above it
 rvF.onsubmit = async e => { e.preventDefault(); const f = new FormData(rvF), b = rvF.querySelector('[type=submit]');
   f.set('stars', rvStars); f.set('lang', lang); rvMsg.className = 'rwm';
   if (!rvStars || f.get('name').trim().length < 2 || f.get('text').trim().length < 10) { rvMsg.textContent = T.rvErr; return; }
@@ -707,10 +671,8 @@ const evo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 document.querySelectorAll('a[href="#install"]').forEach(a => a.addEventListener('click', () => ev.add('howto')));
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') evFlush(); });
 addEventListener('pagehide', evFlush);
-// «Хто робить»: «Читати далі»
 const abOpen = () => { document.querySelectorAll('.abx').forEach(p => p.hidden = false); document.getElementById('abMore').hidden = true; };
 document.getElementById('abMore').onclick = abOpen;
-// LVL 2 і LVL 3: кадри в .sw міняються самі кожні SW_SEC секунд, поки розділ на екрані; натиснута кнопка зупиняє автоперемикання
 const SW_SEC = 6;
 document.querySelectorAll('.sw').forEach(sw => {
   const seg = sw.closest('.lvm').querySelector('.seg'), btns = [...seg.querySelectorAll('button')], imgs = [...sw.children];
@@ -720,34 +682,30 @@ document.querySelectorAll('.sw').forEach(sw => {
   new IntersectionObserver(es => seen = es[0].isIntersecting, {threshold: .4}).observe(sw);
   setInterval(() => { if (auto && seen && !document.hidden) show((i + 1) % imgs.length); }, SW_SEC * 1000);
 });
-// розділи спливають при прокрутці; те, що вже на екрані, — одразу
 if (!still && 'IntersectionObserver' in window) { const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-  document.querySelectorAll('section h2, section .kicker, .lvt, .lvm, .f, .step, .price, .ss, .dev, details').forEach(el => { if (el.closest('#lvl1')) return; el.classList.add('rv'); ro.observe(el); }); }   // LVL 1 видно при загрузці — без очікування анімації
-// збільшення скриншота на весь екран
+  document.querySelectorAll('section h2, section .kicker, .lvt, .lvm, .f, .step, .price, .ss, .dev, details').forEach(el => { if (el.closest('#lvl1')) return; el.classList.add('rv'); ro.observe(el); }); }
 const lb = document.getElementById('lb');
 document.addEventListener('click', e => { const z = e.target.closest('.zoom'); if (!z || lb.contains(z)) return;
   const c = z.cloneNode(true); c.classList.remove('zoom', 'gal'); lb.querySelector('.lbx').replaceChildren(c); lb.showModal(); });
 lb.onclick = () => lb.close();
-// полоска досвіду в шапці росте, поки гортаєш п'ять рівнів; шкала в картці-квесті заповнюється, коли розділ на екрані
 const lvls = document.getElementById('features'), xpb = document.getElementById('xpb');
 const xpScroll = () => { const r = lvls.getBoundingClientRect(), k = (innerHeight * .6 - r.top) / r.height; xpb.style.width = Math.min(100, Math.max(0, k * 100)) + '%'; };
 addEventListener('scroll', xpScroll, {passive: true}); xpScroll();
 const qo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); qo.unobserve(e.target); } }), {threshold: .6});
 document.querySelectorAll('.qc').forEach(q => qo.observe(q));
-// «Конфіденційність» у підвалі: розкрити відповідь, прокрутити до неї й підсвітити (просто якір нічого не показував — блок згорнутий)
+// a plain anchor shows nothing: the answer is collapsed
 function showPrivacy() { const d = document.getElementById('privacy'); d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'center'}); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); }
 document.querySelectorAll('a[href="#privacy"]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#privacy'); showPrivacy(); });
 if (location.hash === '#privacy') setTimeout(showPrivacy, 300);
-// актуальна версія й розмір установника
 fetch(`https://api.github.com/repos/${REPO}/releases/tags/levelup`).then(r => r.json()).then(r => {
-  // Android: розмір і дата — файлу APK; версію в описі релізу пише програма для ПК, тож на телефоні її не показуємо
+  // Android: size and date of the APK; the release notes carry the PC version, so it is hidden on phones
   const ap = document.documentElement.classList.contains('andr'), v = !ap && (r.body || '').match(/\d+\.\d+\.\d+/), a = (r.assets || []).find(x => (ap ? /\.apk$/i : /setup\.exe$/i).test(x.name));
   document.getElementById('ver').textContent = [v && 'v' + v[0], a && `${(a.size / 1048576).toFixed(1)} MB`].filter(Boolean).join(' · ');
-  // «Що нового · v1.7.7, 2 дні тому» — коли залито установник (тег levelup той самий, тож дата релізу не підходить)
+  // installer upload date: the levelup tag is reused, so the release date is wrong
   const d = a && Math.round((Date.now() - Date.parse(a.updated_at)) / 864e5);
   if ((v || ap) && d >= 0) document.getElementById('nwAgo').textContent = ` · ${v ? `v${v[0]}, ` : ''}${new Intl.RelativeTimeFormat(lang, {numeric: 'auto'}).format(-d, 'day')}`;
 }).catch(() => {});
-// лічильник: показуємо від 300 завантажень (мале число відлякує), «набігає» від нуля
+// shown from 300 downloads: a small number puts people off
 fetch(CNT.count).then(r => r.json()).then(({n}) => {
   if (!(n >= 300)) return;
   const box = document.getElementById('dlc'), b = box.querySelector('b'), t0 = performance.now(), T = still ? 0 : 1400;
@@ -758,7 +716,6 @@ fetch(CNT.count).then(r => r.json()).then(({n}) => {
 }).catch(() => {});
 if (SHOP.buy) { const p = document.getElementById('paid'); p.classList.remove('soon'); p.querySelector('.n').textContent = SHOP.price; const b = document.createElement('a'); b.className = 'btn main'; b.href = SHOP.url; b.textContent = {uk: 'Купити', ru: 'Купить', en: 'Buy'}[lang]; p.append(b); }
 </script>
-<!-- Cloudflare Web Analytics: відвідування без cookies; токен публічний (вкладка Web Analytics у Cloudflare) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4bdae1f94f8e42ca974cc4a9470ef2e1"}'></script>
 <script src="/bg.js" defer></script>
 </body>

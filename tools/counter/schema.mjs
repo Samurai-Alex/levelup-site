@@ -1,7 +1,4 @@
-// Схема D1 levelup-counter: усі таблиці, з якими працює worker.js. setup.mjs виконує це перед кожним розгортанням,
-// тест schema.test.mjs — на справжньому SQLite, щоб нова база не падала на першому ж запиті.
-// Таблицю c (загальна кількість скачувань) колись створили вручну; тепер вона тут разом із рядком id = 1:
-// без нього UPDATE у /dl нічого не рахує. Рядок додається лише якщо його немає — наявне число не скидається.
+// c was created by hand once; the row is inserted only if missing, so the live total is never reset.
 export const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS c (id INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)',
   'INSERT INTO c (id, n) SELECT 1, 0 WHERE NOT EXISTS (SELECT 1 FROM c WHERE id = 1)',

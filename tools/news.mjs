@@ -1,5 +1,3 @@
-// «Що нового» (джерело tools/docs/news.html → /news.html, /uk/news.html, /en/news.html): список змін із changes.js пишеться прямо в HTML кожної мовної статті,
-// щоб пошуковик бачив текст без JavaScript. Викликають tools/pages.mjs і tools/changes.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';

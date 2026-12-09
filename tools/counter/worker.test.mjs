@@ -1,10 +1,8 @@
-// node --test tools/counter — події фільтруються, звіт рахує частки від переглядів
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import w, {report} from './worker.js';
 
-// rows — цей тиждень, prev — попередній, today — сьогодні, rv — підсумок відгуків, act — установки програми, steps — перші кроки (тижневий звіт питає саме в такому порядку;
-// звіт за весь час — rows, rv, act, steps, версії: передавати fakeDB(rows, rv, act, steps, ver); c.n через first() → 5)
+// all() answers in the order report() asks: week, prev, today, rv, act, steps (all-time: rows, rv, act, steps, versions); first() gives c.n = 5
 const fakeDB = (rows, prev = [], today = [], rv = [], act = [], steps = []) => {
   const added = [], weeks = [rows, prev, today, rv, act, steps];
   const st = sql => ({bind: (...a) => ({sql, a, all: async () => ({results: weeks.shift() || []}), run: async () => {}}), run: async () => {}, first: async () => ({n: 5})});
@@ -47,7 +45,7 @@ test('звіт за 7 днів: розділи, порівняння, висно
   assert.match(t, /💡 Лучше всего качают: метка tg — 30% \(6 из 20\)/);
   assert.match(t, /Источники: прямые заходы 50 \(скачали 2\) · метка tg 20 \(скачали 6\)/);
   assert.match(t, /Страны: UA 70/);
-  assert.doesNotMatch(t, /\d · всего|всё время|LVL 5|Цены|en 0|шапка|тему|ДЕЙСТВИЯ|ПРОГРАММА|ОТЗЫВЫ|Сегодня/);   // нулі й порожні розділи не показуються
+  assert.doesNotMatch(t, /\d · всего|всё время|LVL 5|Цены|en 0|шапка|тему|ДЕЙСТВИЯ|ПРОГРАММА|ОТЗЫВЫ|Сегодня/);
 });
 
 test('звіт за весь час: окремий заголовок, скачування з лічильника, програма й відгуки за весь час', async () => {
@@ -57,7 +55,7 @@ test('звіт за весь час: окремий заголовок, скач
   assert.match(t, /Версии: 1\.11\.0 — 4 · 1\.10\.2 — 2 · 1\.10\.0 — 3 · 1\.9\.0 — 1 · старее — 3\n/);
   assert.match(t, /^📊 LEVEL UP · отчёт за всё время\n/);
   assert.match(t, /Посещения: 1 200\n/);
-  assert.match(t, /Скачали: 5\n    с кнопок сайта 3 — это 0% посетителей, остальное — по прямой ссылке/);   // лічильник c (5) більший за кнопки (3)
+  assert.match(t, /Скачали: 5\n    с кнопок сайта 3 — это 0% посетителей, остальное — по прямой ссылке/);
   assert.match(t, /Страны: UA 800 · PL 50/);
   assert.match(t, /💻 ПРОГРАММА\n  Установок всего: 2\n  Пользовались за последние 7 дней: 1 · сегодня: 1\n  Открыли один день и бросили: 1 из 2/);
   assert.match(t, /⭐ ОТЗЫВЫ НА САЙТЕ\n  Опубликовано: 7\n  ⏳ Ждут проверки: 2/);
@@ -86,12 +84,12 @@ test('звіт: без відвідувань за тиждень, але зі �
   assert.doesNotMatch(t, /не было|ДОЧИТАЛИ/);
 });
 
-const D = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);   // день n днів тому
+const D = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 test('звіт: розділ «Программа» — активні, нові, повернулися, кинули', async () => {
   const act = [{f: D(10), c: 5, w: 2, t: 1}, {f: D(9), c: 1, w: 0, t: 0}, {f: D(3), c: 2, w: 2, t: 0}, {f: D(5), c: 1, w: 1, t: 0}];
   const t = await report({DB: fakeDB([], [], [], [], act)});
   assert.match(t, /💻 ПРОГРАММА\n  Пользовались за 7 дней: 3 · сегодня: 1\n  Новые установки: 2\n  Вернулись через неделю: 1 из 2/);
-  assert.doesNotMatch(t, /бросили|Установок всего/);   // це — у звіті за весь час
+  assert.doesNotMatch(t, /бросили|Установок всего/);
 });
 test('/a: пише день лише з правильним номером і версією', async () => {
   const runs = [], DB = {prepare: sql => ({bind: (...a) => ({run: async () => runs.push(a)})})};
@@ -101,7 +99,6 @@ test('/a: пише день лише з правильним номером і �
   assert.deepEqual(runs[0].slice(1), ['abc123def456ghi789jkl012', '1.9.0']);
 });
 
-// відгуки: у базу — неопублікованим, адміну — повідомлення з посиланнями; пастка й порожні поля відсікаються
 const rvDB = () => { const runs = []; return {runs, prepare: sql => ({bind: (...a) => ({first: async () => (runs.push([sql, a]), {id: 7}), run: async () => runs.push([sql, a])})})}; };
 const post = body => new Request('https://dl.x/review', {method: 'POST', headers: UA, body: new URLSearchParams(body)});
 test('POST /review: зберігає й надсилає адміну на перевірку', async () => {
@@ -144,7 +141,7 @@ test('звіт: «Первые шаги» — лише установки з д�
   const t = await report({DB: fakeDB([], [], act, st, [])}, 0, false);
   assert.match(t, /🚀 ПЕРВЫЕ ШАГИ В ПРОГРАММЕ \(установки с \d\d\.\d\d\)\n  Установили: 5\n  Прошли знакомство: 4 \(80%\)\n  Выбрали или создали привычку: 2 \(40%\)\n  Отметили выполнение: 1 \(20%\)\n  Вернулись на другой день: 2 \(40%\)\n  💡 Больше всего теряем между «Прошли знакомство» и «Выбрали или создали привычку» — 2 из 5/);
   const wk = await report({DB: fakeDB([], [], [], [], act, st)});
-  assert.doesNotMatch(wk, /ПЕРВЫЕ ШАГИ/);   // за останні 7 днів ніхто не встановлював
+  assert.doesNotMatch(wk, /ПЕРВЫЕ ШАГИ/);
 });
 test('без таблиці st: звіт і /a працюють, розділу «Первые шаги» немає', async () => {
   const DB = fakeDB(R({view_ru: 10}), [], [], [], [{id: 'a', f: D(3), c: 1, w: 1, t: 0}]), p = DB.prepare;
