@@ -35,3 +35,10 @@ Commit in a branch, restore tag before larger changes. Push only on the owner's 
 `git -c credential.helper= -c "credential.helper=!'C:/Program Files/GitHub CLI/gh.exe' auth git-credential" push origin main`
 (plain `git push` hangs on a sign-in window). If rejected: `git fetch`, `git rebase origin/main` (GitHub adds its own `CNAME` commits).
 Counter deploy (`tools/counter`) only from `main`, by the owner; tests: `node --test --test-concurrency=6 tools/counter`. Details in the private runbook.
+
+## Consumers
+The counter (`tools/counter/worker.js`, dl.levelup-tracker.com) serves other projects. Before changing a path, parameter, auth or response shape, update every consumer in step or ask its session to.
+- levelup-bot (`src/admin.js`, `src/index.js`, `src/watch.js`): `GET /pending?key=` → JSON array `id, at, lang, name, stars, text` (also its health check); `POST /rv` with header `x-key`, form `id`, `ok` (1 publish, 0 delete) → plain text; `GET /report?key=&send=0[&all=1]` → plain text.
+- LEVEL UP app (`app/js/feedback.js`): `GET /a?id=&v=[&s=onb,habit,done]` → 204; step keys must match `STEPS` in the worker.
+- This site (`index.html`, `const CNT`): `/e?k=`, `/dl?from=`, `/reviews`, `POST /review`, `/count`, `/ver`.
+- levelup-discord texts link `/dl?from=discord&v=src_…`.
