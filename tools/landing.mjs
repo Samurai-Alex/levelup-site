@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {PACKS_LIVE, PACK_URLS, PACK_TEXT} from './packs.mjs';
 import {VS_URLS, VS_TEXT} from './compare.mjs';
+import {ART_URLS, ART_TEXT, ART_LIST} from './articles.mjs';
 import {ORIGIN, HOME, esc, ANALYTICS, OG_IMAGE, fileVer, docHeader, docFooter} from './site.mjs';
 
 export const LANDING = {
@@ -60,6 +61,8 @@ const C = {
 
 if (PACKS_LIVE) { Object.assign(LANDING, PACK_URLS); Object.assign(C, PACK_TEXT); }
 Object.assign(LANDING, VS_URLS); Object.assign(C, VS_TEXT);
+Object.assign(LANDING, ART_URLS); Object.assign(C, ART_TEXT);
+for (const l of Object.keys(ART_LIST)) C.habits[l].s.push([ART_LIST[l], {links: Object.keys(ART_URLS)}]);
 
 export function buildLanding(site) {
   const css = `/docs.css?v=${fileVer('docs.css')}`, og = OG_IMAGE();
@@ -67,7 +70,12 @@ export function buildLanding(site) {
     const T = C[id][l], U = UI[l], home = HOME[l] + '?s=seo';
     const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => { if (!LANDING[k]) throw new Error(`${id}: немає сторінки {${k}}`); return LANDING[k][l]; });
     const table = rows => `<div class="tw"><table>${rows.map((r, i) => `<tr>${r.map((x, j) => i && j ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>`;
-    const ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'LEVEL UP', alternateName: 'LEVEL UP Tracker', operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: id === 'money' ? 'FinanceApplication' : 'LifestyleApplication',
+    const art = C[id].art, shot = C[id].img ? `<img class="shot" src="/img/${l}/${C[id].img}" alt="${esc(U.alt)}" loading="lazy">` : '';
+    const body = b => b.table ? table(b.table) : b.links ? `<ul>${b.links.map(k => `<li><a href="${LANDING[k][l]}">${esc(C[k][l].h1)}</a></li>`).join('')}</ul>`
+      : Array.isArray(b) ? `<ul>${b.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : b.split('\n\n').map(p => `<p>${fill(p)}</p>`).join('\n');
+    const ld = art ? {'@context': 'https://schema.org', '@type': 'Article', headline: T.h1, description: T.d, url: ORIGIN + P[l], inLanguage: l, image: ORIGIN + '/img/og.png',
+      author: {'@type': 'Organization', name: 'LEVEL UP'}, publisher: {'@type': 'Organization', name: 'LEVEL UP', logo: {'@type': 'ImageObject', url: ORIGIN + '/img/icon.png'}}}
+      : {'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'LEVEL UP', alternateName: 'LEVEL UP Tracker', operatingSystem: 'Windows 10, Windows 11, Android 7.0+', applicationCategory: id === 'money' ? 'FinanceApplication' : 'LifestyleApplication',
       description: T.d, url: ORIGIN + P[l], inLanguage: l, image: ORIGIN + '/img/og.png', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}};
     const faq = {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: T.q.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))};
     const html = `<!doctype html>
@@ -96,11 +104,11 @@ ${docHeader(l, k => P[k])}
 <main class="wrap">
 <h1>${esc(T.h1)}</h1>
 <p class="lead">${esc(T.lead)}</p>
-<img class="shot" src="/img/${l}/${C[id].img}" alt="${esc(U.alt)}" loading="lazy">
-${T.s.map(([h, b]) => `<h2>${esc(h)}</h2>\n${b.table ? table(b.table) : Array.isArray(b) ? `<ul>${b.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${fill(b)}</p>`}`).join('\n')}
+${art ? '' : shot}
+${T.s.map(([h, b]) => `<h2>${esc(h)}</h2>\n${body(b)}`).join('\n')}
 <h2>${esc(U.faq)}</h2>
 ${T.q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
-<div class="cta"><a class="b" href="${home}">${esc(U.dl)}</a><p>${esc(U.meta)}</p></div>
+${art ? shot + '\n' : ''}<div class="cta"><a class="b" href="${home}">${esc(U.dl)}</a><p>${esc(U.meta)}</p></div>
 <p><a href="${HOME[l]}">${esc(U.more)}</a></p>
 </main>
 ${docFooter(l)}
