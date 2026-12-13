@@ -2,9 +2,11 @@
 import {execSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import {gateSnapshot, gateDiff} from './vt-gate.mjs';
 
 const SITE = path.resolve(import.meta.dirname, '..');
 const STATE = path.join(SITE, '.claude', 'vt-state.json');
+const GATE = process.argv.includes('--gate') && path.join(SITE, '.claude', 'vt-gate.json');
 const REPO = 'Samurai-Alex/habit-tracker-updates', TAG = 'levelup', FILE = 'Level-Up-setup.exe';
 const VT = 'https://www.virustotal.com/api/v3';
 
@@ -33,7 +35,7 @@ if (!a) {
   // a fresh upload takes minutes to analyse; the card has no date until then
   for (let i = 0; i < 20 && !a?.last_analysis_date; i++) { await wait(30000); a = await card(); }
 }
-if (!a?.last_analysis_date) { console.log('Файл ещё в очереди на VirusTotal, повтори проверку позже'); process.exit(0); }
+if (!a?.last_analysis_date) { console.log(GATE ? 'CHANGED: new upload still queued on VT' : 'Файл ещё в очереди на VirusTotal, повтори проверку позже'); process.exit(0); }
 if ((Date.now() / 1000 - a.last_analysis_date) / 3600 > 20) {
   // older than a day: rescan to see detections removed after false-positive reports
   // (the file card updates with a delay, so the verdict comes from the analysis itself)
@@ -54,6 +56,13 @@ Object.assign(st, {version, checked: new Date().toISOString(), scanned: new Date
   clean: !Object.keys(flagged).length, report: `https://www.virustotal.com/gui/file/${hash}`});
 fs.mkdirSync(path.dirname(STATE), {recursive: true});
 fs.writeFileSync(STATE, JSON.stringify(st, null, 2));
+
+if (GATE) {
+  const diff = gateDiff(fs.existsSync(GATE) ? JSON.parse(fs.readFileSync(GATE, 'utf8')) : undefined, st);
+  fs.writeFileSync(GATE, JSON.stringify(gateSnapshot(st)));
+  console.log(diff ? 'CHANGED: ' + diff : 'UNCHANGED');
+  process.exit(0);
+}
 
 console.log(`LEVEL UP ${version}  sha256 ${hash}`);
 console.log(`Скан: ${st.scanned}  вредоносно ${stats.malicious}, подозрительно ${stats.suspicious}, чисто ${stats.undetected}`);
