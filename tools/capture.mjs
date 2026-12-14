@@ -71,7 +71,9 @@ const crop = async (name, from, to, fixH = 0, fit = false, minW = 0) => {
 const shotLvl4 = async l => {
   await ev(`{ const nm = t('hp.morning'); if (!hpHave(nm)) S.habits.push({id: uid(), name: nm, color: PALETTE[S.habits.length % PALETTE.length], icon: 'ti:sunrise'});
     const tx = t('qkPh', {c: qkEx()}).replace(/ · /g, ', '); UI.qk = {text: tx, res: parseQuickAll(tx)}; } 1`);
-  await page('home'); await ev(`[...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')).forEach((e, i) => { if (i !== 1) e.style.visibility = 'hidden'; }); 1`); await sleep(300);
+  await page('home'); await ev(`[...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')).forEach((e, i) => { if (i !== 1) e.style.visibility = 'hidden'; });
+    // owner's choice: the mic beside the receipt camera even with text typed (the app then shows only the arrow)
+    { const f = document.querySelector('#page .tk-f'); f.querySelector('.tk-in').insertAdjacentHTML('beforebegin', '<button class="tk-in" style="right:var(--tk)">' + IC('microphone', '', 20) + '</button>'); f.querySelector('.inp').style.paddingRight = 'calc(var(--tk) * 2)'; } 1`); await sleep(300);
   await crop(`${l}/lvl4`, 1, 2, 0, true, 720);   // min 720: in ru the row with the x button wraps otherwise; field only: a new habit with no history lowers the header percent and streak
 };
 // card and crypto are random in the demo (crypto prices also refresh), so the month change is pinned to about +4% via the card
@@ -110,27 +112,26 @@ try {
   if (!only || only === 'lvl') for (const l of CL) {
     await cmd('Emulation.setDeviceMetricsOverride', {width: W, height: 1700, deviceScaleFactor: 1, mobile: false});   // taller window: the app renders the page only inside the window
     await setup(l);
-    await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); save(); 1`);   // good but not perfect day: done and not done both visible; budgets have room, no red over-limit
+    await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4, vit: S.health.vits.slice(0, 2).map(v => v.id), steps: 7500}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); save(); 1`);   // good but not perfect day: done and not done both visible; budgets have room, no red over-limit
     // '250 ml glass · 1.5 l' wrapped to three lines in the narrow column
     await page('health'); await ev(`document.head.insertAdjacentHTML('beforeend', '<style>.lbl small{white-space:nowrap}</style>'); 1`);
     await ev(`{ const cs = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')), a = cs[0], b = cs[1];
       let p = b; while (!p.parentElement.contains(a)) p = p.parentElement; let q = a; while (q.parentElement !== p.parentElement) q = q.parentElement;
       for (let n = q.nextElementSibling; n && n !== p; n = n.nextElementSibling) n.style.display = 'none';   // hide the Charts button between the total and the rows
-      cs[5].remove();
       document.querySelector('#page .hl-date').style.visibility = 'hidden'; } 1`);   // the site lays the Health/Sport tabs over this corner
-    await crop(`${l}/lvl2`, 0, 5, 0, true);
+    await crop(`${l}/lvl2`, 0, 9, 0, true);
     await ev(`{ const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
       S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
       const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } 1`);
     await ev(`UI.fx = {...(UI.fx || {}), srec: 0, stypes: 1}; UI.spMore = true; 1`); await page('sport');   // not a click: its render() in background Chrome only runs during the shot and restores what was removed
-    await ev(`{ const hero = document.querySelector('#page .fm-hero'), two = document.querySelector('#page .fm-two'); document.querySelector('#page .fm-q')?.remove(); document.querySelector('#page .prg-new')?.remove(); [...two.children].slice(1).forEach(e => e.remove()); two.style.gridTemplateColumns = '1fr';   // by class, not by card index
+    await ev(`{ const hero = document.querySelector('#page .fm-hero'); document.querySelector('#page .fm-q')?.remove();   // hero, training program, by day and history as the tab shows them, without the quick-add row
       const io = [...hero.querySelectorAll('.sp-more > span')]; io[0].remove(); io.at(-1).remove();   // drop the red week-over-week delta and km per month
-      document.querySelectorAll('.sp-gb').forEach(e => e.style.maxWidth = 'none'); document.querySelector('#page .sp-gear')?.style.setProperty('display', 'none'); document.querySelector('.sp-wk').style.gridTemplateColumns = 'repeat(7,minmax(0,1fr))'; } 1`);
+      } 1`);
     await ev(`{ const cs = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')), a = cs[0], b = cs[1]; let p = b; while (!p.parentElement.contains(a)) p = p.parentElement; let q = a; while (q.parentElement !== p.parentElement) q = q.parentElement; for (let n = q.nextElementSibling; n && n !== p; n = n.nextElementSibling) n.style.display = 'none'; } 1`);
-    await sleep(400); await crop(`${l}/lvl2b`, 0, 2, 0, true);
+    await sleep(400); await crop(`${l}/lvl2b`, 0, 4, 0, true);
     // category name on one line (it wraps in the app)
-    await page('finance'); await ev(`document.querySelectorAll('.fm-cat').forEach(e => e.style.gridTemplateColumns = '22px minmax(80px,190px) 1fr 80px'); 1`); await ev(`{ const cs = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')); let n = cs[1]; while (n.parentElement !== cs[0].parentElement) n = n.parentElement; for (let m = n.nextElementSibling; m && !m.contains(cs[2]); m = m.nextElementSibling) m.style.display = 'none'; cs[3].style.display = 'none'; cs[2].parentElement.style.gridTemplateColumns = '1fr'; } 1`), await sleep(300);
-    await crop(`${l}/lvl3`, 0, 3, 0, true, 860);   // min 860 so the month summary stays on one line
+    await page('finance'); await ev(`document.querySelectorAll('.fm-cat').forEach(e => e.style.gridTemplateColumns = '22px minmax(80px,190px) 1fr 80px'); 1`); await ev(`{ const cs = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')); let n = cs[1]; while (n.parentElement !== cs[0].parentElement) n = n.parentElement; for (let m = n.nextElementSibling; m && !m.contains(cs[2]); m = m.nextElementSibling) m.style.display = 'none'; } 1`), await sleep(300);
+    await crop(`${l}/lvl3`, 0, 4, 0, true, 860);   // total, quick add, where the money goes and recent operations; min 860 keeps the month summary on one line
     await ev(`${CAP_UP} UI.fin = 'capital'; UI.fx = {...(UI.fx || {}), cdyn: 1}; 1`); await page('finance'); await ev(`{   // total, where the money is, goals and the month chart: the whole Capital tab without the view switch
       const all = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')), a = all[0], b = all[1]; let p = b; while (!p.parentElement.contains(a)) p = p.parentElement; let q = a; while (q.parentElement !== p.parentElement) q = q.parentElement;
       for (let n = q.nextElementSibling; n && n !== p; n = n.nextElementSibling) n.style.display = 'none'; } 1`); await sleep(300); await crop(`${l}/lvl3b`, 0, 4, 0, true);
@@ -228,6 +229,8 @@ try {
       S.rw = {...(S.rw || {}), live: 'levelup'}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive']); }   // the live background unlocks at a higher level; the demo forces it
       TEXT_Z.l = 1.2; S.textSize = 'l'; S.cardStyle = 'glass';   // larger text so +XP and the bar read; glass cards show the live background
       { const xi = xpInfo(); S.xpKeep = (+S.xpKeep || 0) + 50 + 59 - xi.xp; }   // level 2 at 59/65 XP so the bar visibly fills; closing the day reaches level 3
+      // the larger text narrows the header below the app's 700px break and the ring drops under the text; keep the one-row header of a full-screen window
+      document.head.insertAdjacentHTML('beforeend', '<style>.hero-q{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"txt rings side"!important}</style>');
       save(); document.documentElement.classList.remove('noxp'); UI.page = 'home'; render({nav: true}); window.scrollTo(0, 0); 1`);
     await sleep(3500);
     const target = () => ev(`(() => { const r = [...document.querySelectorAll('#page .tdw [data-act="toggle"]')].find(x => !x.classList.contains('on')).getBoundingClientRect(); return [r.left + 20, r.top + r.height / 2]; })()`);
