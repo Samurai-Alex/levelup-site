@@ -160,8 +160,8 @@ html:not(.andr) .if-an,html:not(.mo) .if-mo,.andr .no-an,.mo .no-mo{display:none
 .price.now .n{font-size:20px;line-height:1.35}
 .price.soon .pill{background:var(--card2);color:var(--muted)}.price.soon .n{color:var(--muted)}
 .price .d{margin:0;color:var(--text);font-size:14px}
-.ibtn{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}.ibtn .m{color:var(--muted);font-size:12px}.ibtn .nwl{margin-left:-12px}.ibtn .nwl::before{content:"· "}
-.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(820px,calc(100% - 40px));margin:40px auto 0;text-align:left}
+.ibtn{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}.ibtn .m{color:var(--muted);font-size:12px}.ibtn .nwl{margin-left:-12px}.ibtn .nwl::before{content:"· "}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:min(1120px,calc(100% - 40px));margin:40px auto 0;text-align:left}   /* as wide as the section grids so the card is shorter */
 .dev p{color:var(--muted);margin:0 0 12px}
 .dev .more{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:700;display:inline-block;margin-bottom:18px}
 .dev .more[hidden]{display:none}
@@ -185,10 +185,10 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .sh{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}.sh>div{width:100%;background:#0c120d;border-top:1px solid rgba(31,184,70,.45);border-radius:16px 16px 0 0;padding:18px 16px 22px}.sh p{margin:0 0 14px;font-size:14px;text-align:center}.sh nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh nav a{display:block;text-align:center;padding:13px 8px;border-radius:10px;border:1px solid rgba(31,184,70,.45);color:var(--text);text-decoration:none;font-size:14px}.sh nav a:first-child{background:var(--acc);color:#050605;border-color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:var(--card2);border:1px solid rgba(31,184,70,.45);border-radius:12px;padding:12px 16px;font-size:14px;max-width:calc(100% - 32px);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--acc);font-family:var(--pixel);font-size:12px;line-height:1;align-self:center;flex:none;display:inline-block;transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after,.ssb::after{content:"+";color:var(--acc);font-family:var(--pixel);font-size:12px;line-height:1;align-self:center;flex:none;display:inline-block;transition:transform .25s}
+details[open] summary::after,.ssb[aria-expanded="true"]::after{transform:rotate(45deg)}
 .qm{background:none;border:0;padding:0;margin:4px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.qm>summary{justify-content:center;gap:12px;width:max-content;margin:0 auto 12px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.qm>summary:hover{border-color:rgba(31,184,70,.5)}
-.ssd{background:none;background-image:none;border:0;padding:0;margin:22px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.ssd>summary{justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 auto;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.ssd>summary:hover{border-color:rgba(31,184,70,.5)}.ssd[open]>summary{margin-bottom:4px}#install .ssd>summary{margin-left:0}#more .mrd,#more .mrd summary{padding:0}#more .mrd>summary{padding:10px 20px}@media (max-width:600px){.ssd>summary{border-radius:14px}}
+.ssd{background:none;background-image:none;border:0;padding:0;margin:22px 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}.ssd>summary,.ssb{justify-content:center;gap:12px;width:max-content;max-width:100%;margin:0 auto;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card2);font-size:14px}.ssd>summary:hover,.ssb:hover{border-color:rgba(31,184,70,.5)}.ssb{display:flex;margin:0;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ssd[open]>summary{margin-bottom:4px}#install .ssd>summary{margin-left:0}#more .mrd,#more .mrd summary{padding:0}#more .mrd>summary{padding:10px 20px}@media (max-width:600px){.ssd>summary,.ssb{border-radius:14px}}   /* the blue-window help opens from the download row so the section stays short */
 .zh{justify-self:end;display:inline-flex;align-items:center;gap:7px;margin-top:-6px;color:var(--muted);font:500 13px var(--sans)}.zh svg{width:16px;height:16px;color:var(--acc)}
 details p{color:var(--muted);margin:10px 0 0;font-size:14px}
 details.flash{animation:flash 1.6s ease-out}
@@ -351,8 +351,8 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
     <div class="step"><h3 class="no-an" data-i="s2">Запусти</h3><h3 class="if-an" data-i="s2A">Установи</h3><p class="no-an" data-i="s2d">Открой файл. Если Windows покажет синее окно, смотри ниже.</p><p class="if-an" data-i="s2dA">Открой файл. Телефон попросит разрешить установку из этого источника: разреши один раз.</p></div>
     <div class="step"><h3 data-i="s3">Готово</h3><p data-i="s3d">Выбери привычки из списка или добавь свои и начни свой первый день.</p></div>
   </div>
-  <div class="ibtn"><a class="btn main dl" href="#"><svg class="no-an" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg><svg class="if-an" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.77 0-3.43.39-4.92 1.06L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="no-an no-mo" data-i="dl">Скачать для Windows</span><span class="if-an" data-i="dlA">Скачать для Android</span><span class="if-mo" data-i="dlm">Отправить ссылку на компьютер</span></a><span class="no-an m" data-i="iMeta">Windows 10 и 11</span><span class="if-an m" data-i="iMetaA">Android 7 и новее</span><span class="m nwl"><a href="/news.html" data-i="nNews">Что нового</a><span id="nwAgo"></span></span></div>
-  <details class="ssd no-an"><summary data-i="ssH">Windows показала синее окно? Как запустить</summary><div class="ss">
+  <div class="ibtn"><a class="btn main dl" href="#"><svg class="no-an" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.4z"/></svg><svg class="if-an" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.77 0-3.43.39-4.92 1.06L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="no-an no-mo" data-i="dl">Скачать для Windows</span><span class="if-an" data-i="dlA">Скачать для Android</span><span class="if-mo" data-i="dlm">Отправить ссылку на компьютер</span></a><span class="no-an m" data-i="iMeta">Windows 10 и 11</span><span class="if-an m" data-i="iMetaA">Android 7 и новее</span><span class="m nwl"><a href="/news.html" data-i="nNews">Что нового</a><span id="nwAgo"></span></span><button type="button" class="ssb no-an" aria-expanded="false" aria-controls="ssw" data-i="ssH">Windows показала синее окно? Как запустить</button></div>
+  <div class="ssd no-an" id="ssw" hidden><div class="ss">
     <div><p data-i="ssP">Так Windows встречает новые программы, у которых ещё мало скачиваний. Вируса в LEVEL UP нет.</p><ol><li data-i="ss1" data-html>Нажми <b>«Подробнее»</b></li><li data-i="ss2" data-html>Затем <b>«Выполнить в любом случае»</b></li></ol></div>
     <div class="win" aria-hidden="true">
       <div class="t" data-i="wT">Система Windows защитила ваш компьютер</div>
@@ -360,7 +360,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
       <div style="margin-top:10px"><span class="u" data-i="wMore">Подробнее</span></div>
       <div class="r"><span class="hl" data-i="wRun">Выполнить в любом случае</span><span data-i="wNo">Не выполнять</span></div>
     </div>
-  </div></details>
+  </div></div>
 </div></section>
 
 <section id="maker">
@@ -558,6 +558,7 @@ addEventListener('scroll', xpScroll, {passive: true}); xpScroll();
 const qo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); qo.unobserve(e.target); } }), {threshold: .6});
 document.querySelectorAll('.qc').forEach(q => qo.observe(q));
 // a plain anchor shows nothing: the answer is collapsed
+document.querySelector(".ssb").onclick = e => { const b = e.currentTarget, o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o); document.getElementById("ssw").hidden = !o; };
 function showPrivacy() { const d = document.getElementById('privacy'); d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'center'}); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); }
 document.querySelectorAll('a[href="#privacy"]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#privacy'); showPrivacy(); });
 if (location.hash === '#privacy') addEventListener('load', showPrivacy, {once: true});   // after images, so the scroll target stays put
