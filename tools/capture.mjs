@@ -79,7 +79,8 @@ const CAP_UP = `{ const P = S.fin.cap.places[0], k = Object.keys(P.hist).sort().
 // rates a year back so Capital does not wait for the network (no rate = 'rate not loaded' card)
 const RATES = `{ const r = {USD: 41.6, EUR: 48.3, RUB: 0.52, PLN: 11.4, GBP: 55.2}; for (let i = 0; i < 400; i++) S.fin.rates[shiftDays(keyOf(new Date()), -i)] = {...r}; }`;
 // day phrase in every shot: no English inserts in uk/ru, and matched to the day, not the generic 'any' one
-const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`__seed(13); setLang('${l}'); S = demoState(); S.fin.rates = S.fin.rates || {}; ${RATES} ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';   // glass cards on the live background, as in the video; it unlocks at a higher level, so the demo forces it
+// vcWay: plain Chrome has no voice, the desktop app shows the mic on an empty field
+const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`vcWay = () => 'cloud'; __seed(13); setLang('${l}'); S = demoState(); S.fin.rates = S.fin.rates || {}; ${RATES} ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';   // glass cards on the live background, as in the video; it unlocks at a higher level, so the demo forces it
   { const p0 = pickSofia; pickSofia = () => { let h; for (let i = 0; i < 80; i++) { h = p0(); const tx = h.replace(/<[^>]+>/g, '').replace(/LEVEL UP/g, ''); if ((PHRASES()[sofiaLast] || [])[2] !== 'any' && (LANG === 'en' || !/[A-Za-z]{3,}/.test(tx))) break; } return h; }; }
   save(); hideModal(); UI.welcome = false; YD = buildYear(S.year); render({nav: true}); 1`); await sleep(1500); };
 const page = async (p, theme = 'levelup') => { await ev(`hideModal(); S.theme = '${theme}'; applyTheme(); UI.page = '${p}'; window.__noR = 0; render({nav: true}); window.scrollTo(0, 0); 1`); await sleep(1600); };
@@ -115,7 +116,8 @@ try {
     await ev(`{ const cs = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')), a = cs[0], b = cs[1];
       let p = b; while (!p.parentElement.contains(a)) p = p.parentElement; let q = a; while (q.parentElement !== p.parentElement) q = q.parentElement;
       for (let n = q.nextElementSibling; n && n !== p; n = n.nextElementSibling) n.style.display = 'none';   // hide the Charts button between the total and the rows
-      cs[5].remove(); } 1`);
+      cs[5].remove();
+      document.querySelector('#page .hl-date').style.visibility = 'hidden'; } 1`);   // the site lays the Health/Sport tabs over this corner
     await crop(`${l}/lvl2`, 0, 5, 0, true);
     await ev(`{ const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
       S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
@@ -129,10 +131,9 @@ try {
     // category name on one line (it wraps in the app)
     await page('finance'); await ev(`document.querySelectorAll('.fm-cat').forEach(e => e.style.gridTemplateColumns = '22px minmax(80px,190px) 1fr 80px'); 1`); await ev(`{ const cs = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')); let n = cs[1]; while (n.parentElement !== cs[0].parentElement) n = n.parentElement; for (let m = n.nextElementSibling; m && !m.contains(cs[2]); m = m.nextElementSibling) m.style.display = 'none'; cs[3].style.display = 'none'; cs[2].parentElement.style.gridTemplateColumns = '1fr'; } 1`), await sleep(300);
     await crop(`${l}/lvl3`, 0, 3, 0, true, 860);   // min 860 so the month summary stays on one line
-    await ev(`${CAP_UP} UI.fin = 'capital'; UI.fx = {...(UI.fx || {}), cdyn: 1}; 1`); await page('finance'); await ev(`{ document.querySelectorAll('#page .fm-two').forEach(e => e.remove());   // since 1.11 the Money and Goals cards are .fm-two too
-      const cc = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')).pop(), cs = getComputedStyle(cc); cc.style.paddingTop = (parseFloat(cs.paddingTop) + 14) + 'px'; cc.style.paddingBottom = (parseFloat(cs.paddingBottom) + 14) + 'px';
+    await ev(`${CAP_UP} UI.fin = 'capital'; UI.fx = {...(UI.fx || {}), cdyn: 1}; 1`); await page('finance'); await ev(`{   // total, where the money is, goals and the month chart: the whole Capital tab without the view switch
       const all = [...document.querySelectorAll('#page .card')].filter(e => !e.parentElement.closest('.card')), a = all[0], b = all[1]; let p = b; while (!p.parentElement.contains(a)) p = p.parentElement; let q = a; while (q.parentElement !== p.parentElement) q = q.parentElement;
-      for (let n = q.nextElementSibling; n && n !== p; n = n.nextElementSibling) n.style.display = 'none'; } 1`); await sleep(300); await crop(`${l}/lvl3b`, 0, 2, 0, true);
+      for (let n = q.nextElementSibling; n && n !== p; n = n.nextElementSibling) n.style.display = 'none'; } 1`); await sleep(300); await crop(`${l}/lvl3b`, 0, 4, 0, true);
     // Assets (crypto portfolio) is not shown on the site: LVL 3 is about the budget (owner decision)
     await ev(`document.getElementById('page').style.maxWidth = ''; 1`);
     await ev(`UI.fin = 'budget'; 1`);
