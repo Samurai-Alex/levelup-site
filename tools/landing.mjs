@@ -6,13 +6,14 @@ import {ART_URLS, ART_TEXT, ART_LIST} from './articles.mjs';
 import {ORIGIN, HOME, esc, ANALYTICS, OG_IMAGE, fileVer, docHeader, docFooter} from './site.mjs';
 
 export const LANDING = {
-  habits: {ru: '/trekker-privychek.html', uk: '/uk/trekker-zvychok.html', en: '/en/habit-tracker.html'},
-  money: {ru: '/uchet-rashodov.html', uk: '/uk/oblik-vytrat.html', en: '/en/expense-tracker.html'},
+  habits: {ru: '/trekker-privychek.html', uk: '/uk/trekker-zvychok.html', en: '/en/habit-tracker.html', pl: '/pl/tracker-nawykow.html'},
+  money: {ru: '/uchet-rashodov.html', uk: '/uk/oblik-vytrat.html', en: '/en/expense-tracker.html', pl: '/pl/kontrola-wydatkow.html'},
 };
 const UI = {
   ru: {dl: 'Скачать бесплатно', meta: 'Windows 10 / 11 и Android 7+ · без аккаунта · бесплатно в бете', faq: 'Вопросы', more: 'Все возможности LEVEL UP', alt: 'Окно программы LEVEL UP'},
   uk: {dl: 'Завантажити безкоштовно', meta: 'Windows 10 / 11 і Android 7+ · без облікового запису · безкоштовно в беті', faq: 'Питання', more: 'Усі можливості LEVEL UP', alt: 'Вікно програми LEVEL UP'},
   en: {dl: 'Download for free', meta: 'Windows 10 / 11 and Android 7+ · no account · free during the beta', faq: 'Questions', more: 'Everything LEVEL UP can do', alt: 'The LEVEL UP app window'},
+  pl: {dl: 'Pobierz za darmo', meta: 'Windows 10 / 11 i Android 7+ · bez konta · za darmo w becie', faq: 'Pytania', more: 'Wszystko, co potrafi LEVEL UP', alt: 'Okno aplikacji LEVEL UP'},
 };
 const C = {
   habits: {
@@ -35,6 +36,12 @@ const C = {
         ['Why on your computer', 'Your phone distracts you with notifications, and you spend the day at your computer anyway. Habits, money and fitness in one window, with no account and no ads. Your data stays on your PC; no internet needed.'],
         ['More than habits', 'The same app has <a href="{money}">expense tracking and budgets</a>, fitness, health and English practice. Hide the tabs you don’t need.']],
       q: [['Is it free?', 'Yes. Download it before release and it stays free for you forever.'], ['Which systems does it run on?', 'Windows 10 and 11, plus Android 7 and newer: the APK downloads from this site. A closed test is running on Google Play. No iPhone or Mac version yet.'], ['Do I need an account?', 'No. Download, install and tick your first habit right away.']]},
+    pl: {t: 'Tracker nawyków na Windows — za darmo | LEVEL UP', d: 'Darmowy tracker nawyków na Windows 10 i 11: odhaczenia dają XP i poziomy, do tego serie dni, przypomnienia i statystyki. Bez konta, działa offline.',
+      h1: 'Tracker nawyków na Windows', lead: 'LEVEL UP to aplikacja na komputer, w której nawyki stają się grą: każde odhaczenie daje XP, rośnie twój poziom, odblokowujesz tytuły i nagrody. Za darmo, dopóki trwa beta.',
+      s: [['Co potrafi', ['Gotowe nawyki do wyboru albo własne, z ikoną i kolorem', 'XP za każde odhaczenie, poziomy, 7 tytułów i ponad 30 osiągnięć', 'Serie dni z rzędu i zamrożenie serii: 2 dni w miesiącu, gdy zachorujesz', 'Przypomnienia o wybranej porze', 'Mapy aktywności i podsumowania tygodnia, miesiąca i roku', '„Twoja ścieżka”: programy na 30 dni w trzech etapach, z medalem na końcu']],
+        ['Dlaczego na komputerze', 'Telefon rozprasza powiadomieniami, a przy komputerze i tak spędzasz cały dzień. Nawyki, pieniądze i sport w jednym oknie, bez konta i bez reklam. Dane zostają tylko u ciebie, internet nie jest potrzebny.'],
+        ['Nie tylko nawyki', 'W aplikacji jest też <a href="{money}">kontrola wydatków i budżet</a>, sport, zdrowie i angielski. Zbędne zakładki możesz ukryć.']],
+      q: [['Czy to jest darmowe?', 'Tak. Jeśli pobierzesz aplikację przed premierą, zostanie dla ciebie darmowa na zawsze.'], ['Na jakich systemach działa?', 'Windows 10 i 11 oraz Android 7 i nowsze: plik APK pobierzesz z tej strony. W Google Play trwają zamknięte testy. Wersji na iPhone’a i Maca na razie nie ma.'], ['Czy potrzebuję konta?', 'Nie. Pobierasz, instalujesz i od razu odhaczasz pierwszy nawyk.']]},
   },
   money: {
     img: 'lvl3.webp',
@@ -56,6 +63,12 @@ const C = {
         ['Why not a spreadsheet', 'A spreadsheet is easy to abandon: open the file, find the row, don’t break the formulas. Here an expense takes a couple of seconds, and totals and charts add up by themselves.'],
         ['Your money stays with you', 'No account and no bank connection. Everything is stored on your computer, with automatic backups to a folder of your choice, such as OneDrive. The app also has a <a href="{habits}">habit tracker</a> and fitness.']],
       q: [['Is it free?', 'Yes. Download it before release and it stays free for you forever.'], ['Does it connect to my bank?', 'No. You log entries yourself: as a phrase, by hand or from a receipt photo. In return, your data goes nowhere.'], ['Which systems does it run on?', 'Windows 10 and 11, plus Android 7 and newer (APK from this site). Phone and computer sync by a code, with no sign-up.']]},
+    pl: {t: 'Kontrola wydatków na PC — za darmo na Windows | LEVEL UP', d: 'Aplikacja do kontroli wydatków i przychodów na komputerze: budżet w kategoriach, limity, płatności cykliczne i majątek co miesiąc. Za darmo, bez konta, offline.',
+      h1: 'Kontrola wydatków na PC', lead: 'LEVEL UP to aplikacja na Windows, w której wydatek zapisujesz jednym zdaniem. Wpisujesz „kawa 15” i wydatek od razu trafia do właściwej kategorii. Widzisz, ile możesz wydać dziennie i na co idą pieniądze.',
+      s: [['Co potrafi', ['Przychody i wydatki w kategoriach, limity na miesiąc', 'Podpowiedź, ile możesz wydać dziennie, żeby zmieścić się w limicie', 'Płatności cykliczne i rachunki z przypomnieniem 1 lub 3 dni wcześniej', 'Kilka walut i aktualne kursy', '„Majątek”: ile masz pieniędzy w sumie i jak rosną', 'Cele oszczędnościowe', 'Z darmowym AI zdjęcie paragonu od razu zamienia się w operacje']],
+        ['Dlaczego nie arkusz', 'Budżet w Excelu łatwo porzucić: trzeba otworzyć plik, znaleźć wiersz i nie zepsuć formuł. Tu wydatek zapisujesz w kilka sekund, a sumy i wykresy liczą się same.'],
+        ['Twoje pieniądze zostają u ciebie', 'Bez konta i bez łączenia z bankiem. Wszystko jest zapisane na twoim komputerze, a kopie zapasowe trafiają do twojego folderu, na przykład w OneDrive. W aplikacji jest też <a href="{habits}">tracker nawyków</a> i sport.']],
+      q: [['Czy to jest darmowe?', 'Tak. Jeśli pobierzesz aplikację przed premierą, zostanie dla ciebie darmowa na zawsze.'], ['Czy aplikacja łączy się z bankiem?', 'Nie. Operacje zapisujesz sam: jednym zdaniem, ręcznie albo ze zdjęcia paragonu. Za to twoje dane nigdzie nie wychodzą.'], ['Na jakich systemach działa?', 'Windows 10 i 11 oraz Android 7 i nowsze (plik APK z tej strony). Telefon i komputer synchronizują się przez kod, bez rejestracji.']]},
   },
 };
 
@@ -87,6 +100,7 @@ export function buildLanding(site) {
 <meta name="description" content="${esc(T.d)}">
 <link rel="canonical" href="${ORIGIN}${P[l]}">
 ${Object.entries(P).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href="${ORIGIN}${p}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${ORIGIN}${P.en}">
 <meta property="og:title" content="${esc(T.h1)} — LEVEL UP"><meta property="og:description" content="${esc(T.d)}"><meta property="og:image" content="${og}"><meta property="og:url" content="${ORIGIN}${P[l]}">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="${css}">

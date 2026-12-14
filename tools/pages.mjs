@@ -54,10 +54,10 @@ for (const [l, p] of Object.entries(PAGES)) {
     [/\n<meta property="og:locale"[^\n]*/g, ''],
     [/\n<link rel="alternate" hreflang[^\n]*/g, '', n + 1],
     [/(<link rel="canonical"[^\n]*)/, `$1\n${alt}\n<meta property="og:locale" content="${LOCALE[l]}">`],
-    [/(["`(])\/img\/(ru|uk|en)\//g, `$1/img/${l}/`, '+'],
+    [/(["`(])\/img\/(ru|uk|en|pl)\//g, `$1/img/${l}/`, '+'],
     [/\n<script type="application\/ld\+json">[^\n]*/g, ''],
     [/(<meta property="og:locale"[^\n]*)/, (m, a) => `${a}\n<script type="application/ld+json">${ldJson(l, p, T)}</script>`],   // a function: "$14.99" in the texts would be read as group $1 in a replacement string
-    [/href="\/(?:uk\/|en\/)?([a-z-]+)\.html"/g, (m, f) => { const id = Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : DOC_NAMES.includes(f) ? `href="${docUrl(l, f)}"` : m; }, '+'],
+    [/href="\/(?:uk\/|en\/|pl\/)?([a-z-]+)\.html"/g, (m, f) => { const id = Object.keys(LANDING).find(k => Object.values(LANDING[k]).some(u => u.endsWith('/' + f + '.html'))); return id ? `href="${LANDING[id][l]}"` : DOC_NAMES.includes(f) ? `href="${docUrl(l, f)}"` : m; }, '+'],
     [/<ul data-docs>[\s\S]*?<\/ul>/, () => `<ul data-docs>${FOOT_DOCS.map(d => `<li><a href="${docUrl(l, d)}">${DOC_T[l][d]}</a></li>`).join('')}</ul>`],
     [/(<a [^>]*data-l="(\w+)"[^>]*?)( class="on")?>/g, (m, a, dl) => a + (dl === l ? ' class="on"' : '') + '>', n],
   ].reduce((s, [re, to, k]) => swap(s, re, to, k), src);

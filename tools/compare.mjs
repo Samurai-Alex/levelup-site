@@ -1,11 +1,12 @@
 export const VS_URLS = {
-  habitica: {ru: '/levelup-ili-habitica.html', uk: '/uk/levelup-chy-habitica.html', en: '/en/levelup-vs-habitica.html'},
-  notion: {ru: '/levelup-ili-notion.html', uk: '/uk/levelup-chy-notion.html', en: '/en/levelup-vs-notion.html'},
+  habitica: {ru: '/levelup-ili-habitica.html', uk: '/uk/levelup-chy-habitica.html', en: '/en/levelup-vs-habitica.html', pl: '/pl/levelup-czy-habitica.html'},
+  notion: {ru: '/levelup-ili-notion.html', uk: '/uk/levelup-chy-notion.html', en: '/en/levelup-vs-notion.html', pl: '/pl/levelup-czy-notion.html'},
 };
 const FREE = {
   ru: ['Это бесплатно?', 'Да. Если скачаешь программу до релиза, она останется для тебя бесплатной навсегда.'],
   uk: ['Це безкоштовно?', 'Так. Якщо завантажиш програму до релізу, вона залишиться для тебе безкоштовною назавжди.'],
   en: ['Is it free?', 'Yes. Download it before release and it stays free for you forever.'],
+  pl: ['Czy to jest darmowe?', 'Tak. Jeśli pobierzesz aplikację przed premierą, zostanie dla ciebie darmowa na zawsze.'],
 };
 export const VS_TEXT = {
   habitica: {
@@ -58,6 +59,22 @@ export const VS_TEXT = {
         ['When LEVEL UP is better', 'If you spend the day at your computer and want habits, money and fitness in one window. No account, no ads, your data never leaves your PC, and the game doesn’t punish you: a missed day costs no health, and you can freeze a streak for 2 days a month. More on the <a href="{habits}">habit tracker for Windows</a>.'],
         ['Start in a minute', 'Pick habits from a ready-made list or a whole set for your goal, say a <a href="{morning}">morning routine</a> or <a href="{student}">habits for students</a>. Untick anything you don’t need.']],
       q: [['Can I import my Habitica data?', 'Not yet, there’s no import. But habits are quick to add from the ready-made list or a set.'], ['Is LEVEL UP on phones?', 'Yes, for Android 7 and newer: the APK downloads from the site’s home page and syncs with your computer. A closed test is running on Google Play.'], FREE.en]},
+    pl: {t: 'LEVEL UP czy Habitica: tracker nawyków jak gra na Windows', d: 'LEVEL UP i Habitica: obie aplikacje zmieniają nawyki w grę. Czym się różnią: urządzenia, konto, dane, budżet i sport. Uczciwie o mocnych stronach każdej.',
+      h1: 'LEVEL UP czy Habitica', lead: 'Obie aplikacje zmieniają nawyki w grę: za odhaczenia dostajesz XP i poziomy. Habitica to internetowe RPG z awatarem, questami i drużyną. LEVEL UP to aplikacja na Windows, w której obok nawyków masz budżet, sport i zdrowie, a dane zostają na twoim komputerze.',
+      s: [['W skrócie', {table: [['', 'LEVEL UP', 'Habitica'],
+          ['Gdzie działa', 'Windows 10 i 11, Android 7+', 'Strona i aplikacje na telefon'],
+          ['Konto', 'Niepotrzebne', 'Wymagane'],
+          ['Gdzie są dane', 'Na twoich urządzeniach', 'Na serwerach Habitiki'],
+          ['Bez internetu', 'Działa', 'Działa tylko online'],
+          ['Gra', 'XP, poziomy, 7 tytułów, ponad 30 osiągnięć, motywy i żywe tła', 'Awatar, złoto, ekwipunek, zwierzaki, questy; za pominięcia tracisz zdrowie'],
+          ['Ze znajomymi', 'Nie', 'Drużyny, gildie, wspólne questy'],
+          ['Budżet i wydatki', 'Tak: kategorie, limity, majątek', 'Nie'],
+          ['Sport i zdrowie', 'Tak: treningi, sen, woda, nastrój', 'Nie'],
+          ['Cena', 'Za darmo w becie', 'Za darmo, jest też płatna subskrypcja']]}],
+        ['Kiedy lepsza jest Habitica', 'Jeśli chcesz grać ze znajomymi w drużynie i razem przechodzić questy, Habitica powstała właśnie do tego. Działa od lat, ma dużą społeczność i otwarty kod.'],
+        ['Kiedy lepszy jest LEVEL UP', 'Jeśli spędzasz dzień przy komputerze i chcesz mieć nawyki, pieniądze i sport w jednym oknie. Bez konta i reklam, dane nie trafiają do internetu, a gra nie karze: za pominięcie nie tracisz zdrowia, a serię możesz zamrozić na 2 dni w miesiącu. Więcej: <a href="{habits}">tracker nawyków na Windows</a>.'],
+        ['Start w minutę', 'Wybierz nawyki z gotowej listy albo cały zestaw pod swój cel, na przykład <a href="{morning}">poranny rytuał</a> albo <a href="{student}">nawyki dla studenta</a>. Zbędne możesz odznaczyć.']],
+      q: [['Czy mogę przenieść dane z Habitiki?', 'Na razie nie, importu nie ma. Ale nawyki szybko dodasz z gotowej listy albo zestawu.'], ['Czy LEVEL UP działa na telefonie?', 'Tak, na Androidzie 7 i nowszym: plik APK pobierzesz ze strony głównej, a dane synchronizują się z komputerem. W Google Play trwają zamknięte testy.'], FREE.pl]},
   },
   notion: {
     img: 'home.webp',
@@ -106,5 +123,20 @@ export const VS_TEXT = {
         ['When LEVEL UP is better', 'If Notion templates keep getting abandoned: a table doesn’t remind you or reward you. Here a habit takes one click, XP and levels grow before your eyes, and <a href="{money}">expense tracking</a> and fitness sit right next to it. No internet or account needed.'],
         ['Start in a minute', 'Nothing to build: pick habits from a ready-made list or a set for your goal, say <a href="{focus}">productivity habits</a> or an <a href="{cushion}">emergency fund</a>.']],
       q: [['Can I use both?', 'Of course: notes and projects in Notion, daily habits and spending in LEVEL UP.'], ['Does it sync between devices?', 'Yes: an Android phone and your computer sync by a code or QR, with no sign-up. Data is encrypted on the device, so the developer cannot read it.'], FREE.en]},
+    pl: {t: 'LEVEL UP czy Notion: tracker nawyków bez szablonów', d: 'Tracker nawyków w Notion czy gotowa aplikacja? Porównanie LEVEL UP i szablonów Notion: konfiguracja, motywacja, statystyki, budżet, dane i praca bez internetu.',
+      h1: 'LEVEL UP czy Notion', lead: 'W Notion tracker nawyków składasz z szablonu: tabela, checkboxy, formuły. LEVEL UP to gotowa aplikacja na Windows, w której wszystko jest już ustawione, a za każde odhaczenie dostajesz XP.',
+      s: [['W skrócie', {table: [['', 'LEVEL UP', 'Notion'],
+          ['Co to jest', 'Gotowy tracker nawyków i budżetu', 'Kreator notatek i baz danych'],
+          ['Konfiguracja', 'Wybierasz nawyki albo zestaw i gotowe', 'Szablon albo własna tabela z formułami'],
+          ['Motywacja', 'XP, poziomy, tytuły, serie dni', 'Checkboxy i formuły, które ustawiasz sam'],
+          ['Statystyki', 'Mapy aktywności, podsumowania tygodnia, miesiąca i roku liczą się same', 'Budujesz je sam'],
+          ['Budżet i sport', 'Wbudowane', 'Osobne szablony'],
+          ['Konto i dane', 'Bez konta, dane na twoich urządzeniach', 'Konto, dane w chmurze Notion'],
+          ['Urządzenia', 'Windows 10 i 11, Android 7+', 'Strona, komputer i telefon'],
+          ['Cena', 'Za darmo w becie', 'Darmowy plan do użytku osobistego']]}],
+        ['Kiedy lepszy jest Notion', 'Jeśli już prowadzisz w Notion notatki i projekty, potrzebujesz iPhone’a, Maca albo wspólnego dostępu dla zespołu, a dopasowywanie tabel do siebie sprawia ci frajdę.'],
+        ['Kiedy lepszy jest LEVEL UP', 'Jeśli szablony w Notion szybko idą w odstawkę: tabela sama nie przypomina o sobie i nie cieszy. Tu nawyk odhaczasz jednym kliknięciem, XP i poziom rosną na twoich oczach, a obok masz <a href="{money}">kontrolę wydatków</a> i sport. Bez internetu i bez konta.'],
+        ['Start w minutę', 'Nic nie musisz składać: wybierz nawyki z gotowej listy albo zestaw pod swój cel, na przykład <a href="{focus}">nawyki produktywności</a> albo <a href="{cushion}">poduszkę finansową</a>.']],
+      q: [['Mogę korzystać z obu?', 'Jasne: notatki i projekty w Notion, codzienne nawyki i wydatki w LEVEL UP.'], ['Czy jest synchronizacja między urządzeniami?', 'Tak, telefon z Androidem i komputer synchronizują się przez kod albo QR, bez rejestracji. Dane są szyfrowane na urządzeniu, więc twórca aplikacji nie może ich odczytać.'], FREE.pl]},
   },
 };

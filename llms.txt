@@ -22,11 +22,13 @@
 - [Home (English)](https://levelup-tracker.com/en/): features, install steps, pricing, FAQ
 - [Home (Ukrainian)](https://levelup-tracker.com/uk/)
 - [Home (Russian)](https://levelup-tracker.com/)
+- [Home (Polish)](https://levelup-tracker.com/pl/)
 - [Habit tracker for Windows](https://levelup-tracker.com/en/habit-tracker.html)
 - [Expense tracker for PC](https://levelup-tracker.com/en/expense-tracker.html)
 - [LEVEL UP vs Habitica](https://levelup-tracker.com/en/levelup-vs-habitica.html)
 - [LEVEL UP vs Notion](https://levelup-tracker.com/en/levelup-vs-notion.html)
 - [What's new](https://levelup-tracker.com/en/news.html): release notes
+- [Help articles on habits](https://levelup-tracker.com/en/start-on-monday.html): starting on Monday, a missed day, 21 days, no motivation, procrastination
 
 ## Policies
 
@@ -34,4 +36,4 @@
 - [Terms of use](https://levelup-tracker.com/en/terms.html)
 - [About the project](https://levelup-tracker.com/en/about.html)
 - [Contact](https://levelup-tracker.com/en/contact.html): support@levelup-tracker.com
-- Every page above also exists in Ukrainian (/uk/…) and Russian (site root, e.g. /about.html).
+- Every page above also exists in Ukrainian (/uk/…), Polish (/pl/…) and Russian (site root, e.g. /about.html).

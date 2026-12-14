@@ -1,408 +1,651 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://levelup-tracker.com/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/"/>
   </url>
-  <url><loc>https://levelup-tracker.com/about.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/about.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/about.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/about.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/about.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/about.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/about.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/about.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/about.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/terms.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/about.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/about.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/terms.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/terms.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/terms.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/terms.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/terms.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/terms.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/terms.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/terms.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/terms.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/terms.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/terms.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privacy.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/terms.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/terms.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privacy.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/privacy.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/privacy.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/privacy.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/privacy.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/privacy.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/privacy.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/privacy.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/contact.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/privacy.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/privacy.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/contact.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/contact.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/contact.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/contact.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/contact.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/contact.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/contact.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/contact.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/pl/contact.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/contact.html"/>
   </url>
   <url><loc>https://levelup-tracker.com/news.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/news.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/news.html"/>
   </url>
   <url><loc>https://levelup-tracker.com/uk/news.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/news.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/news.html"/>
   </url>
   <url><loc>https://levelup-tracker.com/en/news.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/news.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/news.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/delete-data.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/news.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/news.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/news.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/news.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/news.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/delete-data.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/delete-data.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/delete-data.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/delete-data.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/delete-data.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/delete-data.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/delete-data.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/delete-data.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/trekker-privychek.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/delete-data.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/delete-data.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/delete-data.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/trekker-privychek.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/trekker-privychek.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/trekker-zvychok.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habit-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/tracker-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/trekker-zvychok.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/trekker-zvychok.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/trekker-privychek.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/trekker-zvychok.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habit-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/tracker-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/habit-tracker.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/habit-tracker.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/trekker-privychek.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/trekker-zvychok.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habit-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/tracker-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uchet-rashodov.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/tracker-nawykow.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/trekker-privychek.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/trekker-zvychok.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habit-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/tracker-nawykow.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/uchet-rashodov.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/uchet-rashodov.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/oblik-vytrat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/expense-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/kontrola-wydatkow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/oblik-vytrat.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/oblik-vytrat.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/uchet-rashodov.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/oblik-vytrat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/expense-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/kontrola-wydatkow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/expense-tracker.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/expense-tracker.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/uchet-rashodov.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/oblik-vytrat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/expense-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/kontrola-wydatkow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privychki-dlya-studenta.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/kontrola-wydatkow.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/uchet-rashodov.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/oblik-vytrat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/expense-tracker.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/kontrola-wydatkow.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privychki-dlya-studenta.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-studenta.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-studenta.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-students.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-studenta.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-studenta.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-studenta.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-studenta.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-studenta.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-students.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-studenta.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/habits-for-students.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/habits-for-students.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-studenta.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-studenta.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-students.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-studenta.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privychki-dlya-frilansera.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/nawyki-dla-studenta.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-studenta.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-studenta.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-students.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-studenta.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privychki-dlya-frilansera.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-frilansera.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-frilansera.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-freelancera.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-frilansera.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-frilansera.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-frilansera.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-frilansera.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-freelancera.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/habits-for-freelancers.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/habits-for-freelancers.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-frilansera.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-frilansera.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-freelancera.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privychki-dlya-sporta.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/nawyki-dla-freelancera.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-frilansera.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-frilansera.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/habits-for-freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-dla-freelancera.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privychki-dlya-sporta.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-sporta.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-sportu.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/fitness-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-sportowe.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-sportu.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-sportu.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-sporta.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-sportu.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/fitness-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-sportowe.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/fitness-habits.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/fitness-habits.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-sporta.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-sportu.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/fitness-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-sportowe.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/finansovaya-podushka.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/nawyki-sportowe.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-sporta.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-sportu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/fitness-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-sportowe.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/finansovaya-podushka.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/finansovaya-podushka.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/finansova-podushka.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/emergency-fund.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poduszka-finansowa.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/finansova-podushka.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/finansova-podushka.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/finansovaya-podushka.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/finansova-podushka.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/emergency-fund.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poduszka-finansowa.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/emergency-fund.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/emergency-fund.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/finansovaya-podushka.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/finansova-podushka.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/emergency-fund.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poduszka-finansowa.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/utrenniy-ritual.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/poduszka-finansowa.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/finansovaya-podushka.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/finansova-podushka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/emergency-fund.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poduszka-finansowa.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/utrenniy-ritual.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/utrenniy-ritual.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/rankovyi-rytual.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/morning-routine.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poranna-rutyna.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/rankovyi-rytual.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/rankovyi-rytual.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/utrenniy-ritual.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/rankovyi-rytual.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/morning-routine.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poranna-rutyna.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/morning-routine.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/morning-routine.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/utrenniy-ritual.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/rankovyi-rytual.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/morning-routine.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poranna-rutyna.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/zdorovyy-son.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/poranna-rutyna.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/utrenniy-ritual.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/rankovyi-rytual.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/morning-routine.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/poranna-rutyna.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/zdorovyy-son.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/zdorovyy-son.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zdorovyi-son.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/healthy-sleep-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zdrowy-sen.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zdorovyi-son.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zdorovyi-son.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/zdorovyy-son.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zdorovyi-son.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/healthy-sleep-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zdrowy-sen.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/healthy-sleep-habits.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/healthy-sleep-habits.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/zdorovyy-son.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zdorovyi-son.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/healthy-sleep-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zdrowy-sen.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privychki-dlya-pohudeniya.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/zdrowy-sen.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/zdorovyy-son.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zdorovyi-son.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/healthy-sleep-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zdrowy-sen.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privychki-dlya-pohudeniya.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-pohudeniya.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-skhudnennya.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/weight-loss-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-na-odchudzanie.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-skhudnennya.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-skhudnennya.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-pohudeniya.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-skhudnennya.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/weight-loss-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-na-odchudzanie.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/weight-loss-habits.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/weight-loss-habits.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-pohudeniya.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-skhudnennya.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/weight-loss-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-na-odchudzanie.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/bez-vrednyh-privychek.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/nawyki-na-odchudzanie.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-pohudeniya.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-skhudnennya.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/weight-loss-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-na-odchudzanie.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/bez-vrednyh-privychek.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/bez-vrednyh-privychek.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/bez-shkidlyvyh-zvychok.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/quit-bad-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/rzucanie-zlych-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/bez-shkidlyvyh-zvychok.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/bez-shkidlyvyh-zvychok.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/bez-vrednyh-privychek.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/bez-shkidlyvyh-zvychok.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/quit-bad-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/rzucanie-zlych-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/quit-bad-habits.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/quit-bad-habits.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/bez-vrednyh-privychek.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/bez-shkidlyvyh-zvychok.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/quit-bad-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/rzucanie-zlych-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/spokoystvie-i-balans.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/rzucanie-zlych-nawykow.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/bez-vrednyh-privychek.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/bez-shkidlyvyh-zvychok.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/quit-bad-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/rzucanie-zlych-nawykow.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/spokoystvie-i-balans.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/spokoystvie-i-balans.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/spokii-i-balans.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/calm-and-balance.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/spokoj-i-rownowaga.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/spokii-i-balans.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/spokii-i-balans.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/spokoystvie-i-balans.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/spokii-i-balans.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/calm-and-balance.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/spokoj-i-rownowaga.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/calm-and-balance.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/calm-and-balance.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/spokoystvie-i-balans.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/spokii-i-balans.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/calm-and-balance.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/spokoj-i-rownowaga.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privychki-dlya-produktivnosti.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/spokoj-i-rownowaga.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/spokoystvie-i-balans.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/spokii-i-balans.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/calm-and-balance.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/spokoj-i-rownowaga.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privychki-dlya-produktivnosti.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-produktivnosti.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-produktyvnosti.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/productivity-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-produktywnosci.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-produktyvnosti.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zvychky-dlya-produktyvnosti.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-produktivnosti.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-produktyvnosti.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/productivity-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-produktywnosci.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/productivity-habits.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/productivity-habits.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-produktivnosti.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-produktyvnosti.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/productivity-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-produktywnosci.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/levelup-ili-habitica.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/nawyki-produktywnosci.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychki-dlya-produktivnosti.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychky-dlya-produktyvnosti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/productivity-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyki-produktywnosci.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/levelup-ili-habitica.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-habitica.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-habitica.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-habitica.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-habitica.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/levelup-chy-habitica.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/levelup-chy-habitica.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-habitica.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-habitica.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-habitica.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-habitica.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/levelup-vs-habitica.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/levelup-vs-habitica.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-habitica.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-habitica.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-habitica.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-habitica.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/levelup-ili-notion.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/levelup-czy-habitica.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-habitica.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-habitica.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-habitica.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-habitica.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/levelup-ili-notion.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-notion.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-notion.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-notion.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/levelup-chy-notion.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/levelup-chy-notion.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-notion.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-notion.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-notion.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/levelup-vs-notion.html</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://levelup-tracker.com/en/levelup-vs-notion.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-notion.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-notion.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-notion.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/nachnu-s-ponedelnika.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/levelup-czy-notion.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/levelup-ili-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/levelup-chy-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/levelup-vs-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/levelup-czy-notion.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/nachnu-s-ponedelnika.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/nachnu-s-ponedelnika.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/pochnu-z-ponedilka.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/start-on-monday.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zaczne-od-poniedzialku.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/pochnu-z-ponedilka.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/pochnu-z-ponedilka.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/nachnu-s-ponedelnika.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/pochnu-z-ponedilka.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/start-on-monday.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zaczne-od-poniedzialku.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/start-on-monday.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/start-on-monday.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/nachnu-s-ponedelnika.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/pochnu-z-ponedilka.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/start-on-monday.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zaczne-od-poniedzialku.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/kak-ne-brosit-nachatoe.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/zaczne-od-poniedzialku.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/nachnu-s-ponedelnika.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/pochnu-z-ponedilka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/start-on-monday.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/zaczne-od-poniedzialku.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/kak-ne-brosit-nachatoe.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-ne-brosit-nachatoe.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-ne-kynuty-pochate.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-quitting-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-nie-porzucac-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/yak-ne-kynuty-pochate.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/yak-ne-kynuty-pochate.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-ne-brosit-nachatoe.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-ne-kynuty-pochate.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-quitting-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-nie-porzucac-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/stop-quitting-habits.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/stop-quitting-habits.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-ne-brosit-nachatoe.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-ne-kynuty-pochate.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-quitting-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-nie-porzucac-nawykow.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/propustil-den.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/jak-nie-porzucac-nawykow.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-ne-brosit-nachatoe.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-ne-kynuty-pochate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-quitting-habits.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-nie-porzucac-nawykow.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/propustil-den.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/propustil-den.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/propustyv-den.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/never-miss-twice.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/opuszczony-dzien.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/propustyv-den.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/propustyv-den.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/propustil-den.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/propustyv-den.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/never-miss-twice.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/opuszczony-dzien.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/never-miss-twice.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/never-miss-twice.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/propustil-den.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/propustyv-den.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/never-miss-twice.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/opuszczony-dzien.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/privychka-za-21-den.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/opuszczony-dzien.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/propustil-den.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/propustyv-den.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/never-miss-twice.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/opuszczony-dzien.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/privychka-za-21-den.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychka-za-21-den.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychka-za-21-den.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/how-long-to-form-a-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyk-w-21-dni.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/zvychka-za-21-den.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/zvychka-za-21-den.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychka-za-21-den.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychka-za-21-den.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/how-long-to-form-a-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyk-w-21-dni.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/how-long-to-form-a-habit.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/how-long-to-form-a-habit.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychka-za-21-den.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychka-za-21-den.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/how-long-to-form-a-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyk-w-21-dni.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/net-motivatsii.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/nawyk-w-21-dni.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privychka-za-21-den.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/zvychka-za-21-den.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/how-long-to-form-a-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/nawyk-w-21-dni.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/net-motivatsii.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/net-motivatsii.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/nemaye-motyvatsiyi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/no-motivation.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/brak-motywacji.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/nemaye-motyvatsiyi.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/nemaye-motyvatsiyi.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/net-motivatsii.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/nemaye-motyvatsiyi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/no-motivation.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/brak-motywacji.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/no-motivation.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/no-motivation.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/net-motivatsii.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/nemaye-motyvatsiyi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/no-motivation.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/brak-motywacji.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/kak-perestat-otkladyvat.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/pl/brak-motywacji.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/net-motivatsii.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/nemaye-motyvatsiyi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/no-motivation.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/brak-motywacji.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/kak-perestat-otkladyvat.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-perestat-otkladyvat.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-perestaty-vidkladaty.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-procrastinating.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-przestac-odkladac.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/uk/yak-perestaty-vidkladaty.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/uk/yak-perestaty-vidkladaty.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-perestat-otkladyvat.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-perestaty-vidkladaty.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-procrastinating.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-przestac-odkladac.html"/>
   </url>
-  <url><loc>https://levelup-tracker.com/en/stop-procrastinating.html</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://levelup-tracker.com/en/stop-procrastinating.html</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-perestat-otkladyvat.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-perestaty-vidkladaty.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-procrastinating.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-przestac-odkladac.html"/>
+  </url>
+  <url><loc>https://levelup-tracker.com/pl/jak-przestac-odkladac.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/kak-perestat-otkladyvat.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/yak-perestaty-vidkladaty.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/stop-procrastinating.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/jak-przestac-odkladac.html"/>
   </url>
 </urlset>

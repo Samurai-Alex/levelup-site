@@ -4,33 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Политика конфиденциальности — LEVEL UP</title>
-<meta name="description" content="Какие данные обрабатывают программа и сайт LEVEL UP и как ими управлять.">
+<meta name="description" content="Какие данные обрабатывают программа и сайт LEVEL UP, что уходит в интернет и разработчику, как управлять своими данными и удалить их.">
 <link rel="canonical" href="https://levelup-tracker.com/privacy.html">
 <link rel="alternate" hreflang="ru" href="https://levelup-tracker.com/privacy.html">
 <link rel="alternate" hreflang="uk" href="https://levelup-tracker.com/uk/privacy.html">
 <link rel="alternate" hreflang="en" href="https://levelup-tracker.com/en/privacy.html">
+<link rel="alternate" hreflang="pl" href="https://levelup-tracker.com/pl/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://levelup-tracker.com/en/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="LEVEL UP">
 <meta property="og:title" content="Политика конфиденциальности — LEVEL UP">
-<meta property="og:description" content="Какие данные обрабатывают программа и сайт LEVEL UP и как ими управлять.">
+<meta property="og:description" content="Какие данные обрабатывают программа и сайт LEVEL UP, что уходит в интернет и разработчику, как управлять своими данными и удалить их.">
 <meta property="og:url" content="https://levelup-tracker.com/privacy.html">
 <meta property="og:image" content="https://levelup-tracker.com/img/og.png?v=17291344">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.png">
-<link rel="stylesheet" href="/docs.css?v=182f1dbd">
+<link rel="stylesheet" href="/docs.css?v=e24c7dda">
 <script defer src="https://analytics.plegoo.com/s.js" data-site="020a5691f9ac"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="/"><img src="/img/icon.png" alt=""><span>LEVEL UP</span></a>
-  <div class="lang" role="group" aria-label="Language"><a href="/uk/privacy.html" hreflang="uk" data-l="uk">UA</a><a href="/privacy.html" hreflang="ru" data-l="ru" class="on">RU</a><a href="/en/privacy.html" hreflang="en" data-l="en">EN</a></div></div></header>
+  <div class="lang" role="group" aria-label="Language"><a href="/uk/privacy.html" hreflang="uk" data-l="uk">UA</a><a href="/privacy.html" hreflang="ru" data-l="ru" class="on">RU</a><a href="/en/privacy.html" hreflang="en" data-l="en">EN</a><a href="/pl/privacy.html" hreflang="pl" data-l="pl">PL</a></div></div></header>
 <main class="wrap">
 
 <article data-l="ru" class="on">
 <h1>Политика конфиденциальности</h1>
-<p class="upd">Действует с 6 декабря 2026 года</p>
+<p class="upd">Действует с 14 декабря 2026 года</p>
 <div class="box">Коротко: всё, что вы записываете в LEVEL UP, хранится только на вашем устройстве — компьютере или телефоне. Учётной записи и рекламы нет. Синхронизация между устройствами зашифрована: разработчик не может прочитать ваши записи. Раз в день программа сообщает разработчику только то, что она запускалась (анонимный номер установки и версия), — без ваших записей. Остальное разработчик получает, только когда вы сами отправляете отзыв или согласились на отчёты об ошибках. Если вы пользуетесь ИИ без своего ключа, запрос проходит через сервер разработчика в Claude (Anthropic) и на этом сервере не сохраняется.</div>
 
 <h2>1. Кто обрабатывает данные</h2>
@@ -44,7 +45,7 @@
 <ul>
 <li><b>Курсы валют</b> — запрос к НБУ (bank.gov.ua), для белорусского рубля — к Нацбанку Беларуси (api.nbrb.by), а если они недоступны — к open.er-api.com и currency-api (jsDelivr). Передаётся только дата и валюта.</li>
 <li><b>Цены криптовалют</b> — запрос к CoinGecko, только если в «Капитале» записаны монеты. Передаются только идентификаторы монет и даты.</li>
-<li><b>Обновления</b> — на компьютере проверка новой версии на GitHub. На телефоне программа обновления не проверяет.</li>
+<li><b>Обновления</b> — на компьютере проверка новой версии на GitHub. На телефоне версия, скачанная с сайта, так же проверяет новую версию на GitHub; версию из Google Play обновляет сам Google Play.</li>
 <li><b>Модель распознавания голоса</b> — однократное скачивание с Hugging Face, если вы выбрали распознавание на компьютере.</li>
 <li><b>Голосовой ввод на телефоне</b> — речь распознаёт системный сервис телефона (обычно Google); звук может уходить на его серверы и обрабатывается по его правилам. Если вы добавили ключ ИИ, звук уходит в Groq или Google.</li>
 <li><b>ИИ-функции</b> — только если вы сами добавили ключ Groq или Google Gemini. Тогда в этот сервис уходит то, что нужно функции: фраза или запись голоса, фото чека, сводные цифры для выводов и итогов, а в чате «Спросите свои данные» — сводки записей с комментариями: операции и примечания к ним, названия привычек, тренировки, сводки здоровья за 60 дней (сон, вода, кофе, настроение, энергия, вес), заметки дня и сохранённые фразы для изучения языка. Ключ хранится только на этом устройстве. Обработку в этих сервисах регулируют их собственные политики.</li>
