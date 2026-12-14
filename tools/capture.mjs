@@ -82,7 +82,8 @@ const CAP_UP = `{ const P = S.fin.cap.places[0], k = Object.keys(P.hist).sort().
 const RATES = `{ const r = {USD: 41.6, EUR: 48.3, RUB: 0.52, PLN: 11.4, GBP: 55.2}; for (let i = 0; i < 400; i++) S.fin.rates[shiftDays(keyOf(new Date()), -i)] = {...r}; }`;
 // day phrase in every shot: no English inserts in uk/ru, and matched to the day, not the generic 'any' one
 // vcWay: plain Chrome has no voice, the desktop app shows the mic on an empty field
-const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`vcWay = () => 'cloud'; __seed(13); setLang('${l}'); S = demoState(); S.fin.rates = S.fin.rates || {}; ${RATES} ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';   // glass cards on the live background, as in the video; it unlocks at a higher level, so the demo forces it
+// new installs start with the classic flat cards (1.12.8 csClassic); site media keep the default look the videos show
+const setup = async l => { await cmd('Page.navigate', {url: URL_APP}); await sleep(3500); await ev(`vcWay = () => 'cloud'; __seed(13); setLang('${l}'); S = demoState(); delete S.cardStyle; S.fin.rates = S.fin.rates || {}; ${RATES} ${CAP_UP} S.lang = LANG; UI.sofia = null; S.uiStyle = 'pill'; S.errReports = false; S.survey = {done: 1}; S.seenVersion = '9.9.9'; S.es.level0 = 'A1'; document.documentElement.classList.add('noxp'); S.lastBackupAt = Date.now(); { const tk = keyOf(new Date()); S.checks[tk] = {}; S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; }); } UI.tdKeep = {}; S.habits.slice(0, 2).forEach(h => UI.tdKeep[h.id] = 1); S.rw = {...(S.rw || {}), live: 'levelup', fx: {levelup: {den: 2, spd: 1.2}}}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass';   // glass cards on the live background, as in the video; it unlocks at a higher level, so the demo forces it
   { const p0 = pickSofia; pickSofia = () => { let h; for (let i = 0; i < 80; i++) { h = p0(); const tx = h.replace(/<[^>]+>/g, '').replace(/LEVEL UP/g, ''); if ((PHRASES()[sofiaLast] || [])[2] !== 'any' && (LANG === 'en' || !/[A-Za-z]{3,}/.test(tx))) break; } return h; }; }
   save(); hideModal(); UI.welcome = false; YD = buildYear(S.year); render({nav: true}); 1`); await sleep(1500); };
 const page = async (p, theme = 'levelup') => { await ev(`hideModal(); S.theme = '${theme}'; applyTheme(); UI.page = '${p}'; window.__noR = 0; render({nav: true}); window.scrollTo(0, 0); 1`); await sleep(1600); };
@@ -149,13 +150,15 @@ try {
     await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
     for (const l of CL) {
       await setup(l);
-      await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); ${CAP_UP}
+      // LuAndroid: the APK has voice input, so the round button shows the mic on an empty field (bars: the theme hook calls it)
+      await ev(`window.LuAndroid = {bars() {}}; { const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4, vit: S.health.vits.slice(0, 2).map(v => v.id), steps: 7500}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); ${CAP_UP}
         { const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
         S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
         const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } save(); 1`);
       const PFH = 665;
-      for (const [name, p, pre, cut, screen] of [['m-home', 'home', '', [245, 677]], ['m-screen', 'home', '', [245, 677], true], ['m-health', 'health', '', [0, 395]], ['m-sport', 'sport', '', [235, 670]],
-        ['m-fin', 'finance', `UI.fin = 'budget';`, [372, 680]], ['m-cap', 'finance', `UI.fin = 'capital';`, [332, 447]]]) {
+      // cut: bands of the full-length tab to hide; Sport keeps the training program, as LVL 2 on the PC
+      for (const [name, p, pre, cut, screen] of [['m-home', 'home', '', [[245, 677]]], ['m-screen', 'home', '', [[245, 677]], true], ['m-health', 'health', '', [[0, 278]]],
+        ['m-sport', 'sport', '', [[236, 398], [478, 672]]], ['m-fin', 'finance', `UI.fin = 'budget';`, [[372, 680]]], ['m-cap', 'finance', `UI.fin = 'capital';`, [[332, 447]]]]) {
         await ev(`${pre} 1`); await page(p);
         // window as tall as the tab: the app draws cards only inside the window, and the cut bands come from full-length shots of this layout
         const h = await ev(`{ let d = document.scrollingElement.scrollHeight - innerHeight; for (const e of document.querySelectorAll('*')) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight - e.clientHeight > d) d = e.scrollHeight - e.clientHeight; } innerHeight + d }`);
@@ -163,11 +166,11 @@ try {
         if (!process.env.PHONE_LONG) {
           await freeze();
           // collect everything in the band first, then hide: otherwise lower blocks move up into the band and vanish too
-          const left = await ev(`(() => { const [a, b] = [${cut}], odd = [], hide = [];
-            const walk = el => { for (const c of [...el.children]) { const s = getComputedStyle(c); if (s.position === 'fixed' || s.display === 'none' || !c.getClientRects().length) continue;
+          const left = await ev(`(() => { const odd = [], hide = [];
+            const walk = (el, a, b) => { for (const c of [...el.children]) { const s = getComputedStyle(c); if (s.position === 'fixed' || s.display === 'none' || !c.getClientRects().length) continue;
               const r = c.getBoundingClientRect(), t = r.top + scrollY, d = r.bottom + scrollY; if (d <= a + 1 || t >= b - 1) continue;
-              if (t >= a - 2 && d <= b + 2) hide.push(c); else if (c.children.length) walk(c); else odd.push(c.className || c.tagName); } };
-            walk(document.querySelector('#page')); hide.forEach(c => c.style.display = 'none'); return odd.join(', '); })()`);
+              if (t >= a - 2 && d <= b + 2) hide.push(c); else if (c.children.length) walk(c, a, b); else odd.push(c.className || c.tagName); } };
+            for (const [a, b] of ${JSON.stringify(cut)}) walk(document.querySelector('#page'), a, b); hide.forEach(c => c.style.display = 'none'); return odd.join(', '); })()`);
           if (left) console.log('  ' + name + ': не вмістилось у смугу —', left);
           // m-screen: a whole phone screen with the tab bar, for the phone frame on the Android landing
           if (screen) await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
