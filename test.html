@@ -86,7 +86,7 @@ details p{margin:8px 0 0;color:var(--sub)}
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/"><img src="/img/icon.png" alt="">LEVEL UP</a><div class="hd"><button class="thm" id="thm" aria-label="Тема"></button><div class="lang"><button data-l="uk">UA</button><button data-l="ru">RU</button></div></div></header>
+<header><a class="logo" href="/"><img src="/img/icon.png" alt="">LEVEL UP</a><div class="hd"><button class="thm" id="thm" aria-label="Тема"></button><div class="lang"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></header>
 <main id="app"></main>
 </div>
 <script>
@@ -143,9 +143,32 @@ ru: {title: 'LEVEL UP: стань тестировщиком', kick: 'Закры
   shareT: 'Помоги выпустить LEVEL UP в Google Play: 3 шага, 2 минуты с телефона на Android.',
   finL: 'Квест выполнен', finH: 'Ты в тесте!', finP: 'Теперь 14 дней заходи в приложение раз в день, хватит минуты. <b>Не удаляй его и не выходи из группы</b>, иначе тест не засчитают. А LEVEL UP для тебя бесплатный навсегда.',
   dc: ['Сообщество тестеров', 'Сюда пиши об ошибках и идеях. Каждый месяц выбираем самого активного: «Тестер месяца».', 'Открыть Discord'],
-  thanks: 'Спасибо, что помогаешь!', ask: 'Вопросы: '}};
+  thanks: 'Спасибо, что помогаешь!', ask: 'Вопросы: '},
+en: {title: 'LEVEL UP: become a tester', kick: 'Closed testing', h1: 'Become a <b>LEVEL&nbsp;UP</b> tester',
+  lead: 'It is a game where you level up yourself: habits, health, money, sport and English. Help release it on Google Play: 3&nbsp;steps,&nbsp;2&nbsp;minutes.', shot: 'LEVEL UP home screen on a phone',
+  inapp: ['Open this page in Chrome', 'In the Telegram or Viber browser you cannot sign in to Google, so the test will not work.', 'Open in Chrome', 'Does not open? Tap ⋮ in the top right and choose “Open in browser”.'],
+  ios: ['The test is Android only', 'The app cannot be installed on iPhone or iPad yet. If you have an Android phone, open this link on it.'],
+  desk: ['Open on an Android phone', 'Point your phone camera at the code or send yourself this link.'],
+  free: 'Free forever for testers.',
+  quest: 'Step', progress: 'Progress', done: 'Done', again: 'Open again',
+  steps: [
+   {h: 'Join the testers group', p: 'Sign in with the same Gmail you use in Google Play on your phone.', b: 'Join the group', u: GROUP},
+   {h: 'Become a tester', p: 'Tap “Become a tester”.', b: 'Become a tester', u: TEST},
+   {h: 'Install the app', p: 'Not in Google Play yet? Wait half an hour.', b: 'Install from Google Play', u: PLAY}],
+  rulesH: 'The next 14 days', rules: ['Open the app once a day, a minute is enough.', '<b>Do not delete the app or leave the group</b>, or the test will not count.'],
+  faqH: 'Something not working?', faq: [
+   ['It says “app not available”', 'Most likely you joined the group with a different Gmail than the one in Google Play, or step 1 is not finished. In Play on your phone: profile icon, switch account.'],
+   ['The app is not in Google Play', 'After step 2 wait 10 to 30 minutes and open step 3 again.'],
+   ['I have an iPhone', 'The test is Android only, it will not work on iPhone.'],
+   ['How to send feedback', 'In the app, at the bottom: “More” → “Write to the developer”. Every bit of feedback matters, even “this is unclear”.']],
+  shareH: 'Invite a friend', shareP: 'Google releases the app once at least 12 people have tested it for 14 days. Send the link to friends with Android.', shareB: 'Share the link', copied: 'Link copied', copyFail: 'Copy the link: ',
+  shareT: 'Help release LEVEL UP on Google Play: 3 steps, 2 minutes from an Android phone.',
+  finL: 'Quest complete', finH: 'You are in the test!', finP: 'Now for 14 days open the app once a day, a minute is enough. <b>Do not delete it or leave the group</b>, or the test will not count. And LEVEL UP is free for you forever.',
+  dc: ['Testers community', 'Write here about bugs and ideas. Every month the most active one becomes “Tester of the month”. The community is in Russian.', 'Open Discord'],
+  thanks: 'Thanks for helping!', ask: 'Questions: '}};
 const S = {get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: localStorage may throw */ } }};
-let lang = S.get('lang', ''); if (lang !== 'uk' && lang !== 'ru') lang = /^ru/i.test(navigator.language) ? 'ru' : 'uk';
+// same first-visit rule as the home page
+let lang = S.get('lang', ''); if (!T[lang]) { const n = (navigator.language || 'en').slice(0, 2); lang = n === 'uk' ? 'uk' : n === 'ru' || n === 'be' ? 'ru' : 'en'; }
 let done = []; try { done = JSON.parse(S.get('lvTest', '[]')).filter(i => i === 0 || i === 1 || i === 2); } catch (e) { }
 // ?dev=inapp|ios|desktop|android only to check the banners on a computer
 const ua = navigator.userAgent, dev = new URLSearchParams(location.search).get('dev'),
