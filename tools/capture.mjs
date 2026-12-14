@@ -152,7 +152,7 @@ try {
         S.sport.sessions.filter(x => x.d >= mon).sort((p, q) => p.d < q.d ? -1 : 1).forEach((x, i) => { x.type = seq[i % seq.length]; if (x.type === 'gym' || x.type === 'home') x.km = 0; });
         const ty = S.sport.types = S.sport.types || {}; [['cardio', '#2ee66b'], ['gym', '#f5a524'], ['walk', '#5ec8e0'], ['home', '#9d8cf2']].forEach(([k, c]) => ty[k] = {...ty[k], color: c}); } save(); 1`);
       const PFH = 665;
-      for (const [name, p, pre, cut] of [['m-home', 'home', '', [245, 677]], ['m-health', 'health', '', [0, 395]], ['m-sport', 'sport', '', [235, 670]],
+      for (const [name, p, pre, cut, screen] of [['m-home', 'home', '', [245, 677]], ['m-screen', 'home', '', [245, 677], true], ['m-health', 'health', '', [0, 395]], ['m-sport', 'sport', '', [235, 670]],
         ['m-fin', 'finance', `UI.fin = 'budget';`, [372, 680]], ['m-cap', 'finance', `UI.fin = 'capital';`, [332, 447]]]) {
         await ev(`${pre} 1`); await page(p);
         // window as tall as the tab: the app draws cards only inside the window, and the cut bands come from full-length shots of this layout
@@ -167,8 +167,10 @@ try {
               if (t >= a - 2 && d <= b + 2) hide.push(c); else if (c.children.length) walk(c); else odd.push(c.className || c.tagName); } };
             walk(document.querySelector('#page')); hide.forEach(c => c.style.display = 'none'); return odd.join(', '); })()`);
           if (left) console.log('  ' + name + ': не вмістилось у смугу —', left);
-          await sleep(400);
-          const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86, clip: {x: 0, y: 0, width: PW, height: PFH, scale: 1}});
+          // m-screen: a whole phone screen with the tab bar, for the phone frame on the Android landing
+          if (screen) await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
+          await sleep(screen ? 1200 : 400);
+          const {result} = await cmd('Page.captureScreenshot', {format: 'webp', quality: 86, clip: {x: 0, y: 0, width: PW, height: screen ? PH : PFH, scale: 1}});
           fs.writeFileSync(path.join(IMG, l, name + '.webp'), Buffer.from(result.data, 'base64')); console.log(`img/${l}/${name}.webp`);
           await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
           continue;
