@@ -91,7 +91,7 @@ header .xpb{position:absolute;left:0;right:0;bottom:0;background:transparent}
 .dlc span{font:700 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .dlc b{font:400 18px var(--pixel);color:var(--acc);text-shadow:0 0 14px rgba(31,184,70,.35);font-variant-numeric:tabular-nums}
 .shot{margin:48px auto 0;border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px -30px rgba(31,184,70,.25)}
-section{padding:52px 0}.lvl{padding:72px 0}
+section{padding:52px 0}#sets,#more{padding-bottom:20px}   /* they end in a small centered button, a full gap looks empty */.lvl{padding:72px 0}
 .kicker{font-family:var(--pixel);font-size:11px;color:var(--acc);margin-bottom:14px;text-transform:uppercase}
 h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
 .sub{color:var(--muted);margin:0 0 34px;max-width:640px}
@@ -106,8 +106,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:800;letter-spacin
 .xpb{height:3px;background:var(--card2)}.xpb i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 10px var(--acc);transition:width .2s}
 .lvw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .rev .lvt{order:2}
-@media (min-width:901px){.rev .lvw{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-.wide .lvw{grid-template-columns:1fr;gap:30px}.wide .lvt{max-width:720px}
+@media (min-width:901px){.rev .lvw{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.lvm{position:relative}.lvm .seg{position:absolute;bottom:calc(100% + 16px)}}   /* tabs sit above the frame so the LVL bar lines up with the screenshot top */
 .qc{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 16px;margin-bottom:22px;font:400 11px/1.6 var(--pixel);color:var(--muted)}
 .qc b{color:var(--acc);font-weight:400}.qx{color:var(--text);white-space:nowrap}
 .qc i{position:absolute;left:16px;right:16px;bottom:8px;height:4px;border-radius:2px;background:var(--card2);overflow:hidden}
@@ -217,7 +216,7 @@ footer .wrap{display:grid;grid-template-columns:1fr auto auto;gap:28px 96px;alig
 @media (max-width:720px){.steps{grid-template-columns:1fr}}
 @media (max-width:600px){#more .grid{grid-template-columns:1fr;gap:10px}#more .mrd .grid>.f:last-child{grid-column:auto}#more .f{padding:14px}#more .f:not(.dk){display:grid;grid-template-columns:22px 1fr;column-gap:12px}#more .f svg{width:22px;height:22px;grid-row:span 2}#more .f h3{font-size:14px;margin:1px 0 4px}#more .f p{font-size:12px;line-height:1.5}
 .step{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:16px}.step::before{grid-row:span 2;margin:0}.step h3{margin:6px 0 2px}
-.steps,.prices{grid-template-columns:1fr}.qc{font-size:9px;padding:12px 14px 16px}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}section{padding:52px 0}.lvl{padding:36px 0}.ibtn{justify-content:center;row-gap:10px}.ibtn::before{content:"";flex-basis:100%;order:1}.ibtn .m{order:2}.andr .bar .btn span{display:inline}.andr .bar .logo span{display:none}.andr .bar{gap:8px}.andr .bar .btn{padding:8px 12px;gap:6px}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
+.steps,.prices{grid-template-columns:1fr}.qc{font-size:9px;padding:12px 14px 16px}.bar .btn span{display:none}.hero{padding-top:22px}.kick{margin-bottom:10px}.mhint{margin-top:10px}.lvl{padding:36px 0}.ibtn{justify-content:center;row-gap:10px}.ibtn::before{content:"";flex-basis:100%;order:1}.ibtn .m{order:2}.andr .bar .btn span{display:inline}.andr .bar .logo span{display:none}.andr .bar{gap:8px}.andr .bar .btn{padding:8px 12px;gap:6px}.bar{gap:12px}.logo{gap:8px}.logo span{font-size:11px;white-space:nowrap}.rv{transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}}
 </style>
 <script defer src="https://analytics.plegoo.com/s.js" data-site="020a5691f9ac"></script>
 </head>
