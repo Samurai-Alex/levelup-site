@@ -8,6 +8,7 @@ import path from 'node:path';
 import {SITE, LANGS, THEME_VIDEO} from './site.mjs';
 
 const APP = path.resolve(process.env.CAPTURE_APP || path.resolve(SITE, '../HabitTrackerApp/app')), IMG = path.join(SITE, 'img');
+const CL = process.env.CAPTURE_LANGS ? process.env.CAPTURE_LANGS.split(',') : LANGS;   // CAPTURE_LANGS=pl reshoots one language
 const FFMPEG = path.resolve(SITE, '../level-up-promo/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PAGES = ['home'];
@@ -98,14 +99,14 @@ try {
     window.Date = class extends R { constructor(...a) { super(...(a.length ? a : [R.now() + off])); } static now() { return R.now() + off; } };
     addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>#toast,#fx-notes,.hwx-flup,.fx-banner,.fx-conf{display:none!important}html.noxp .fx-xp{display:none!important}</style>')); })()`});
   await cmd('Page.navigate', {url: URL_APP}); await sleep(3500);
-  if (!only || only === 'shots') for (const l of LANGS) {
+  if (!only || only === 'shots') for (const l of CL) {
     fs.mkdirSync(path.join(IMG, l), {recursive: true});
     await setup(l);
     for (const p of PAGES) { await page(p);
       await shot(`${l}/${p}`); }
   }
 
-  if (!only || only === 'lvl') for (const l of LANGS) {
+  if (!only || only === 'lvl') for (const l of CL) {
     await cmd('Emulation.setDeviceMetricsOverride', {width: W, height: 1700, deviceScaleFactor: 1, mobile: false});   // taller window: the app renders the page only inside the window
     await setup(l);
     await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); save(); 1`);   // good but not perfect day: done and not done both visible; budgets have room, no red over-limit
@@ -138,13 +139,13 @@ try {
     await shotLvl4(l);
     await cmd('Emulation.setDeviceMetricsOverride', {width: W, height: H, deviceScaleFactor: 1, mobile: false});
   }
-  if (only === 'lvl4') for (const l of LANGS) { await setup(l); await shotLvl4(l); }
+  if (only === 'lvl4') for (const l of CL) { await setup(l); await shotLvl4(l); }
   // phone: the app switches to the mobile layout by UA (js/mobile.js IS_PHONE)
   if (only === 'phone') {
     const PW = 412, PH = 892;
     await cmd('Emulation.setUserAgentOverride', {userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
     await cmd('Emulation.setDeviceMetricsOverride', {width: PW, height: PH, deviceScaleFactor: 2, mobile: true});
-    for (const l of (process.env.CAPTURE_LANGS || LANGS.join(',')).split(',')) {
+    for (const l of CL) {
       await setup(l);
       await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); ${CAP_UP}
         { const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];
@@ -191,7 +192,7 @@ try {
       await sleep(500); await crop(`../.claude/mockups/sport/${k || 'week'}`, 0, k ? 3 : 2, 0, true);
     } }
 
-  if (!only || only === 'packs') for (const l of LANGS) {
+  if (!only || only === 'packs') for (const l of CL) {
     await setup(l);
     for (const [id, k] of Object.entries(PACK_APP)) {
       await ev(`S.habits = []; hideModal(); hpOpen(); UI.hp.tab = 'sets'; hpSetTog(UI.hp.sel, UI.hp.sets, '${k}', hpKeyHave); hpDraw();
@@ -204,7 +205,7 @@ try {
     }
   }
 
-  if (only === 'store') for (const l of LANGS) {
+  if (only === 'store') for (const l of CL) {
     await setup(l);
     await ev(`{ const k = keyOf(new Date()); S.health.days[k] = {...S.health.days[k], bed: '22:55', wake: '07:05', water: 6, coffee: 2, mood: 4, en: 4}; } S.fin.cats.forEach(c => { if (c.limit) c.limit = Math.round(c.limit * 1.15); }); ${CAP_UP}
       { const mon = mondayOf(keyOf(new Date())), seq = ['cardio', 'gym', 'cardio', 'home', 'walk', 'gym', 'walk'];   // varied workout types, as in LVL 2
@@ -217,7 +218,7 @@ try {
       fs.writeFileSync(path.join(dir, `${i + 1}-${p}.png`), Buffer.from(result.data, 'base64')); console.log(`tools/store/${l}/${i + 1}-${p}.png`);
     }
   }
-  if (!only || only === 'game') for (const l of LANGS) {
+  if (!only || only === 'game') for (const l of CL) {
     await setup(l);
     // Keep the habit: removing it drops the streak (days with at least half the habits) from 36 to 16-30, out of line with the other shots
     await ev(`{ const tk = keyOf(new Date()); S.habits.forEach((h, i) => { if (![5, 6, 7].includes(i)) S.checks[tk][h.id] = 1; else delete S.checks[tk][h.id]; }); } UI.tdKeep = {}; [0, 1, 2, 5, 6, 7].forEach(i => UI.tdKeep[S.habits[i].id] = 1); window.tdKeepOff = () => {};   // ticked habits stay in the list instead of collapsing into Done mid-clip
@@ -256,7 +257,7 @@ try {
     fs.rmSync(dir, {recursive: true, force: true});
   }
 
-  if (!only || only === 'themes') for (const l of LANGS) {
+  if (!only || only === 'themes') for (const l of CL) {
     // 'Own style' badge granted in advance, otherwise a banner pops up on theme change
     await setup(l);
     await ev(`S.rw = {...(S.rw || {}), fx: {}}; S.ach = S.ach || {}; S.ach.got = {...S.ach.got, aTheme: keyOf(new Date())}; { const rw = rwSet; window.rwSet = () => new Set([...rw(), 'bglive', 'bg:stars']); } S.cardStyle = 'glass'; TEXT_Z.l = 1.2; S.textSize = 'l'; save(); 1`);

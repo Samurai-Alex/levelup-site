@@ -1,33 +1,37 @@
 export const PACKS_LIVE = true;
 
 export const PACK_URLS = {
-  student: {ru: '/privychki-dlya-studenta.html', uk: '/uk/zvychky-dlya-studenta.html', en: '/en/habits-for-students.html'},
-  freelancer: {ru: '/privychki-dlya-frilansera.html', uk: '/uk/zvychky-dlya-frilansera.html', en: '/en/habits-for-freelancers.html'},
-  sport: {ru: '/privychki-dlya-sporta.html', uk: '/uk/zvychky-dlya-sportu.html', en: '/en/fitness-habits.html'},
-  cushion: {ru: '/finansovaya-podushka.html', uk: '/uk/finansova-podushka.html', en: '/en/emergency-fund.html'},
-  morning: {ru: '/utrenniy-ritual.html', uk: '/uk/rankovyi-rytual.html', en: '/en/morning-routine.html'},
-  sleep: {ru: '/zdorovyy-son.html', uk: '/uk/zdorovyi-son.html', en: '/en/healthy-sleep-habits.html'},
-  weight: {ru: '/privychki-dlya-pohudeniya.html', uk: '/uk/zvychky-dlya-skhudnennya.html', en: '/en/weight-loss-habits.html'},
-  quit: {ru: '/bez-vrednyh-privychek.html', uk: '/uk/bez-shkidlyvyh-zvychok.html', en: '/en/quit-bad-habits.html'},
-  calm: {ru: '/spokoystvie-i-balans.html', uk: '/uk/spokii-i-balans.html', en: '/en/calm-and-balance.html'},
-  focus: {ru: '/privychki-dlya-produktivnosti.html', uk: '/uk/zvychky-dlya-produktyvnosti.html', en: '/en/productivity-habits.html'},
+  student: {ru: '/privychki-dlya-studenta.html', uk: '/uk/zvychky-dlya-studenta.html', en: '/en/habits-for-students.html', pl: '/pl/nawyki-dla-studenta.html'},
+  freelancer: {ru: '/privychki-dlya-frilansera.html', uk: '/uk/zvychky-dlya-frilansera.html', en: '/en/habits-for-freelancers.html', pl: '/pl/nawyki-dla-freelancera.html'},
+  sport: {ru: '/privychki-dlya-sporta.html', uk: '/uk/zvychky-dlya-sportu.html', en: '/en/fitness-habits.html', pl: '/pl/nawyki-sportowe.html'},
+  cushion: {ru: '/finansovaya-podushka.html', uk: '/uk/finansova-podushka.html', en: '/en/emergency-fund.html', pl: '/pl/poduszka-finansowa.html'},
+  morning: {ru: '/utrenniy-ritual.html', uk: '/uk/rankovyi-rytual.html', en: '/en/morning-routine.html', pl: '/pl/poranna-rutyna.html'},
+  sleep: {ru: '/zdorovyy-son.html', uk: '/uk/zdorovyi-son.html', en: '/en/healthy-sleep-habits.html', pl: '/pl/zdrowy-sen.html'},
+  weight: {ru: '/privychki-dlya-pohudeniya.html', uk: '/uk/zvychky-dlya-skhudnennya.html', en: '/en/weight-loss-habits.html', pl: '/pl/nawyki-na-odchudzanie.html'},
+  quit: {ru: '/bez-vrednyh-privychek.html', uk: '/uk/bez-shkidlyvyh-zvychok.html', en: '/en/quit-bad-habits.html', pl: '/pl/rzucanie-zlych-nawykow.html'},
+  calm: {ru: '/spokoystvie-i-balans.html', uk: '/uk/spokii-i-balans.html', en: '/en/calm-and-balance.html', pl: '/pl/spokoj-i-rownowaga.html'},
+  focus: {ru: '/privychki-dlya-produktivnosti.html', uk: '/uk/zvychky-dlya-produktyvnosti.html', en: '/en/productivity-habits.html', pl: '/pl/nawyki-produktywnosci.html'},
 };
 
 // name as labelled in the app; h habits; w Home widgets
 export const P = {
   student: {
-    ru: {name: 'Студент', h: ['Английский', '5 новых слов', 'Чтение 20 мин', 'Спланировать день', 'Сон 8 часов', 'Пить воду', 'Без телефона перед сном'], w: ['Таймер фокуса', 'Английский', 'Планы на сегодня', 'Лимиты бюджета'],
+    ru: {name: 'Студент', h: ['Английский', '5 новых слов', 'Чтение 20 мин', 'Спланировать день', 'Сон 8 часов', 'Пить воду', 'Без телефона перед сном'], w: ['Таймер фокуса', 'Английский', 'Планы на сегодня', 'Доходы и расходы'],
       t: 'Привычки для студента — готовый набор в трекере | LEVEL UP', h1: 'Привычки для студента',
       lead: 'Готовый набор в LEVEL UP: английский, чтение, план дня и нормальный сон: то, что помогает учиться без авралов. Одно нажатие, и привычки на месте, лишнее можно снять.',
       why: '5 слов, 20 минут чтения и план на день за семестр складываются в результат. А галочки с опытом и уровнями не дают бросить.'},
-    uk: {name: 'Студент', h: ['Англійська', '5 нових слів', 'Читання 20 хв', 'Спланувати день', 'Сон 8 годин', 'Пити воду', 'Без телефону перед сном'], w: ['Таймер фокусу', 'Англійська', 'Плани на сьогодні', 'Ліміти бюджету'],
+    uk: {name: 'Студент', h: ['Англійська', '5 нових слів', 'Читання 20 хв', 'Спланувати день', 'Сон 8 годин', 'Пити воду', 'Без телефону перед сном'], w: ['Таймер фокусу', 'Англійська', 'Плани на сьогодні', 'Доходи й витрати'],
       t: 'Звички для студента — готовий набір у трекері | LEVEL UP', h1: 'Звички для студента',
       lead: 'Готовий набір у LEVEL UP: англійська, читання, план дня й нормальний сон: те, що допомагає вчитися без авралів. Одне натискання, і звички на місці, зайве можна зняти.',
       why: '5 слів, 20 хвилин читання й план на день за семестр складаються в результат. А галочки з досвідом і рівнями не дають кинути.'},
-    en: {name: 'Student', h: ['English', '5 new words', 'Read 20 min', 'Plan the day', 'Sleep 8 hours', 'Drink water', 'No phone before bed'], w: ['Focus timer', 'English', 'Today’s plans', 'Budget limits'],
+    en: {name: 'Student', h: ['English', '5 new words', 'Read 20 min', 'Plan the day', 'Sleep 8 hours', 'Drink water', 'No phone before bed'], w: ['Focus timer', 'English', 'Today’s plans', 'Income & expenses'],
       t: 'Habits for students — a ready set | LEVEL UP', h1: 'Habits for students',
       lead: 'A ready set in LEVEL UP: English, reading, planning the day and proper sleep: what helps you study without last-minute panic. One click and the habits are in; untick anything you don’t need.',
       why: '5 words, 20 minutes of reading and a plan for the day add up over a semester. And ticks with XP and levels keep you from quitting.'},
+    pl: {name: 'Student', h: ['Angielski', '5 nowych słów', 'Czytanie 20 min', 'Planowanie dnia', 'Sen 8 godzin', 'Picie wody', 'Bez telefonu przed snem'], w: ['Minutnik skupienia', 'Angielski', 'Plany na dziś', 'Przychody i wydatki'],
+      t: 'Nawyki dla studenta — gotowy zestaw w trackerze | LEVEL UP', h1: 'Nawyki dla studenta',
+      lead: 'Gotowy zestaw w LEVEL UP: angielski, czytanie, plan dnia i porządny sen, czyli to, co pomaga się uczyć bez zakuwania na ostatnią chwilę. Jedno kliknięcie i nawyki są na miejscu, zbędne możesz odznaczyć.',
+      why: '5 słówek, 20 minut czytania i plan dnia przez cały semestr składają się na wynik. A odhaczenia z XP i poziomami nie pozwalają odpuścić.'},
   },
   freelancer: {
     ru: {name: 'Фрилансер', h: ['Спланировать день', 'Записать мысли', 'Прогулка на улице', 'Растяжка', 'Без телефона перед сном', 'Учёт расходов'], w: ['Таймер фокуса', 'Доходы и расходы', 'Личный капитал', 'Ближайшие платежи'],
@@ -42,6 +46,10 @@ export const P = {
       t: 'Habits for freelancers — a ready set | LEVEL UP', h1: 'Habits for freelancers',
       lead: 'A ready set in LEVEL UP for people who work for themselves: plan the day, write down thoughts, walk, stretch and track expenses. A routine without a boss and money under control.',
       why: 'When nobody sets your routine, it’s easy to lose it. A daily plan and a focus timer keep the work going, walks and stretching look after your back, and income, expenses and upcoming payments keep irregular pay in check.'},
+    pl: {name: 'Freelancer', h: ['Planowanie dnia', 'Zapisanie myśli', 'Spacer na świeżym powietrzu', 'Rozciąganie', 'Bez telefonu przed snem', 'Kontrola wydatków'], w: ['Minutnik skupienia', 'Przychody i wydatki', 'Majątek osobisty', 'Najbliższe płatności'],
+      t: 'Nawyki dla freelancera — gotowy zestaw w trackerze | LEVEL UP', h1: 'Nawyki dla freelancera',
+      lead: 'Gotowy zestaw w LEVEL UP dla tych, którzy pracują na swoim: plan dnia, zapisywanie myśli, spacery, rozciąganie i kontrola wydatków. Stały rytm bez szefa i pieniądze pod kontrolą.',
+      why: 'Kiedy nikt nie narzuca ci rytmu, łatwo go zgubić. Plan dnia i minutnik skupienia trzymają pracę w ryzach, spacer i rozciąganie dbają o plecy, a kontrola pieniędzy ratuje przy nieregularnych zarobkach.'},
   },
   sport: {
     ru: {name: 'Спорт и форма', h: ['Тренировка', 'Пробежка', 'Прогулка на улице', 'Пить воду', 'Сон 8 часов', 'Растяжка', 'Без сахара'], w: ['Спорт', 'Здоровье', 'Прогресс'],
@@ -56,20 +64,28 @@ export const P = {
       t: 'Fitness habits — a ready set in a habit tracker | LEVEL UP', h1: 'Habits for sport and fitness',
       lead: 'A ready set in LEVEL UP: workouts, runs, walks, water, sleep, stretching and no sugar. Fitness is built a little every day.',
       why: 'Fitness needs both training and recovery, and the set has both: Home shows your week of sport, sleep and water, and level progress nudges you not to skip.'},
+    pl: {name: 'Sport i forma', h: ['Trening', 'Bieganie', 'Spacer na świeżym powietrzu', 'Picie wody', 'Sen 8 godzin', 'Rozciąganie', 'Bez cukru'], w: ['Sport', 'Zdrowie', 'Postęp'],
+      t: 'Nawyki na sport i formę — gotowy zestaw | LEVEL UP', h1: 'Nawyki na sport i formę',
+      lead: 'Gotowy zestaw w LEVEL UP: treningi, bieganie, spacery, woda, sen, rozciąganie i bez cukru. Formę budujesz codziennie, po trochu.',
+      why: 'Forma potrzebuje i treningów, i regeneracji, a w zestawie jest jedno i drugie: na ekranie Start widzisz sport z całego tygodnia, sen i wodę, a postęp poziomu motywuje, żeby nie odpuszczać.'},
   },
   cushion: {
-    ru: {name: 'Финансовая подушка', h: ['Учёт расходов', 'Без импульсивных покупок', 'Отложить деньги'], w: ['Личный капитал', 'Доходы и расходы', 'Цели накоплений', 'Лимиты бюджета'],
+    ru: {name: 'Финансовая подушка', h: ['Учёт расходов', 'Без импульсивных покупок', 'Отложить деньги'], w: ['Личный капитал', 'Доходы и расходы', 'Цели накоплений', 'Ближайшие платежи'],
       t: 'Финансовая подушка безопасности — набор привычек | LEVEL UP', h1: 'Финансовая подушка безопасности',
-      lead: 'Готовый набор в LEVEL UP: учёт расходов, без импульсивных покупок и отложить деньги: три привычки, из которых складывается подушка. Плюс виджеты капитала, целей накоплений и лимитов.',
+      lead: 'Готовый набор в LEVEL UP: учёт расходов, без импульсивных покупок и отложить деньги: три привычки, из которых складывается подушка. Плюс виджеты капитала, целей накоплений и ближайших платежей.',
       why: 'Обычно подушка равна 3–6 месяцам расходов. Чтобы её собрать, нужно знать, сколько уходит, не тратить на эмоциях и откладывать регулярно. Цель накоплений показывает, сколько осталось, а <a href="{money}">учёт расходов</a>, куда утекают деньги.'},
-    uk: {name: 'Фінансова подушка', h: ['Облік витрат', 'Без імпульсивних покупок', 'Відкласти гроші'], w: ['Особистий капітал', 'Доходи й витрати', 'Цілі накопичень', 'Ліміти бюджету'],
+    uk: {name: 'Фінансова подушка', h: ['Облік витрат', 'Без імпульсивних покупок', 'Відкласти гроші'], w: ['Особистий капітал', 'Доходи й витрати', 'Цілі накопичень', 'Найближчі платежі'],
       t: 'Фінансова подушка безпеки — готовий набір звичок | LEVEL UP', h1: 'Фінансова подушка безпеки',
-      lead: 'Готовий набір у LEVEL UP: облік витрат, без імпульсивних покупок і відкласти гроші: три звички, з яких складається подушка. Плюс віджети капіталу, цілей накопичень і лімітів.',
+      lead: 'Готовий набір у LEVEL UP: облік витрат, без імпульсивних покупок і відкласти гроші: три звички, з яких складається подушка. Плюс віджети капіталу, цілей накопичень і найближчих платежів.',
       why: 'Зазвичай подушка дорівнює 3–6 місяцям витрат. Щоб її зібрати, треба знати, скільки йде, не витрачати на емоціях і відкладати регулярно. Ціль накопичень показує, скільки лишилося, а <a href="{money}">облік витрат</a>, куди витікають гроші.'},
-    en: {name: 'Emergency fund', h: ['Track expenses', 'No impulse buys', 'Save money'], w: ['Personal capital', 'Income & expenses', 'Savings goals', 'Budget limits'],
+    en: {name: 'Emergency fund', h: ['Track expenses', 'No impulse buys', 'Save money'], w: ['Personal capital', 'Income & expenses', 'Savings goals', 'Upcoming payments'],
       t: 'Emergency fund — a ready set of money habits | LEVEL UP', h1: 'Build an emergency fund',
-      lead: 'A ready set in LEVEL UP: track expenses, no impulse buys and save money: the three habits an emergency fund is made of. Plus widgets for capital, savings goals and budget limits.',
+      lead: 'A ready set in LEVEL UP: track expenses, no impulse buys and save money: the three habits an emergency fund is made of. Plus widgets for capital, savings goals and upcoming payments.',
       why: 'An emergency fund is usually 3–6 months of expenses. To build it, you need to know where money goes, avoid emotional spending and save regularly. A savings goal shows how much is left, and <a href="{money}">expense tracking</a> shows where the money leaks.'},
+    pl: {name: 'Poduszka finansowa', h: ['Kontrola wydatków', 'Bez impulsywnych zakupów', 'Odkładanie pieniędzy'], w: ['Majątek osobisty', 'Przychody i wydatki', 'Cele oszczędnościowe', 'Najbliższe płatności'],
+      t: 'Poduszka finansowa — gotowy zestaw nawyków | LEVEL UP', h1: 'Poduszka finansowa',
+      lead: 'Gotowy zestaw w LEVEL UP: kontrola wydatków, bez impulsywnych zakupów i odkładanie pieniędzy, czyli trzy nawyki, z których składa się poduszka. Do tego widżety majątku, celów oszczędnościowych i najbliższych płatności.',
+      why: 'Zwykle poduszka to 3–6 miesięcy wydatków. Żeby ją zbudować, musisz wiedzieć, ile wydajesz, nie kupować pod wpływem emocji i odkładać regularnie. Cel oszczędnościowy pokazuje, ile jeszcze zostało, a <a href="{money}">kontrola wydatków</a>, gdzie uciekają pieniądze.'},
   },
   morning: {
     ru: {name: 'Утренний ритуал', h: ['Ранний подъём', 'Пить воду', 'Зарядка', 'Без телефона первый час', 'Медитация 10 мин', 'Спланировать день'], w: ['Планы на сегодня','Здоровье','Прогресс'],
@@ -84,20 +100,28 @@ export const P = {
       t: 'Morning routine — a ready set of habits | LEVEL UP', h1: 'Morning routine',
       lead: 'A ready set in LEVEL UP: wake up early, water, exercise, meditation and a plan for the day, and no phone for the first hour.',
       why: 'The way your morning goes is often the way your day goes. When the first hour doesn’t disappear into a feed, there’s time to wake up, move and decide what matters today. Ticks with XP help you get through the first weeks until the routine sticks.'},
+    pl: {name: 'Poranny rytuał', h: ['Wczesna pobudka', 'Picie wody', 'Poranna gimnastyka', 'Bez telefonu przez pierwszą godzinę', 'Medytacja 10 min', 'Planowanie dnia'], w: ['Plany na dziś','Zdrowie','Postęp'],
+      t: 'Poranny rytuał — gotowy zestaw nawyków | LEVEL UP', h1: 'Poranny rytuał',
+      lead: 'Gotowy zestaw w LEVEL UP: wczesna pobudka, woda, gimnastyka, medytacja i plan dnia, a pierwsza godzina bez telefonu.',
+      why: 'Jaki poranek, taki często cały dzień. Jeśli pierwsza godzina nie znika w feedzie, masz czas, żeby się obudzić, rozruszać i zdecydować, co jest dziś ważne. Odhaczenia z XP pomagają przetrwać pierwsze tygodnie, zanim rytuał wejdzie w nawyk.'},
   },
   sleep: {
-    ru: {name: 'Здоровый сон', h: ['Лечь до 23:00', 'Сон 8 часов', 'Без телефона перед сном', 'Без кофе после 15:00', 'Прогулка на улице', 'Без энергетиков'], w: ['Здоровье','Настроение','Тренд'],
+    ru: {name: 'Здоровый сон', h: ['Лечь до 23:00', 'Сон 8 часов', 'Без телефона перед сном', 'Без кофе после 15:00', 'Прогулка на улице', 'Без энергетиков'], w: ['Здоровье', 'Прогресс'],
       t: 'Как наладить сон — готовый набор привычек | LEVEL UP', h1: 'Здоровый сон',
       lead: 'Готовый набор в LEVEL UP: лечь до 23:00, спать 8 часов, без телефона перед сном и без кофе после 15:00. Плюс прогулка днём и без энергетиков.',
       why: 'Сон портят мелочи каждый день: кофе вечером, экран в кровати, энергетик вместо отдыха. В разделе «Здоровье» видно, сколько ты спишь, а программа подсказывает связи, например как кофе влияет на сон.'},
-    uk: {name: 'Здоровий сон', h: ['Лягти до 23:00', 'Сон 8 годин', 'Без телефону перед сном', 'Без кави після 15:00', 'Прогулянка надворі', 'Без енергетиків'], w: ['Здоровʼя','Настрій','Тренд'],
+    uk: {name: 'Здоровий сон', h: ['Лягти до 23:00', 'Сон 8 годин', 'Без телефону перед сном', 'Без кави після 15:00', 'Прогулянка надворі', 'Без енергетиків'], w: ['Здоровʼя', 'Прогрес'],
       t: 'Як налагодити сон — готовий набір звичок | LEVEL UP', h1: 'Здоровий сон',
       lead: 'Готовий набір у LEVEL UP: лягти до 23:00, спати 8 годин, без телефону перед сном і без кави після 15:00. Плюс прогулянка вдень і без енергетиків.',
       why: 'Сон псують дрібниці щодня: кава ввечері, екран у ліжку, енергетик замість відпочинку. У розділі «Здоровʼя» видно, скільки ти спиш, а програма підказує зв’язки, наприклад як кава впливає на сон.'},
-    en: {name: 'Healthy sleep', h: ['In bed by 11 pm', 'Sleep 8 hours', 'No phone before bed', 'No coffee after 3 pm', 'Walk outside', 'No energy drinks'], w: ['Health','Mood','Trend'],
+    en: {name: 'Healthy sleep', h: ['In bed by 11 pm', 'Sleep 8 hours', 'No phone before bed', 'No coffee after 3 pm', 'Walk outside', 'No energy drinks'], w: ['Health', 'Progress'],
       t: 'Healthy sleep habits — a ready set | LEVEL UP', h1: 'Healthy sleep habits',
       lead: 'A ready set in LEVEL UP: in bed by 11 pm, 8 hours of sleep, no phone before bed and no coffee after 3 pm. Plus a walk during the day and no energy drinks.',
       why: 'Sleep is ruined by small things every day: evening coffee, a screen in bed, an energy drink instead of rest. The Health section shows how much you sleep, and the app points out links, for example how coffee affects your sleep.'},
+    pl: {name: 'Zdrowy sen', h: ['Do łóżka przed 23:00', 'Sen 8 godzin', 'Bez telefonu przed snem', 'Bez kawy po 15:00', 'Spacer na świeżym powietrzu', 'Bez energetyków'], w: ['Zdrowie', 'Postęp'],
+      t: 'Jak poprawić sen — gotowy zestaw nawyków | LEVEL UP', h1: 'Zdrowy sen',
+      lead: 'Gotowy zestaw w LEVEL UP: do łóżka przed 23:00, 8 godzin snu, bez telefonu przed snem i bez kawy po 15:00. Do tego spacer w ciągu dnia i bez energetyków.',
+      why: 'Sen psują drobiazgi, które powtarzasz codziennie: kawa wieczorem, ekran w łóżku, energetyk zamiast odpoczynku. W sekcji „Zdrowie” widzisz, ile śpisz, a aplikacja podpowiada zależności, na przykład jak kawa wpływa na sen.'},
   },
   weight: {
     ru: {name: 'Похудение', h: ['Без сахара', 'Пить воду', '10 000 шагов', 'Тренировка', 'Не есть после 19:00', 'Без фастфуда', 'Без алкоголя'], w: ['Спорт','Здоровье','Прогресс'],
@@ -112,48 +136,64 @@ export const P = {
       t: 'Weight loss habits — a ready set | LEVEL UP', h1: 'Weight loss habits',
       lead: 'A ready set in LEVEL UP: no sugar, water, 10,000 steps, workouts and no eating after 7 pm.',
       why: 'Weight comes off from what you repeat every day. The set puts simple rules into one list: tick it and get XP, skip it and you see where you slipped. A streak of days without sugar motivates more than a promise to start on Monday.'},
+    pl: {name: 'Odchudzanie', h: ['Bez cukru', 'Picie wody', '10 000 kroków', 'Trening', 'Bez jedzenia po 19:00', 'Bez fast foodów', 'Bez alkoholu'], w: ['Sport','Zdrowie','Postęp'],
+      t: 'Nawyki na odchudzanie — gotowy zestaw w trackerze | LEVEL UP', h1: 'Nawyki na odchudzanie',
+      lead: 'Gotowy zestaw w LEVEL UP: bez cukru, woda, 10 000 kroków, treningi i bez jedzenia po 19:00.',
+      why: 'Waga spada dzięki temu, co powtarzasz codziennie. Zestaw zbiera proste zasady w jedną listę: za odhaczenie dostajesz XP, a po pominięciach widać, gdzie się złamałeś. Seria dni bez cukru motywuje mocniej niż obietnica „od poniedziałku”.'},
   },
   quit: {
-    ru: {name: 'Без вредных привычек', h: ['Не курить', 'Без алкоголя', 'Без энергетиков', 'Соцсети до 30 мин', 'Без импульсивных покупок'], w: ['Прогресс','Тренд','Уровень и серия'],
+    ru: {name: 'Без вредных привычек', h: ['Не курить', 'Без алкоголя', 'Без энергетиков', 'Соцсети до 30 мин', 'Без импульсивных покупок'], w: ['Прогресс', 'Достижения'],
       t: 'Как избавиться от вредных привычек — набор | LEVEL UP', h1: 'Без вредных привычек',
       lead: 'Готовый набор в LEVEL UP: не курить, без алкоголя и энергетиков, соцсети до 30 минут и без импульсивных покупок. Каждый день «без» даёт галочку и опыт.',
       why: 'Бросать тяжело, потому что награды не видно: ты просто чего-то лишаешься. Здесь каждый чистый день даёт опыт, а серия растёт на глазах, её жалко обрывать. Прогресс видно по дням, неделям и месяцам.'},
-    uk: {name: 'Без шкідливих звичок', h: ['Не палити', 'Без алкоголю', 'Без енергетиків', 'Соцмережі до 30 хв', 'Без імпульсивних покупок'], w: ['Прогрес','Тренд','Рівень і серія'],
+    uk: {name: 'Без шкідливих звичок', h: ['Не палити', 'Без алкоголю', 'Без енергетиків', 'Соцмережі до 30 хв', 'Без імпульсивних покупок'], w: ['Прогрес', 'Досягнення'],
       t: 'Як позбутися шкідливих звичок — готовий набір | LEVEL UP', h1: 'Без шкідливих звичок',
       lead: 'Готовий набір у LEVEL UP: не палити, без алкоголю й енергетиків, соцмережі до 30 хвилин і без імпульсивних покупок. Кожен день «без» дає галочку й досвід.',
       why: 'Кидати важко, бо нагороди не видно: ти просто чогось позбавляєшся. Тут кожен чистий день дає досвід, а серія росте на очах, її шкода обривати. Прогрес видно по днях, тижнях і місяцях.'},
-    en: {name: 'Quit bad habits', h: ['No smoking', 'No alcohol', 'No energy drinks', 'Social media under 30 min', 'No impulse buys'], w: ['Progress','Trend','Level & streak'],
+    en: {name: 'Quit bad habits', h: ['No smoking', 'No alcohol', 'No energy drinks', 'Social media under 30 min', 'No impulse buys'], w: ['Progress', 'Achievements'],
       t: 'Quit bad habits — a ready set in a habit tracker | LEVEL UP', h1: 'Quit bad habits',
       lead: 'A ready set in LEVEL UP: no smoking, no alcohol or energy drinks, social media under 30 minutes and no impulse buys. Every day “without” earns a tick and XP.',
       why: 'Quitting is hard because you don’t see a reward: you just give something up. Here every clean day earns XP, and the streak grows in front of you, so you don’t want to break it. Progress shows by day, week and month.'},
+    pl: {name: 'Bez złych nawyków', h: ['Niepalenie', 'Bez alkoholu', 'Bez energetyków', 'Social media do 30 min', 'Bez impulsywnych zakupów'], w: ['Postęp', 'Osiągnięcia'],
+      t: 'Jak rzucić złe nawyki — gotowy zestaw | LEVEL UP', h1: 'Bez złych nawyków',
+      lead: 'Gotowy zestaw w LEVEL UP: niepalenie, bez alkoholu i energetyków, social media do 30 minut i bez impulsywnych zakupów. Każdy dzień „bez” daje odhaczenie i XP.',
+      why: 'Rzucać jest trudno, bo nie widać nagrody: po prostu z czegoś rezygnujesz. Tu każdy czysty dzień daje XP, a seria rośnie na twoich oczach i szkoda ją przerwać. Postęp widać w dniach, tygodniach i miesiącach.'},
   },
   calm: {
-    ru: {name: 'Спокойствие и баланс', h: ['Медитация 10 мин', 'Записать мысли', '3 благодарности', 'Прогулка на улице', 'Звонок близким', 'Йога'], w: ['Настроение','Заметка дня','Здоровье'],
+    ru: {name: 'Спокойствие и баланс', h: ['Медитация 10 мин', 'Записать мысли', '3 благодарности', 'Прогулка на улице', 'Звонок близким', 'Йога'], w: ['Здоровье', 'Планы на сегодня', 'Прогресс'],
       t: 'Привычки для спокойствия и баланса — набор | LEVEL UP', h1: 'Спокойствие и баланс',
       lead: 'Готовый набор в LEVEL UP: медитация, записи мыслей, три благодарности, прогулка, звонок близким и йога. Немного тишины каждый день.',
       why: 'Стресс копится незаметно, и снимать его тоже лучше понемногу каждый день. Десять минут медитации, пара строк в заметках и прогулка помогают выдохнуть. В разделе «Здоровье» видно, как меняется настроение.'},
-    uk: {name: 'Спокій і баланс', h: ['Медитація 10 хв', 'Записати думки', '3 вдячності', 'Прогулянка надворі', 'Дзвінок рідним', 'Йога'], w: ['Настрій','Нотатка дня','Здоровʼя'],
+    uk: {name: 'Спокій і баланс', h: ['Медитація 10 хв', 'Записати думки', '3 вдячності', 'Прогулянка надворі', 'Дзвінок рідним', 'Йога'], w: ['Здоровʼя', 'Плани на сьогодні', 'Прогрес'],
       t: 'Звички для спокою й балансу — готовий набір | LEVEL UP', h1: 'Спокій і баланс',
       lead: 'Готовий набір у LEVEL UP: медитація, записи думок, три вдячності, прогулянка, дзвінок рідним і йога. Трохи тиші щодня.',
       why: 'Стрес накопичується непомітно, і знімати його теж краще потроху щодня. Десять хвилин медитації, кілька рядків у нотатках і прогулянка допомагають видихнути. У розділі «Здоровʼя» видно, як змінюється настрій.'},
-    en: {name: 'Calm and balance', h: ['Meditate 10 min', 'Write down thoughts', '3 things I’m grateful for', 'Walk outside', 'Call family', 'Yoga'], w: ['Mood','Note of the day','Health'],
+    en: {name: 'Calm and balance', h: ['Meditate 10 min', 'Write down thoughts', '3 things I’m grateful for', 'Walk outside', 'Call family', 'Yoga'], w: ['Health', 'Today’s plans', 'Progress'],
       t: 'Habits for calm and balance — a ready set | LEVEL UP', h1: 'Calm and balance',
       lead: 'A ready set in LEVEL UP: meditation, writing down thoughts, three things you’re grateful for, a walk, a call to family and yoga. A little quiet every day.',
       why: 'Stress builds up quietly, and it’s best let go of a little every day too. Ten minutes of meditation, a few lines of notes and a walk help you breathe out. The Health section shows how your mood changes.'},
+    pl: {name: 'Spokój i równowaga', h: ['Medytacja 10 min', 'Zapisanie myśli', '3 powody do wdzięczności', 'Spacer na świeżym powietrzu', 'Telefon do bliskich', 'Joga'], w: ['Zdrowie', 'Plany na dziś', 'Postęp'],
+      t: 'Nawyki na spokój i równowagę — gotowy zestaw | LEVEL UP', h1: 'Spokój i równowaga',
+      lead: 'Gotowy zestaw w LEVEL UP: medytacja, zapisywanie myśli, trzy powody do wdzięczności, spacer, telefon do bliskich i joga. Trochę ciszy każdego dnia.',
+      why: 'Stres zbiera się niepostrzeżenie, a rozładowywać go też najlepiej po trochu, codziennie. Dziesięć minut medytacji, kilka zdań w notatkach i spacer pomagają odetchnąć. W sekcji „Zdrowie” widzisz, jak zmienia się twój nastrój.'},
   },
   focus: {
-    ru: {name: 'Продуктивность', h: ['Спланировать день', 'Глубокая работа 1 час', 'Соцсети до 30 мин', 'Чтение 20 мин', 'Записать мысли'], w: ['Таймер фокуса','Планы на сегодня','Прогресс'],
+    ru: {name: 'Фокус', h: ['Спланировать день', 'Глубокая работа 1 час', 'Соцсети до 30 мин', 'Чтение 20 мин', 'Записать мысли'], w: ['Таймер фокуса','Планы на сегодня','Прогресс'],
       t: 'Привычки для продуктивности — готовый набор | LEVEL UP', h1: 'Привычки для продуктивности',
       lead: 'Готовый набор в LEVEL UP: план на день, час глубокой работы без отвлечений, соцсети до 30 минут, чтение и записи мыслей.',
       why: 'Один час без уведомлений даёт больше, чем полдня с ними. Таймер фокуса помогает этот час выдержать, а план на день говорит, на что его потратить.'},
-    uk: {name: 'Продуктивність', h: ['Спланувати день', 'Глибока робота 1 год', 'Соцмережі до 30 хв', 'Читання 20 хв', 'Записати думки'], w: ['Таймер фокусу','Плани на сьогодні','Прогрес'],
+    uk: {name: 'Фокус', h: ['Спланувати день', 'Глибока робота 1 год', 'Соцмережі до 30 хв', 'Читання 20 хв', 'Записати думки'], w: ['Таймер фокусу','Плани на сьогодні','Прогрес'],
       t: 'Звички для продуктивності — готовий набір | LEVEL UP', h1: 'Звички для продуктивності',
       lead: 'Готовий набір у LEVEL UP: план на день, година глибокої роботи без відволікань, соцмережі до 30 хвилин, читання й записи думок.',
       why: 'Одна година без сповіщень дає більше, ніж пів дня з ними. Таймер фокусу допомагає цю годину витримати, а план на день каже, на що її витратити.'},
-    en: {name: 'Productivity', h: ['Plan the day', '1 hour of deep work', 'Social media under 30 min', 'Read 20 min', 'Write down thoughts'], w: ['Focus timer','Today’s plans','Progress'],
+    en: {name: 'Focus', h: ['Plan the day', '1 hour of deep work', 'Social media under 30 min', 'Read 20 min', 'Write down thoughts'], w: ['Focus timer','Today’s plans','Progress'],
       t: 'Productivity habits — a ready set | LEVEL UP', h1: 'Productivity habits',
       lead: 'A ready set in LEVEL UP: a plan for the day, an hour of deep work without distractions, social media under 30 minutes, reading and writing down thoughts.',
       why: 'One hour without notifications gets more done than half a day with them. The focus timer helps you hold that hour, and the daily plan tells you what to spend it on.'},
+    pl: {name: 'Skupienie', h: ['Planowanie dnia', 'Głęboka praca 1 godz.', 'Social media do 30 min', 'Czytanie 20 min', 'Zapisanie myśli'], w: ['Minutnik skupienia','Plany na dziś','Postęp'],
+      t: 'Nawyki produktywności — gotowy zestaw | LEVEL UP', h1: 'Nawyki produktywności',
+      lead: 'Gotowy zestaw w LEVEL UP: plan dnia, godzina głębokiej pracy bez rozpraszaczy, social media do 30 minut, czytanie i zapisywanie myśli.',
+      why: 'Jedna godzina bez powiadomień daje więcej niż pół dnia z nimi. Minutnik skupienia pomaga tę godzinę wytrzymać, a plan dnia mówi, na co ją przeznaczyć.'},
   },
 };
 
@@ -164,71 +204,86 @@ const START = {
  "student": {
   "ru": "Семь привычек сразу почти никто не тянет. Начни с трёх: 5 новых слов, чтение и сон. Остальные включи через пару недель, когда первые станут привычными. В сессию план дня важнее всего, его не снимай.",
   "uk": "Сім звичок одразу майже ніхто не тягне. Почни з трьох: 5 нових слів, читання й сон. Решту увімкни за кілька тижнів, коли перші стануть звичними. У сесію план дня найважливіший, його не знімай.",
-  "en": "Hardly anyone keeps up seven new habits at once. Start with three: 5 new words, reading and sleep. Turn on the rest after a couple of weeks, once the first ones feel normal. During exams, keep planning the day."
+  "en": "Hardly anyone keeps up seven new habits at once. Start with three: 5 new words, reading and sleep. Turn on the rest after a couple of weeks, once the first ones feel normal. During exams, keep planning the day.",
+  "pl": "Siedmiu nawyków naraz prawie nikt nie udźwignie. Zacznij od trzech: 5 nowych słów, czytanie i sen. Resztę włącz po kilku tygodniach, gdy pierwsze wejdą ci w krew. W sesji plan dnia jest najważniejszy, jego nie odznaczaj."
  },
  "freelancer": {
   "ru": "Начни с плана дня: пять минут утром, пока не открыл почту. Расходы записывай сразу, как получил оплату или потратил, иначе к концу месяца не вспомнишь. Прогулку удобнее ставить на обед, когда перерыв всё равно нужен.",
   "uk": "Почни з плану дня: п’ять хвилин зранку, поки не відкрив пошту. Витрати записуй одразу, як отримав оплату чи витратив, інакше до кінця місяця не згадаєш. Прогулянку зручніше ставити на обід, коли перерва все одно потрібна.",
-  "en": "Start with the daily plan: five minutes in the morning, before you open your email. Log expenses the moment you get paid or spend, or you won’t remember them by the end of the month. A walk fits best at lunch, when you need a break anyway."
+  "en": "Start with the daily plan: five minutes in the morning, before you open your email. Log expenses the moment you get paid or spend, or you won’t remember them by the end of the month. A walk fits best at lunch, when you need a break anyway.",
+  "pl": "Zacznij od planu dnia: pięć minut rano, zanim otworzysz pocztę. Wydatki zapisuj od razu, gdy dostaniesz zapłatę albo coś wydasz, bo pod koniec miesiąca już tego nie odtworzysz. Spacer najwygodniej ustawić na porę obiadu, kiedy i tak potrzebujesz przerwy."
  },
  "sport": {
   "ru": "Если давно не тренировался, начни с прогулки, воды и сна, а тренировку добавь со второй недели. Растяжку удобно делать сразу после неё, тогда это одна галочка за другой.",
   "uk": "Якщо давно не тренувався, почни з прогулянки, води й сну, а тренування додай з другого тижня. Розтяжку зручно робити одразу після нього, тоді це одна галочка за іншою.",
-  "en": "If you haven’t trained in a while, start with walks, water and sleep, and add workouts from the second week. Stretch right after a workout, so one tick follows the other."
+  "en": "If you haven’t trained in a while, start with walks, water and sleep, and add workouts from the second week. Stretch right after a workout, so one tick follows the other.",
+  "pl": "Jeśli dawno nie trenowałeś, zacznij od spaceru, wody i snu, a trening dodaj od drugiego tygodnia. Rozciąganie najwygodniej robić zaraz po nim, wtedy jedno odhaczenie idzie za drugim."
  },
  "cushion": {
   "ru": "Первый месяц просто записывай все траты, ничего не урезая. Так станет видно, сколько у тебя уходит на самом деле и какой должна быть подушка. Потом поставь цель накоплений и откладывай с каждого дохода, даже немного.",
   "uk": "Перший місяць просто записуй усі витрати, нічого не урізаючи. Так стане видно, скільки в тебе йде насправді і якою має бути подушка. Потім постав ціль накопичень і відкладай з кожного доходу, навіть потроху.",
-  "en": "For the first month, just log every expense without cutting anything. You’ll see how much really goes out and how big your fund should be. Then set a savings goal and put something aside from every payment, even a little."
+  "en": "For the first month, just log every expense without cutting anything. You’ll see how much really goes out and how big your fund should be. Then set a savings goal and put something aside from every payment, even a little.",
+  "pl": "Przez pierwszy miesiąc po prostu zapisuj wszystkie wydatki, niczego nie obcinając. Zobaczysz, ile naprawdę wydajesz i jak duża powinna być poduszka. Potem ustaw cel oszczędnościowy i odkładaj z każdego wpływu, nawet niewiele."
  },
  "morning": {
   "ru": "Ранний подъём начинается с вечера: если ложишься поздно, сдвигай будильник на 15 минут раз в несколько дней. Телефон на ночь лучше оставить в другой комнате, тогда первый час без него получается сам собой.",
   "uk": "Ранній підйом починається з вечора: якщо лягаєш пізно, зсувай будильник на 15 хвилин раз на кілька днів. Телефон на ніч краще лишити в іншій кімнаті, тоді перша година без нього виходить сама собою.",
-  "en": "An early start begins the night before: if you go to bed late, move the alarm 15 minutes earlier every few days. Leave your phone in another room overnight, and the first hour without it happens on its own."
+  "en": "An early start begins the night before: if you go to bed late, move the alarm 15 minutes earlier every few days. Leave your phone in another room overnight, and the first hour without it happens on its own.",
+  "pl": "Wczesna pobudka zaczyna się wieczorem: jeśli kładziesz się późno, przesuwaj budzik o 15 minut co kilka dni. Telefon najlepiej zostawić na noc w innym pokoju, wtedy pierwsza godzina bez niego przychodzi sama."
  },
  "sleep": {
   "ru": "Начни с одного правила, которое ломает сон чаще всего. Обычно это телефон в кровати или кофе после обеда. Через неделю в разделе «Здоровье» уже будет видно, как меняется сон, и можно добавлять следующее.",
   "uk": "Почни з одного правила, яке найчастіше ламає сон. Зазвичай це телефон у ліжку або кава після обіду. За тиждень у розділі «Здоровʼя» вже буде видно, як змінюється сон, і можна додавати наступне.",
-  "en": "Start with the one rule that hurts your sleep most. Usually it’s the phone in bed or coffee after lunch. After a week the Health section already shows how your sleep is changing, and you can add the next one."
+  "en": "Start with the one rule that hurts your sleep most. Usually it’s the phone in bed or coffee after lunch. After a week the Health section already shows how your sleep is changing, and you can add the next one.",
+  "pl": "Zacznij od jednej zasady, która najczęściej psuje ci sen. Zwykle to telefon w łóżku albo kawa po obiedzie. Po tygodniu w sekcji „Zdrowie” zobaczysz już, jak zmienia się sen, i możesz dodać kolejną."
  },
  "weight": {
   "ru": "Не начинай со всех семи пунктов сразу. Вода и 10 000 шагов даются легче всего, с них и начни. Сахар и еду после 19:00 добавь, когда первые две галочки станут обычным делом. Один пропуск не повод бросать весь список.",
   "uk": "Не починай з усіх семи пунктів одразу. Вода й 10 000 кроків даються найлегше, з них і почни. Цукор і їжу після 19:00 додай, коли перші дві галочки стануть звичною справою. Один пропуск не привід кидати весь список.",
-  "en": "Don’t start with all seven at once. Water and 10,000 steps are the easiest, so begin there. Add no sugar and no eating after 7 pm once the first two feel routine. One slip is no reason to drop the whole list."
+  "en": "Don’t start with all seven at once. Water and 10,000 steps are the easiest, so begin there. Add no sugar and no eating after 7 pm once the first two feel routine. One slip is no reason to drop the whole list.",
+  "pl": "Nie zaczynaj od wszystkich siedmiu punktów naraz. Woda i 10 000 kroków przychodzą najłatwiej, od nich zacznij. Cukier i jedzenie po 19:00 dodaj, gdy pierwsze dwa odhaczenia staną się codziennością. Jedno potknięcie to nie powód, żeby rzucać całą listę."
  },
  "quit": {
   "ru": "Бросать всё сразу тяжело. Выбери одну привычку, которая мешает больше других, и держи серию по ней. Остальные пункты набора можно снять и вернуть позже. Соцсети до 30 минут проще соблюдать, если убрать приложения с главного экрана телефона.",
   "uk": "Кидати все одразу важко. Обери одну звичку, яка заважає найбільше, і тримай серію по ній. Решту пунктів набору можна зняти й повернути пізніше. Соцмережі до 30 хвилин простіше дотримуватися, якщо прибрати застосунки з головного екрана телефона.",
-  "en": "Quitting everything at once is hard. Pick the one habit that gets in your way most and keep the streak going on that. You can untick the rest of the set and bring them back later. Social media under 30 minutes is easier if you move the apps off your phone’s home screen."
+  "en": "Quitting everything at once is hard. Pick the one habit that gets in your way most and keep the streak going on that. You can untick the rest of the set and bring them back later. Social media under 30 minutes is easier if you move the apps off your phone’s home screen.",
+  "pl": "Rzucić wszystko naraz jest ciężko. Wybierz jeden nawyk, który przeszkadza ci najbardziej, i pilnuj serii właśnie w nim. Resztę punktów zestawu możesz odznaczyć i dodać później. Social media do 30 minut łatwiej utrzymać, jeśli usuniesz aplikacje z ekranu głównego telefonu."
  },
  "calm": {
   "ru": "Медитация на 10 минут поначалу кажется долгой: начни с трёх-пяти и не переживай, что мало. Благодарности и мысли удобно записывать вечером, это пара строк. Звонок близким не обязательно долгий, хватит нескольких минут.",
   "uk": "Медитація на 10 хвилин спершу здається довгою: почни з трьох-п’яти й не переймайся, що мало. Вдячності й думки зручно записувати ввечері, це пара рядків. Дзвінок рідним не обов’язково довгий, вистачить кількох хвилин.",
-  "en": "Ten minutes of meditation feels long at first, so start with three to five and don’t worry that it’s short. Gratitude and thoughts are easiest to write in the evening, just a couple of lines. A call to family doesn’t have to be long, a few minutes is enough."
+  "en": "Ten minutes of meditation feels long at first, so start with three to five and don’t worry that it’s short. Gratitude and thoughts are easiest to write in the evening, just a couple of lines. A call to family doesn’t have to be long, a few minutes is enough.",
+  "pl": "Dziesięć minut medytacji na początku wydaje się długo: zacznij od trzech do pięciu i nie przejmuj się, że to mało. Wdzięczności i myśli najwygodniej zapisywać wieczorem, to kilka linijek. Telefon do bliskich nie musi być długi, wystarczy kilka minut."
  },
  "focus": {
   "ru": "Час глубокой работы ставь на время, когда голова свежее всего, у многих это утро. Включи таймер фокуса и убери телефон из виду. Соцсети до 30 минут легче держать, если заходить в них только после этого часа.",
   "uk": "Годину глибокої роботи став на час, коли голова найсвіжіша, у багатьох це ранок. Увімкни таймер фокусу й прибери телефон з очей. Соцмережі до 30 хвилин легше тримати, якщо заходити в них лише після цієї години.",
-  "en": "Put the hour of deep work when your head is freshest, for many people that’s the morning. Start the focus timer and put your phone out of sight. Social media under 30 minutes is easier to keep if you only open it after that hour."
+  "en": "Put the hour of deep work when your head is freshest, for many people that’s the morning. Start the focus timer and put your phone out of sight. Social media under 30 minutes is easier to keep if you only open it after that hour.",
+  "pl": "Godzinę głębokiej pracy zaplanuj na porę, kiedy masz najświeższą głowę, u wielu to poranek. Włącz minutnik skupienia i schowaj telefon z oczu. Social media do 30 minut łatwiej utrzymać, jeśli zaglądasz do nich dopiero po tej godzinie."
  }
 };
 
 const L = {
-  ru: {d: (n, h) => fit(`Готовый набор «${n}» в трекере LEVEL UP: `, h, '. Бесплатно для Windows, без аккаунта.'),
+  ru: {d: (n, h) => fit(`Готовый набор «${n}» в трекере LEVEL UP: `, h, '. Бесплатно для Windows и Android, без аккаунта.'),
     s: ['Что в наборе', 'На Главной появятся', 'Как добавить', 'Зачем это', 'Другие наборы', 'С чего начать'],
     how: n => `В приветствии LEVEL UP открой вкладку «Готовые наборы» и нажми «${n}», лишнее можно снять. Позже набор можно добавить из окна «Добавить привычки».`,
     q: [['Это бесплатно?', 'Да. Если скачаешь программу до релиза, она останется для тебя бесплатной навсегда.'],
-      ['Есть версия для телефона?', 'Версия для Android готова и проходит проверку в Google Play. Пока скачать можно для Windows 10 и 11.']]},
-  uk: {d: (n, h) => fit(`Готовий набір «${n}» у трекері LEVEL UP: `, h, '. Безкоштовно для Windows, без облікового запису.'),
+      ['Есть версия для телефона?', 'Да, для Android 7 и новее: файл APK скачивается с главной страницы сайта и синхронизируется с компьютером. В Google Play идёт закрытое тестирование.']]},
+  uk: {d: (n, h) => fit(`Готовий набір «${n}» у трекері LEVEL UP: `, h, '. Безкоштовно для Windows і Android, без облікового запису.'),
     s: ['Що в наборі', 'На Головній з’являться', 'Як додати', 'Навіщо це', 'Інші набори', 'З чого почати'],
     how: n => `У привітанні LEVEL UP відкрий вкладку «Готові набори» й натисни «${n}», зайве можна зняти. Пізніше набір можна додати з вікна «Додати звички».`,
     q: [['Це безкоштовно?', 'Так. Якщо завантажиш програму до релізу, вона залишиться для тебе безкоштовною назавжди.'],
-      ['Є версія для телефона?', 'Версія для Android готова й проходить перевірку в Google Play. Поки завантажити можна для Windows 10 і 11.']]},
-  en: {d: (n, h) => fit(`The “${n}” ready set in the LEVEL UP habit tracker: `, h, '. Free for Windows, no account.'),
+      ['Є версія для телефона?', 'Так, для Android 7 і новіших: файл APK завантажується з головної сторінки сайту й синхронізується з комп’ютером. У Google Play триває закрите тестування.']]},
+  en: {d: (n, h) => fit(`The “${n}” ready set in the LEVEL UP habit tracker: `, h, '. Free for Windows and Android, no account.'),
     s: ['What’s in the set', 'Added to Home', 'How to add it', 'Why it works', 'Other sets', 'Where to start'],
     how: n => `In the LEVEL UP welcome window, open the “Ready sets” tab and click “${n}”, then untick anything you don’t need. Later you can add the set from the “Add habits” window.`,
     q: [['Is it free?', 'Yes. Download it before release and it stays free for you forever.'],
-      ['Is there a phone version?', 'The Android version is ready and in Google Play review. For now you can download it for Windows 10 and 11.']]},
+      ['Is there a phone version?', 'Yes, for Android 7 and newer: the APK downloads from the site’s home page and syncs with your computer. A closed test is running on Google Play.']]},
+  pl: {d: (n, h) => fit(`Gotowy zestaw „${n}” w trackerze LEVEL UP: `, h, '. Za darmo na Windows i Androida, bez konta.'),
+    s: ['Co jest w zestawie', 'Na ekranie Start pojawią się', 'Jak dodać', 'Po co to', 'Inne zestawy', 'Od czego zacząć'],
+    how: n => `W oknie powitalnym LEVEL UP otwórz zakładkę „Gotowe zestawy” i kliknij „${n}”, zbędne możesz odznaczyć. Później zestaw dodasz z okna „Dodaj nawyki”.`,
+    q: [['Czy to jest darmowe?', 'Tak. Jeśli pobierzesz aplikację przed premierą, zostanie dla ciebie darmowa na zawsze.'],
+      ['Czy jest wersja na telefon?', 'Tak, na Androida 7 i nowszego: plik APK pobierzesz ze strony głównej, a dane synchronizują się z komputerem. W Google Play trwają zamknięte testy.']]},
 };
 
 const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

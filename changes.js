@@ -31,6 +31,16 @@ window.CHANGES = [
    "Your path: hero stats by life area and a card for your social media story",
    "Phone: swipe the page left or right to go to the next tab",
    "PC: «Fill with demo data», «Erase everything» and restore work again when Windows blocks writing to Documents: the data copy is saved in the app folder"
+  ],
+  "pl": [
+   "Pole wpisywania jak w Telegramie na Starcie, w czacie z AI i w Planach: pole i jeden okrągły przycisk, mikrofon albo wysyłanie",
+   "Mikrofon: przytrzymaj i mów, puść i tekst gotowy. Na telefonie przesuń w górę, aby nagrywać bez rąk, albo w lewo, aby anulować",
+   "Plany: zadanie wpisujesz w jednej linii, datę, godzinę i etykietę wybierasz przyciskami pod polem",
+   "Na początek: zamiast zer i pustych wykresów krótka podpowiedź, od czego zacząć; wybierz cele i od razu dostań pasujące nawyki",
+   "Zdrowie: zwarty nagłówek, wszystko do wpisania widać bez przewijania. Dziennik: nastrój i wpis, rzadko używane części są zwinięte",
+   "Twoja ścieżka: statystyki bohatera według obszarów życia i karta do relacji w mediach społecznościowych",
+   "Telefon: przesuń stronę w lewo lub w prawo, aby przejść do sąsiedniej karty",
+   "PC: „Wypełnij danymi demo”, „Wyczyść wszystko” i przywracanie znów działają, gdy Windows blokuje zapis w Dokumentach: kopia danych zapisuje się w folderze aplikacji"
   ]
  },
  {
@@ -58,6 +68,14 @@ window.CHANGES = [
    "The feedback window links to the LEVEL UP Beta testers' community on Discord",
    "Spanish: singular «1 día»; quick entry understands more words: súper, desayuno, dentista, pesas, pasos and others",
    "Fixed: a reminder across midnight, the record counts today, sleep within 15 minutes of the goal counts, quick entry understands «sleep from 23:30 to 7:00», the weekly summary skips future days"
+  ],
+  "pl": [
+   "Na starszych Androidach dolne menu i przyciski aplikacji nie chowają się już pod systemowymi przyciskami nawigacji",
+   "Finanse → Budżet: w karcie „Transakcje” można wybrać okres: cała historia, dziś, miesiąc lub własne daty",
+   "Finanse: przy każdej operacji czas dodania; dodana innego dnia — „dodano 07.12, 14:32” obok nazwy",
+   "Okno opinii prowadzi do społeczności testerów LEVEL UP Beta na Discordzie",
+   "Hiszpański: „1 día” w liczbie pojedynczej; szybki wpis rozumie więcej słów: súper, desayuno, dentista, pesas, pasos i inne",
+   "Poprawiono: przypomnienie po północy, rekord liczy dzisiejszy dzień, sen w granicach 15 minut od celu się liczy, szybki wpis rozumie „sen od 23:30 do 7:00”, podsumowanie tygodnia pomija przyszłe dni"
   ]
  },
  {
@@ -76,6 +94,11 @@ window.CHANGES = [
    "The installer now speaks Spanish too",
    "Spanish: singular «1 día» in the streak, record and Statistics; «Por hacer: …» in the phrases of the day",
    "Quick entry in Spanish understands more words: súper, desayuno, dentista, pesas, pasos, calorías and others"
+  ],
+  "pl": [
+   "Instalator jest teraz także po hiszpańsku",
+   "Hiszpański: „1 día” w liczbie pojedynczej w serii, rekordzie i „Statystykach”; w zdaniach dnia „Por hacer: …”",
+   "Szybki wpis po hiszpańsku rozumie więcej słów: súper, desayuno, dentista, pesas, pasos, calorías i inne"
   ]
  }
 ];

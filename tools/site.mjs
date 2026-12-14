@@ -5,10 +5,10 @@ import crypto from 'node:crypto';
 
 export const SITE = path.resolve(import.meta.dirname, '..');
 export const ORIGIN = 'https://levelup-tracker.com';
-export const HOME = {ru: '/', uk: '/uk/', en: '/en/'};
+export const HOME = {ru: '/', uk: '/uk/', en: '/en/', pl: '/pl/'};
 export const LANGS = Object.keys(HOME);
-const SWITCH = ['uk', 'ru', 'en'];
-export const LOCALE = {ru: 'ru_RU', uk: 'uk_UA', en: 'en_US'};
+const SWITCH = ['uk', 'ru', 'en', 'pl'];
+export const LOCALE = {ru: 'ru_RU', uk: 'uk_UA', en: 'en_US', pl: 'pl_PL'};
 const langLabel = l => l === 'uk' ? 'UA' : l.toUpperCase();
 
 export const DOC_NAMES = ['about', 'terms', 'privacy', 'contact', 'news', 'delete-data'];
@@ -17,6 +17,7 @@ export const DOC_T = {
   uk: {about: 'Про проєкт', terms: 'Умови використання', privacy: 'Конфіденційність', contact: 'Контакти'},
   ru: {about: 'О проекте', terms: 'Условия использования', privacy: 'Конфиденциальность', contact: 'Контакты'},
   en: {about: 'About', terms: 'Terms of use', privacy: 'Privacy', contact: 'Contacts'},
+  pl: {about: 'O projekcie', terms: 'Warunki korzystania', privacy: 'Prywatność', contact: 'Kontakt'},
 };
 export const docUrl = (l, d) => HOME[l] + d + '.html';
 
