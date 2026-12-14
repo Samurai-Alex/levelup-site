@@ -214,21 +214,21 @@ const START = {
 };
 
 const L = {
-  ru: {d: (n, h) => fit(`Готовый набор «${n}» в трекере LEVEL UP: `, h, '. Бесплатно для Windows, без аккаунта.'),
+  ru: {d: (n, h) => fit(`Готовый набор «${n}» в трекере LEVEL UP: `, h, '. Бесплатно для Windows и Android, без аккаунта.'),
     s: ['Что в наборе', 'На Главной появятся', 'Как добавить', 'Зачем это', 'Другие наборы', 'С чего начать'],
     how: n => `В приветствии LEVEL UP открой вкладку «Готовые наборы» и нажми «${n}», лишнее можно снять. Позже набор можно добавить из окна «Добавить привычки».`,
     q: [['Это бесплатно?', 'Да. Если скачаешь программу до релиза, она останется для тебя бесплатной навсегда.'],
-      ['Есть версия для телефона?', 'Версия для Android готова и проходит проверку в Google Play. Пока скачать можно для Windows 10 и 11.']]},
-  uk: {d: (n, h) => fit(`Готовий набір «${n}» у трекері LEVEL UP: `, h, '. Безкоштовно для Windows, без облікового запису.'),
+      ['Есть версия для телефона?', 'Да, для Android 7 и новее: файл APK скачивается с главной страницы сайта и синхронизируется с компьютером. В Google Play идёт закрытое тестирование.']]},
+  uk: {d: (n, h) => fit(`Готовий набір «${n}» у трекері LEVEL UP: `, h, '. Безкоштовно для Windows і Android, без облікового запису.'),
     s: ['Що в наборі', 'На Головній з’являться', 'Як додати', 'Навіщо це', 'Інші набори', 'З чого почати'],
     how: n => `У привітанні LEVEL UP відкрий вкладку «Готові набори» й натисни «${n}», зайве можна зняти. Пізніше набір можна додати з вікна «Додати звички».`,
     q: [['Це безкоштовно?', 'Так. Якщо завантажиш програму до релізу, вона залишиться для тебе безкоштовною назавжди.'],
-      ['Є версія для телефона?', 'Версія для Android готова й проходить перевірку в Google Play. Поки завантажити можна для Windows 10 і 11.']]},
-  en: {d: (n, h) => fit(`The “${n}” ready set in the LEVEL UP habit tracker: `, h, '. Free for Windows, no account.'),
+      ['Є версія для телефона?', 'Так, для Android 7 і новіших: файл APK завантажується з головної сторінки сайту й синхронізується з комп’ютером. У Google Play триває закрите тестування.']]},
+  en: {d: (n, h) => fit(`The “${n}” ready set in the LEVEL UP habit tracker: `, h, '. Free for Windows and Android, no account.'),
     s: ['What’s in the set', 'Added to Home', 'How to add it', 'Why it works', 'Other sets', 'Where to start'],
     how: n => `In the LEVEL UP welcome window, open the “Ready sets” tab and click “${n}”, then untick anything you don’t need. Later you can add the set from the “Add habits” window.`,
     q: [['Is it free?', 'Yes. Download it before release and it stays free for you forever.'],
-      ['Is there a phone version?', 'The Android version is ready and in Google Play review. For now you can download it for Windows 10 and 11.']]},
+      ['Is there a phone version?', 'Yes, for Android 7 and newer: the APK downloads from the site’s home page and syncs with your computer. A closed test is running on Google Play.']]},
 };
 
 const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

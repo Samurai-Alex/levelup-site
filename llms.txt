@@ -1,18 +1,21 @@
 # LEVEL UP
 
-> LEVEL UP (also "LEVEL UP Tracker") is an app for Windows 10 and 11 and Android 7+ that turns habits, health, money and workouts into a game: every tracked action earns XP, your level grows, and titles and 30+ achievements unlock. Data stays on the user's device: no account, no ads, works offline. Free during the open beta; everyone who downloads before release keeps it free forever. After release it will cost $14.99 once, with no subscription. An Android version is waiting for Google Play approval. Interface in Ukrainian, Russian and English.
+> LEVEL UP (also "LEVEL UP Tracker") is an app for Windows 10 and 11 and Android 7+ that turns habits, health, money and workouts into a game: every tracked action earns XP, your level grows, and titles and 30+ achievements unlock. Data stays on the user's device: no account, no ads, works offline. Free during the open beta; everyone who downloads before release keeps it free forever. After release it will cost $14.99 once, with no subscription. On Android the APK is downloaded from the site; a closed test is running on Google Play. Interface in Ukrainian, Russian, English, Polish and Spanish.
 
 ## What it does
 
 - Habits: ready-made habit sets or your own, reminders, streaks, heat maps, weekly/monthly/yearly stats.
 - Health: sleep, water, coffee, mood and vitamins in a couple of clicks; the app notices links, e.g. how much sleep an extra coffee costs.
 - Money: income and expenses by category, monthly limits with a daily "safe to spend" hint, recurring payments, accounts and savings ("Capital").
-- Sport: workouts, steps and kilometres.
-- Quick input: one line such as "coffee 250, run 30 min" is split into an expense and a workout. Works without AI.
-- Optional AI with a free Google Gemini or Groq key: receipt photos, monthly summaries, settings changed by a plain request.
+- Sport: workouts, steps and kilometres; a coach builds a program, a 5-minute fitness check, a 30-day challenge.
+- Your path: 30-day programs in three stages with a medal at the end; hero stats by life area.
+- Diary: a daily entry with mood, photos, voice and music.
+- Plans: tasks typed in one line, date, time and tag picked with buttons.
+- Quick input: one line such as "coffee 250, run 30 min" is split into an expense and a workout. Works without AI. Hold the mic and speak instead of typing.
+- AI: receipt photos, monthly summaries, settings changed by a plain request. Works without setup, up to 30 AI requests a day; a free Google Gemini or Groq key removes the limit.
 - Themes, live backgrounds, glass cards, widgets on the home screen; new themes unlock with levels.
 - Automatic updates and automatic backups to a folder the user picks (for example OneDrive).
-- Android: the APK is downloaded from the home page. It is a separate build from the Google Play version: it installs alongside it and is not updated through Google Play. Sync links the phone with the computer.
+- Android: the APK is downloaded from the home page. It is a separate build from the Google Play version: it installs alongside it, updates itself from the site's releases and is not updated through Google Play. Encrypted sync links the phone with the computer by a code or QR, with no account.
 
 ## Main pages
 
