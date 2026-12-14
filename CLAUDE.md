@@ -6,7 +6,7 @@ Service docs (deploy, counter, services, secrets locations, traps): private `../
 ## Working rules
 - Answer the owner in Russian.
 - Unclear → ask first. Any visible change: first reason as an experienced site designer-developer (what sells, what blocks downloads, phone, SEO), give an honest opinion, then 2–3 options with a recommendation; act after the owner picks.
-- Site texts in three languages: Ukrainian, Russian, English.
+- Site texts in four languages: Ukrainian, Russian, English, Polish.
 - Style: dark background, green accent #1fb846, soft white text #ededed, secondary #8f948f (owner rejected milky #eadcc6), pixel headings and labels (Press Start 2P), body font Manrope. No emoji in the UI.
 - Footer always links the documents. The phrase "information on the site is not a public offer" only in `terms.html` (removed from the footer at the owner's request).
 - Prices and the buy button: object `SHOP` in `index.html`; changed only by the owner's decision.
@@ -16,7 +16,7 @@ Service docs (deploy, counter, services, secrets locations, traps): private `../
 
 ## Sources and generated files
 - `index.html` — home page and Russian version; markup only; texts in `tools/texts.mjs` (object `L`: uk/ru/en, plus `mT`/`mD`/`oT`/`oD` for title, description, social), the build writes them into the markup and the current language into `const T`. Paths from the root (`/img/…`). First visit to `/` picks the browser language; the choice is kept in `localStorage.lang`.
-- Doc pages (`about`, `terms`, `privacy`, `contact`, `news`, `delete-data`): edit `tools/docs/<name>.html` (three `<article data-l data-desc>`). Shared `docs.css`, `docs.js`; their `?v=`, analytics tags, header and footer are written by the build (`tools/site.mjs` holds languages, addresses, document titles, analytics).
+- Doc pages (`about`, `terms`, `privacy`, `contact`, `news`, `delete-data`): edit `tools/docs/<name>.html` (four `<article data-l data-desc>`). Shared `docs.css`, `docs.js`; their `?v=`, analytics tags, header and footer are written by the build (`tools/site.mjs` holds languages, addresses, document titles, analytics).
 - Search landing pages: texts in `tools/landing.mjs`, `tools/packs.mjs`, `tools/compare.mjs`.
 - **After any edit of these sources run `node tools/pages.mjs`.** Never hand-edit `uk/`, `en/`, generated doc or landing pages, `sitemap.xml`.
 - `img/<lang>/` — app screenshots and videos on demo data in each language's currency; `changes.js` — "What's new" list; `bg.js` — live background; `llms.txt` — facts for AI search engines, update together with site facts.
