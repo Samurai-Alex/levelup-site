@@ -7,6 +7,7 @@ import {ORIGIN, HOME, esc, ANALYTICS, OG_IMAGE, fileVer, docHeader, docFooter} f
 
 export const LANDING = {
   habits: {ru: '/trekker-privychek.html', uk: '/uk/trekker-zvychok.html', en: '/en/habit-tracker.html', pl: '/pl/tracker-nawykow.html'},
+  android: {ru: '/trekker-privychek-android.html', uk: '/uk/trekker-zvychok-android.html', en: '/en/habit-tracker-android.html', pl: '/pl/tracker-nawykow-android.html'},
   money: {ru: '/uchet-rashodov.html', uk: '/uk/oblik-vytrat.html', en: '/en/expense-tracker.html', pl: '/pl/kontrola-wydatkow.html'},
 };
 const UI = {
@@ -70,6 +71,37 @@ const C = {
         ['Twoje pieniądze zostają u ciebie', 'Bez konta i bez łączenia z bankiem. Wszystko jest zapisane na twoim komputerze, a kopie zapasowe trafiają do twojego folderu, na przykład w OneDrive. W aplikacji jest też <a href="{habits}">tracker nawyków</a> i sport.']],
       q: [['Czy to jest darmowe?', 'Tak. Jeśli pobierzesz aplikację przed premierą, zostanie dla ciebie darmowa na zawsze.'], ['Czy aplikacja łączy się z bankiem?', 'Nie. Operacje zapisujesz sam: jednym zdaniem, ręcznie albo ze zdjęcia paragonu. Za to twoje dane nigdzie nie wychodzą.'], ['Na jakich systemach działa?', 'Windows 10 i 11 oraz Android 7 i nowsze (plik APK z tej strony). Telefon i komputer synchronizują się przez kod, bez rejestracji.']]},
   },
+  android: {
+    img: 'm-home.webp', phone: true,
+    ru: {t: 'Трекер привычек для Android — бесплатно | LEVEL UP', d: 'Бесплатный трекер привычек для Android 7+: галочки дают опыт и уровни, виджеты на рабочий стол, синхронизация с ПК. Без аккаунта, работает офлайн.',
+      h1: 'Трекер привычек для Android', alt: 'Главный экран LEVEL UP на телефоне', lead: 'LEVEL UP на телефоне: те же привычки, деньги и спорт, что и на компьютере. Каждая галочка даёт опыт, растёт уровень, открываются звания и награды. Бесплатно, пока идёт бета.',
+      s: [['Что умеет', ['Готовые привычки на выбор или свои, с иконкой и цветом', 'Опыт за каждую галочку, уровни, 7 званий и 30+ достижений', 'Серии дней подряд и заморозка серии, если заболел', 'Напоминания в нужное время', 'Виджеты на рабочий стол: привычки на сегодня, вода и быстрая запись', 'Запись одной фразой или голосом: «кофе 250, бег 30 минут»']],
+        ['Телефон и компьютер вместе', 'Синхронизация связывает телефон с ПК по коду или QR, без аккаунта. Данные шифруются, отметил привычку на телефоне, и она уже на компьютере. Можно пользоваться и только телефоном.'],
+        ['Как установить', 'Файл APK скачивается с главной страницы сайта. Эта версия сама обновляется с сайта и ставится рядом с версией из Google Play, где сейчас идёт закрытый тест.'],
+        ['Не только привычки', 'Ещё в приложении: <a href="{money}">учёт расходов и бюджет</a>, спорт, здоровье и английский. Лишние вкладки можно спрятать. Версия для компьютера: <a href="{habits}">трекер привычек для Windows</a>.']],
+      q: [['Это бесплатно?', 'Да. Если скачаешь приложение до релиза, оно останется для тебя бесплатным навсегда.'], ['Какой нужен Android?', 'Android 7 и новее. Версии для iPhone пока нет.'], ['Нужен ли аккаунт?', 'Нет. Скачиваешь, устанавливаешь и сразу отмечаешь первую привычку.']]},
+    uk: {t: 'Трекер звичок для Android — безкоштовно | LEVEL UP', d: 'Безкоштовний трекер звичок для Android 7+: галочки дають досвід і рівні, віджети на робочий стіл, синхронізація з ПК. Без облікового запису, працює офлайн.',
+      h1: 'Трекер звичок для Android', alt: 'Головний екран LEVEL UP на телефоні', lead: 'LEVEL UP на телефоні: ті самі звички, гроші й спорт, що й на комп’ютері. Кожна галочка дає досвід, росте рівень, відкриваються звання й нагороди. Безкоштовно, поки триває бета.',
+      s: [['Що вміє', ['Готові звички на вибір або свої, з іконкою й кольором', 'Досвід за кожну галочку, рівні, 7 звань і 30+ досягнень', 'Серії днів поспіль і заморозка серії, якщо захворів', 'Нагадування в потрібний час', 'Віджети на робочий стіл: звички на сьогодні, вода й швидкий запис', 'Запис однією фразою або голосом: «кава 50, біг 30 хвилин»']],
+        ['Телефон і комп’ютер разом', 'Синхронізація пов’язує телефон із ПК за кодом або QR, без облікового запису. Дані шифруються: відмітив звичку на телефоні, і вона вже на комп’ютері. Можна користуватися й лише телефоном.'],
+        ['Як встановити', 'Файл APK завантажується з головної сторінки сайту. Ця версія сама оновлюється із сайту й ставиться поруч із версією з Google Play, де зараз триває закрите тестування.'],
+        ['Не лише звички', 'У застосунку є й <a href="{money}">облік витрат і бюджет</a>, спорт, здоров’я та англійська. Зайві вкладки можна сховати. Версія для комп’ютера: <a href="{habits}">трекер звичок для Windows</a>.']],
+      q: [['Це безкоштовно?', 'Так. Якщо завантажиш застосунок до релізу, він залишиться для тебе безкоштовним назавжди.'], ['Який потрібен Android?', 'Android 7 і новіші. Версії для iPhone поки немає.'], ['Чи потрібен обліковий запис?', 'Ні. Завантажуєш, встановлюєш і одразу відмічаєш першу звичку.']]},
+    en: {t: 'Habit tracker for Android — free | LEVEL UP', d: 'A free habit tracker for Android 7+: every tick earns XP and levels, with home screen widgets and sync with your PC. No account, works offline.',
+      h1: 'Habit tracker for Android', alt: 'The LEVEL UP home screen on a phone', lead: 'LEVEL UP on your phone: the same habits, money and fitness as on your computer. Every tick earns XP, your level grows, titles and rewards unlock. Free during the beta.',
+      s: [['What it does', ['Pick ready-made habits or add your own, with an icon and colour', 'XP for every tick, levels, 7 titles and 30+ achievements', 'Day streaks and a streak freeze if you fall ill', 'Reminders at the right time', 'Home screen widgets: today’s habits, water and quick entry', 'Log in one line or by voice: “coffee 4, run 30 min”']],
+        ['Phone and computer together', 'Sync links your phone with your PC by a code or QR, with no account. Data is encrypted: tick a habit on the phone and it is already on the computer. You can also use the phone alone.'],
+        ['How to install', 'The APK downloads from the home page of this site. This build updates itself from the site and installs alongside the Google Play version, which is in a closed test right now.'],
+        ['More than habits', 'The same app has <a href="{money}">expense tracking and budgets</a>, fitness, health and English practice. Hide the tabs you don’t need. On the computer: <a href="{habits}">habit tracker for Windows</a>.']],
+      q: [['Is it free?', 'Yes. Download it before release and it stays free for you forever.'], ['Which Android do I need?', 'Android 7 or newer. No iPhone version yet.'], ['Do I need an account?', 'No. Download, install and tick your first habit right away.']]},
+    pl: {t: 'Tracker nawyków na Androida — za darmo | LEVEL UP', d: 'Darmowy tracker nawyków na Androida 7+: odhaczenia dają XP i poziomy, widżety na ekran główny, synchronizacja z PC. Bez konta, działa offline.',
+      h1: 'Tracker nawyków na Androida', alt: 'Ekran główny LEVEL UP na telefonie', lead: 'LEVEL UP na telefonie: te same nawyki, pieniądze i sport co na komputerze. Każde odhaczenie daje XP, rośnie twój poziom, odblokowujesz tytuły i nagrody. Za darmo, dopóki trwa beta.',
+      s: [['Co potrafi', ['Gotowe nawyki do wyboru albo własne, z ikoną i kolorem', 'XP za każde odhaczenie, poziomy, 7 tytułów i ponad 30 osiągnięć', 'Serie dni z rzędu i zamrożenie serii, gdy zachorujesz', 'Przypomnienia o wybranej porze', 'Widżety na ekran główny: nawyki na dziś, woda i szybki wpis', 'Wpis jednym zdaniem albo głosem: „kawa 15 zł, bieganie 30 min”']],
+        ['Telefon i komputer razem', 'Synchronizacja łączy telefon z PC kodem albo QR, bez konta. Dane są szyfrowane: odhaczasz nawyk na telefonie i już jest na komputerze. Możesz też korzystać tylko z telefonu.'],
+        ['Jak zainstalować', 'Plik APK pobierzesz ze strony głównej. Ta wersja sama aktualizuje się ze strony i instaluje się obok wersji z Google Play, gdzie trwają teraz zamknięte testy.'],
+        ['Nie tylko nawyki', 'W aplikacji jest też <a href="{money}">kontrola wydatków i budżet</a>, sport, zdrowie i angielski. Zbędne zakładki możesz ukryć. Na komputer: <a href="{habits}">tracker nawyków na Windows</a>.']],
+      q: [['Czy to jest darmowe?', 'Tak. Jeśli pobierzesz aplikację przed premierą, zostanie dla ciebie darmowa na zawsze.'], ['Jaki Android jest potrzebny?', 'Android 7 lub nowszy. Wersji na iPhone’a na razie nie ma.'], ['Czy potrzebuję konta?', 'Nie. Pobierasz, instalujesz i od razu odhaczasz pierwszy nawyk.']]},
+  },
 };
 
 if (PACKS_LIVE) { Object.assign(LANDING, PACK_URLS); Object.assign(C, PACK_TEXT); }
@@ -83,7 +115,7 @@ export function buildLanding(site) {
     const T = C[id][l], U = UI[l], home = HOME[l] + '?s=seo';
     const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => { if (!LANDING[k]) throw new Error(`${id}: немає сторінки {${k}}`); return LANDING[k][l]; });
     const table = rows => `<div class="tw"><table>${rows.map((r, i) => `<tr>${r.map((x, j) => i && j ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>`;
-    const art = C[id].art, shot = C[id].img ? `<img class="shot" src="/img/${l}/${C[id].img}" alt="${esc(U.alt)}" loading="lazy">` : '';
+    const art = C[id].art, shot = C[id].img ? `<img class="shot${C[id].phone ? ' ph' : ''}" src="/img/${l}/${C[id].img}" alt="${esc(T.alt || U.alt)}" loading="lazy">` : '';
     const body = b => b.table ? table(b.table) : b.links ? `<ul>${b.links.map(k => `<li><a href="${LANDING[k][l]}">${esc(C[k][l].h1)}</a></li>`).join('')}</ul>`
       : Array.isArray(b) ? `<ul>${b.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : b.split('\n\n').map(p => `<p>${fill(p)}</p>`).join('\n');
     const ld = art ? {'@context': 'https://schema.org', '@type': 'Article', headline: T.h1, description: T.d, url: ORIGIN + P[l], inLanguage: l, image: ORIGIN + '/img/og.png',
@@ -104,7 +136,7 @@ ${Object.entries(P).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href=
 <meta property="og:title" content="${esc(T.h1)} — LEVEL UP"><meta property="og:description" content="${esc(T.d)}"><meta property="og:image" content="${og}"><meta property="og:url" content="${ORIGIN}${P[l]}">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="${css}">
-<style>.lead{font-size:17px;color:var(--text)}.shot{display:block;width:100%;height:auto;margin:28px 0 8px;border:1px solid rgba(31,184,70,.45);border-radius:14px}
+<style>.lead{font-size:17px;color:var(--text)}.shot{display:block;width:100%;height:auto;margin:28px 0 8px;border:1px solid rgba(31,184,70,.45);border-radius:14px}.shot.ph{max-width:340px;margin-left:auto;margin-right:auto}
 .cta{margin:36px 0 0;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
 .cta a.b{display:inline-block;background:var(--acc);color:#04130a;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:12px}.cta p{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .tw{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}tr:first-child th{color:var(--acc);font-size:13px}td{color:var(--muted)}td:nth-of-type(1){color:var(--text)}@media (max-width:600px){table{min-width:0;font-size:12.5px;line-height:1.45}th,td{padding:8px 5px}tr:first-child th{font-size:12px}}

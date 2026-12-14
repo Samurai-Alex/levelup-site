@@ -24,6 +24,7 @@
 - [Home (Russian)](https://levelup-tracker.com/)
 - [Home (Polish)](https://levelup-tracker.com/pl/)
 - [Habit tracker for Windows](https://levelup-tracker.com/en/habit-tracker.html)
+- [Habit tracker for Android](https://levelup-tracker.com/en/habit-tracker-android.html)
 - [Expense tracker for PC](https://levelup-tracker.com/en/expense-tracker.html)
 - [LEVEL UP vs Habitica](https://levelup-tracker.com/en/levelup-vs-habitica.html)
 - [LEVEL UP vs Notion](https://levelup-tracker.com/en/levelup-vs-notion.html)
