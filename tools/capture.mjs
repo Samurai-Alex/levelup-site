@@ -103,8 +103,8 @@ try {
   await cmd('Page.addScriptToEvaluateOnNewDocument', {source: `(() => { const R = Date, n = new R(${CY}, ${CM - 1}, 1), d = new R(n.getFullYear(), n.getMonth(), 12); d.setDate(12 + (7 - d.getDay()) % 7); const off = new R(d.getFullYear(), d.getMonth(), d.getDate(), 10, 30) - R.now();
     let sd = 13; window.__seed = n => sd = n; Math.random = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // same demo data on every run
     window.Date = class extends R { constructor(...a) { super(...(a.length ? a : [R.now() + off])); } static now() { return R.now() + off; } };
-    // .hwx-ok: goal ticks over sport/English bars are hidden on site media (owner 15.12, being removed in the app)
-    addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>#toast,#fx-notes,.hwx-flup,.hwx-ok,.fx-banner,.fx-conf{display:none!important}html.noxp .fx-xp{display:none!important}</style>')); })()`});
+    // English week chart: one tick, over today only (owner 15.12, being changed in the app); Sport keeps its ticks
+    addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>#toast,#fx-notes,.hwx-flup,.fx-banner,.fx-conf{display:none!important}html.noxp .fx-xp{display:none!important}.hwq:has(.hwx-eslv) .hwx-wk>div:not(.td) .hwx-ok>*{visibility:hidden}</style>')); })()`});
   await cmd('Page.navigate', {url: URL_APP}); await sleep(3500);
   if (!only || only === 'shots') for (const l of CL) {
     fs.mkdirSync(path.join(IMG, l), {recursive: true});
